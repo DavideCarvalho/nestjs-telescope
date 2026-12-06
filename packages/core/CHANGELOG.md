@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-telescope
 
+## 5.16.1
+
+### Patch Changes
+
+- [#219](https://github.com/DavideCarvalho/nestjs-telescope/pull/219) [`2c55b27`](https://github.com/DavideCarvalho/nestjs-telescope/commit/2c55b272e78f6145ed78f3037b34c6d99da97be4) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Accept `@nestjs/authorization` 1.0: the optional peer range is now `^0.1.0 || ^1.0.0`.
+
 ## 5.16.0
 
 ### Minor Changes

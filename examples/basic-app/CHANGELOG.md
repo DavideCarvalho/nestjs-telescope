@@ -1,5 +1,14 @@
 # example-basic-app
 
+## 0.0.91
+
+### Patch Changes
+
+- Updated dependencies [[`2c55b27`](https://github.com/DavideCarvalho/nestjs-telescope/commit/2c55b272e78f6145ed78f3037b34c6d99da97be4), [`2c55b27`](https://github.com/DavideCarvalho/nestjs-telescope/commit/2c55b272e78f6145ed78f3037b34c6d99da97be4)]:
+  - @dudousxd/nestjs-telescope@5.16.1
+  - @dudousxd/nestjs-telescope-ui@5.11.1
+  - @dudousxd/nestjs-telescope-cache@3.0.1
+
 ## 0.0.90
 
 ### Patch Changes
