@@ -10,6 +10,8 @@ const FAILURES = new Set([
   'mfa-failed',
   'refresh-token-reused',
   'magic-link-refused',
+  'passkey-refused',
+  'handoff-refused',
   'session-touch-failed',
   'denied',
 ]);
@@ -124,7 +126,7 @@ export interface NestAuthWatcherOptions {
 
 /**
  * Records the authentication audit trail (sign-ins, sign-outs, second factor, password resets,
- * refused magic links, refresh-token reuse) and authorization denials as `auth` entries, redacted.
+ * refused magic links, passkeys and handoff codes, refresh-token reuse) and authorization denials as `auth` entries, redacted.
  */
 export class NestAuthWatcher extends ChannelWatcher {
   constructor(options: NestAuthWatcherOptions = {}) {
