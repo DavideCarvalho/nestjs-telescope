@@ -10,7 +10,7 @@ describe('official channel lists', () => {
   it('match the counts verified in the published tarballs', () => {
     expect(RESILIENCE_EVENT_TYPES).toHaveLength(9);
     expect(WORKFLOW_EVENT_TYPES).toHaveLength(19);
-    expect(AUTHENTICATION_EVENT_TYPES).toHaveLength(13);
+    expect(AUTHENTICATION_EVENT_TYPES).toHaveLength(15);
     expect(OFFICIAL_CHANNEL_NAMES.authorization).toEqual(['nestjs:authorization:denied']);
     expect(OFFICIAL_CHANNEL_NAMES.mail).toEqual(['nestjs:mail:sent', 'nestjs:mail:failed']);
   });

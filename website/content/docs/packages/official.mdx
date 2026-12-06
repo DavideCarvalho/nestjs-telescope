@@ -21,7 +21,7 @@ packages are optional peers.
 | --- | --- | --- |
 | `@nestjs/resilience` ≥ 0.0.3 | [docs.nestjs.com](https://docs.nestjs.com) | `resilience` entries from the 9 `nestjs:resilience:*` channels |
 | `@nestjs/workflows` ≥ 0.0.5 | [Workflows](https://docs.nestjs.com/reliability/workflows) | `workflow` entries from the 19 `nestjs:workflows:*` channels |
-| `@nestjs/authentication` ≥ 0.1.5 | [docs.nestjs.com](https://docs.nestjs.com) | `auth` entries from the 13 `nestjs:authentication:*` channels, redacted |
+| `@nestjs/authentication` ≥ 0.1.5 | [docs.nestjs.com](https://docs.nestjs.com) | `auth` entries from the 15 `nestjs:authentication:*` channels, redacted |
 | `@nestjs/authorization` ≥ 0.1.3 | [docs.nestjs.com](https://docs.nestjs.com) | `auth` entries from `nestjs:authorization:denied` |
 | `@nestjs/mail` ≥ 0.0.2 | [docs.nestjs.com](https://docs.nestjs.com) | built-in `mail` entries from `nestjs:mail:sent` / `nestjs:mail:failed` |
 | `@nestjs/ai` ≥ 0.0.2 | [AI overview](https://docs.nestjs.com/ai/overview) | `usage.recorded` rows on the [AI screen](/docs/dashboard/ai) and the AI metrics |
@@ -57,9 +57,9 @@ batch is active there, usually none.
 
 Refusals and failures are tagged `failed`: timeouts, open or refusing breakers, bulkhead and
 rate-limit refusals, failed workflows and steps, timed-out signals, failed second factors, reused
-refresh tokens, refused magic links, failed session touches, denials and failed sends. Entries are
-grouped (`familyHash`) by `event:policy`, by workflow name, by auth event (a denial by
-`Policy.ability`), and by mail class.
+refresh tokens, refused magic links, passkeys and handoff codes, failed session touches, denials
+and failed sends. Entries are grouped (`familyHash`) by `event:policy`, by workflow name, by auth
+event (a denial by `Policy.ability`), and by mail class.
 
 ### The app an event is about
 

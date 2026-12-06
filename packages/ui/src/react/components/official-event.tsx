@@ -41,6 +41,8 @@ const BAD_EVENTS = new Set([
   'mfa-failed',
   'refresh-token-reused',
   'magic-link-refused',
+  'passkey-refused',
+  'handoff-refused',
   'session-touch-failed',
   'denied',
 ]);

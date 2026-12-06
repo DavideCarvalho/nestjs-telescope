@@ -297,6 +297,66 @@ describe('authenticationEntry (redaction)', () => {
     });
   });
 
+  it('records a refused passkey (1.0) with its reason only, tagged failed', () => {
+    const e = authenticationEntry('nestjs:authentication:passkey-refused', {
+      type: 'passkey-refused',
+      reason: 'signature',
+      credentialId: 'cred-1',
+      assertion: { signature: 'sig' },
+    })!;
+    expect(e.content).toEqual({
+      source: 'authentication',
+      event: 'passkey-refused',
+      reason: 'signature',
+    });
+    expect(e.tags).toEqual(['auth:passkey-refused', 'failed']);
+    expect(e.familyHash).toBe('passkey-refused');
+  });
+
+  it('records a refused handoff code (1.0) with its reason and userId, tagged failed', () => {
+    const e = authenticationEntry('nestjs:authentication:handoff-refused', {
+      type: 'handoff-refused',
+      reason: 'verifier',
+      userId: 'u-7',
+      code: 'handoff-code',
+      verifier: 'pkce-verifier',
+    })!;
+    expect(e.content).toEqual({
+      source: 'authentication',
+      event: 'handoff-refused',
+      reason: 'verifier',
+      userId: 'u-7',
+    });
+    expect(e.tags).toEqual(['auth:handoff-refused', 'failed']);
+    const unknown = authenticationEntry('nestjs:authentication:handoff-refused', {
+      type: 'handoff-refused',
+      reason: 'unknown',
+    })!;
+    expect(unknown.content).toEqual({
+      source: 'authentication',
+      event: 'handoff-refused',
+      reason: 'unknown',
+    });
+  });
+
+  it.each(['code', 'locked'])(
+    'passes the 1.0 magic-link reason %s through, masked email',
+    (reason) => {
+      const e = authenticationEntry('nestjs:authentication:magic-link-refused', {
+        type: 'magic-link-refused',
+        reason,
+        email: 'jane@example.com',
+      })!;
+      expect(e.content).toEqual({
+        source: 'authentication',
+        event: 'magic-link-refused',
+        reason,
+        email: 'j***@example.com',
+      });
+      expect(e.tags).toEqual(['auth:magic-link-refused', 'failed']);
+    },
+  );
+
   it('tags security signals failed and keeps the error message of a touch failure', () => {
     const e = authenticationEntry('nestjs:authentication:session-touch-failed', {
       type: 'session-touch-failed',

@@ -4,7 +4,7 @@ Telescope for NestJS's first-party packages. It records what they already publis
 nothing they already do:
 
 - **Channel watchers**: the `node:diagnostics_channel` events of `@nestjs/resilience` (9
-  channels), `@nestjs/workflows` (19), `@nestjs/authentication` (13), `@nestjs/authorization`
+  channels), `@nestjs/workflows` (19), `@nestjs/authentication` (15), `@nestjs/authorization`
   (`denied`) and `@nestjs/mail` (`sent`, `failed`), as `resilience`, `workflow`, `auth` and `mail`
   entries with dashboard cards.
 - **`telescopeAiUsage()`**: an `onUsage` listener for `@nestjs/ai` that feeds Telescope's AI screen

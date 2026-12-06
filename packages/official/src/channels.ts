@@ -8,8 +8,8 @@
  * | -------------------------- | ------- | ------------------------------------------ |
  * | `@nestjs/resilience`       | 0.0.3   | `nestjs:resilience:<type>`, 9 fixed types  |
  * | `@nestjs/workflows`        | 0.0.5   | `nestjs:workflows:<type>`, 19 event types  |
- * | `@nestjs/authentication`   | 0.1.5   | `nestjs:authentication:<type>`, 13 types   |
- * | `@nestjs/authorization`    | 0.1.3   | `nestjs:authorization:denied`              |
+ * | `@nestjs/authentication`   | 1.0.0   | `nestjs:authentication:<type>`, 15 types   |
+ * | `@nestjs/authorization`    | 1.0.0   | `nestjs:authorization:denied`              |
  * | `@nestjs/mail`             | 0.0.2   | `nestjs:mail:sent`, `nestjs:mail:failed`   |
  *
  * Kept local on purpose: `@dudousxd/nestjs-diagnostics` is growing the same constants
@@ -67,6 +67,8 @@ export const AUTHENTICATION_EVENT_TYPES = [
   'password-reset',
   'email-verified',
   'magic-link-refused',
+  'passkey-refused',
+  'handoff-refused',
   'session-touch-failed',
 ] as const;
 export type AuthenticationEventType = (typeof AUTHENTICATION_EVENT_TYPES)[number];
