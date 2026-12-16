@@ -1,14 +1,14 @@
 // packages/core/src/http/http-client.watcher.spec.ts
 import 'reflect-metadata';
+import axiosModule from 'axios';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   type BatchHandle,
   type BatchOrigin,
   type RecordInput,
   resolveConfig,
   type WatcherContext,
-} from '@dudousxd/nestjs-telescope';
-import axiosModule from 'axios';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+} from '../index.js';
 import { telescopeRuntime } from '../otel/telescope-runtime.js';
 import type {
   AxiosInterceptorLike,
