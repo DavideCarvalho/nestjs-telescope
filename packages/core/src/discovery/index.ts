@@ -1,16 +1,18 @@
 // packages/core/src/discovery/index.ts
+
+export { attachDiscoveryToAxios, rewriteAxiosConfig } from './axios.js';
 export {
-  type DiscoveryClientOptions,
   DiscoveryClient,
+  type DiscoveryClientOptions,
   discoveryUrl,
   readSnapshot,
   writeSnapshot,
 } from './client.js';
 export {
   type DiscoveryOptions,
-  type ResolvedDiscovery,
   defaultSnapshotPath,
   normalizeAppUrl,
+  type ResolvedDiscovery,
   resolveDiscovery,
 } from './config.js';
 export {
@@ -18,26 +20,25 @@ export {
   type DiscoveredApp,
   type DiscoveryContract,
   type DiscoveryMap,
+  publishDirectory,
   type Resolution,
   ServiceDirectory,
-  publishDirectory,
 } from './directory.js';
-export { attachDiscoveryToAxios, rewriteAxiosConfig } from './axios.js';
 export { TelescopeDiscoveryController } from './discovery.controller.js';
 export { TelescopeDiscovery } from './discovery.service.js';
 export {
   DiscoveryError,
   type InstalledRewrite,
-  type RewriteOptions,
   installFetchRewrite,
   installNodeHttpRewrite,
   isAppHost,
+  type RewriteOptions,
   rewriteTarget,
 } from './rewrite.js';
 export {
-  type DiscoveryScope,
-  DiscoveryPublisher,
-  TELESCOPE_DISCOVERY_CAPABILITY,
   buildDiscoveryMap,
+  DiscoveryPublisher,
+  type DiscoveryScope,
   discoveryScopeOf,
+  TELESCOPE_DISCOVERY_CAPABILITY,
 } from './server.js';

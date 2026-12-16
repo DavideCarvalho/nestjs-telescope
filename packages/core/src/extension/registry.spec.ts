@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Entry, RecordInput } from '../entry/entry.js';
+import type { Entry } from '../entry/entry.js';
 import { ExtensionRegistry } from './registry.js';
 import type { ExtensionContext, TelescopeExtension } from './types.js';
 

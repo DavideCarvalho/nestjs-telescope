@@ -6,9 +6,9 @@ import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import { TelescopeRequestMiddleware } from './telescope-request.middleware.js';
 import { TelescopeModule } from './telescope.module.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeRequestMiddleware } from './telescope-request.middleware.js';
 
 describe('TelescopeModule configurable path (e2e, Express)', () => {
   let app: INestApplication;
@@ -80,6 +80,6 @@ describe('TelescopeRequestMiddleware skip honors the configured path', () => {
     const all = (await storage.get({})).data;
     const requests = all.filter((entry) => entry.type === 'request');
     expect(requests.length).toBe(1);
-    expect((requests[0]?.content as { uri: string }).uri).toBe('/telescope/api/entries');
+    expect((requests[0]!.content as { uri: string }).uri).toBe('/telescope/api/entries');
   });
 });

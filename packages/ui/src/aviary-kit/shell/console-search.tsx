@@ -7,14 +7,14 @@ import {
   useSyncExternalStore,
 } from 'react';
 import {
-  type SearchGroup,
   fetchConsoleGroups,
   fetchSearchGroups,
   isEndpointServed,
+  type SearchGroup,
   searchTargets,
   subscribeEndpointServed,
 } from '../console-data';
-import { ConsoleTile, SearchIcon, consoleAccent } from '../icons';
+import { ConsoleTile, consoleAccent, SearchIcon } from '../icons';
 import { cn } from '../lib/utils';
 import type { SearchConfig, SwitcherConfig } from '../shell-config';
 import {

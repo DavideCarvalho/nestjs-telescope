@@ -7,7 +7,7 @@ import { makeEntry } from '@dudousxd/nestjs-telescope-testing/conformance';
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from 'hyparquet';
 import { v7 } from 'uuid';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { HOUR_MS, fileKey, parseFileKey, uuidV7Time } from './layout.js';
+import { fileKey, HOUR_MS, parseFileKey, uuidV7Time } from './layout.js';
 import { type ParquetColdStore, parquetColdStore } from './parquet-cold-store.js';
 
 function files(dir: string): string[] {

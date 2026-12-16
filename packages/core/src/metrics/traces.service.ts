@@ -2,9 +2,9 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import { type Entry, EntryType } from '../entry/entry.js';
 import { TELESCOPE_STORAGE } from '../nest/telescope.options.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
-import { DEFAULT_SCAN_CAP, collectEntriesInWindow } from './collect-window.js';
-import { type TraceSummary, summarizeTraces } from './traces.js';
-import { type Waterfall, buildWaterfall } from './waterfall.js';
+import { collectEntriesInWindow, DEFAULT_SCAN_CAP } from './collect-window.js';
+import { summarizeTraces, type TraceSummary } from './traces.js';
+import { buildWaterfall, type Waterfall } from './waterfall.js';
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 500;

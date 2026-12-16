@@ -80,7 +80,10 @@ export function entryApp(entry: Pick<Entry, 'tags'>): string | undefined {
 export function EntriesTable({
   entries,
   onSelect,
-}: { entries: Entry[]; onSelect?: (id: string) => void }): React.JSX.Element {
+}: {
+  entries: Entry[];
+  onSelect?: (id: string) => void;
+}): React.JSX.Element {
   // The App column shows when entries of several apps are in view (a control plane, all apps).
   const showApp = new Set(entries.map(entryApp).filter((app) => app !== undefined)).size > 1;
   return (

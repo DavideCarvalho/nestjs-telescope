@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CpuProfiler } from './cpu-profiler.js';
 import type { InspectorSessionLike } from './cpu-profiler.js';
+import { CpuProfiler } from './cpu-profiler.js';
 import type { V8CpuProfile } from './types.js';
 
 const SAMPLE_PROFILE: V8CpuProfile = {

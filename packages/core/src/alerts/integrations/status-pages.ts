@@ -2,15 +2,15 @@
 import { durationToMs } from '../../config/parse-duration.js';
 import {
   type CheckStateSource,
-  type HealthStatus,
-  type UptimeCheckState,
   describeProblems,
+  type HealthStatus,
   healthOf,
   readStates,
+  type UptimeCheckState,
   worse,
   worstStatus,
 } from './check-states.js';
-import { type HttpDeps, type HttpRequest, deliver } from './http.js';
+import { deliver, type HttpDeps, type HttpRequest } from './http.js';
 
 /**
  * Status page sync: Telescope keeps each mapped status page component in step
@@ -74,9 +74,7 @@ export interface BetterStackStatusPageConfig extends StatusPageBase {
 }
 
 export type StatusPageConfig =
-  | AtlassianStatuspageConfig
-  | InstatusConfig
-  | BetterStackStatusPageConfig;
+  AtlassianStatuspageConfig | InstatusConfig | BetterStackStatusPageConfig;
 
 /** Resolve a mapping key against the states. `null` = no matching state. */
 export function statusForKey(

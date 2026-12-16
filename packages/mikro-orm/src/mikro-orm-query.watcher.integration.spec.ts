@@ -17,7 +17,7 @@
 //
 import 'reflect-metadata';
 import type { Entry } from '@dudousxd/nestjs-telescope';
-import { TelescopeModule, TelescopeService, detectNPlusOne } from '@dudousxd/nestjs-telescope';
+import { detectNPlusOne, TelescopeModule, TelescopeService } from '@dudousxd/nestjs-telescope';
 import { EntityManager, EntitySchema, MikroORM } from '@mikro-orm/core';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { SqliteDriver } from '@mikro-orm/sqlite';

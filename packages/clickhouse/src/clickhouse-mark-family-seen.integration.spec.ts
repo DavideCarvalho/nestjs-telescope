@@ -44,38 +44,36 @@ describe.skipIf(withKeeper === null)('ClickHouse markFamilySeen with Keeper', ()
   });
 
   // 144 calls through Keeper; slow when the machine is busy, so a generous timeout.
-  it(
-    'answers true exactly once per window across many concurrent callers',
-    { timeout: 60_000 },
-    async () => {
-      // Separate providers, each with its own HTTP client, sharing one table: replicas.
-      const suffix = uniqueSuffix();
-      const shared = Array.from({ length: 8 }, () => provider(withKeeper!.baseUrl, suffix));
-      await Promise.all(shared.map((store) => store.init()));
+  it('answers true exactly once per window across many concurrent callers', {
+    timeout: 60_000,
+  }, async () => {
+    // Separate providers, each with its own HTTP client, sharing one table: replicas.
+    const suffix = uniqueSuffix();
+    const shared = Array.from({ length: 8 }, () => provider(withKeeper!.baseUrl, suffix));
+    await Promise.all(shared.map((store) => store.init()));
 
-      const round = async (nowMs: number): Promise<boolean[]> =>
-        Promise.all(
-          shared.flatMap((store) =>
-            Array.from({ length: 6 }, () => store.markFamilySeen!('fam', nowMs, 1000)),
-          ),
-        );
+    const round = async (nowMs: number): Promise<boolean[]> =>
+      Promise.all(
+        shared.flatMap((store) =>
+          Array.from({ length: 6 }, () => store.markFamilySeen!('fam', nowMs, 1000)),
+        ),
+      );
 
-      const now = Date.now();
-      const opening = await round(now);
-      expect(opening.filter(Boolean)).toHaveLength(1);
-      expect(opening).toHaveLength(48);
+    const now = Date.now();
+    const opening = await round(now);
+    expect(opening.filter(Boolean)).toHaveLength(1);
+    expect(opening).toHaveLength(48);
 
-      const inside = await round(now + 500);
-      expect(inside.filter(Boolean)).toHaveLength(0);
+    const inside = await round(now + 500);
+    expect(inside.filter(Boolean)).toHaveLength(0);
 
-      // The window slides with each sighting: 1,600ms after the opening is only 1,100ms after the
-      // last sighting at +500, so the next window starts there.
-      const next = await round(now + 1600);
-      expect(next.filter(Boolean)).toHaveLength(1);
+    // The window slides with each sighting: 1,600ms after the opening is only 1,100ms after the
+    // last sighting at +500, so the next window starts there.
+    const next = await round(now + 1600);
+    expect(next.filter(Boolean)).toHaveLength(1);
 
-      await Promise.all(shared.map((store) => store.close()));
-    },
-  );
+    await Promise.all(shared.map((store) => store.close()));
+  });
 
   it('slides the window on every sighting, like the other providers', async () => {
     const store = provider(withKeeper!.baseUrl);

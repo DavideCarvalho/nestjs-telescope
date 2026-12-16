@@ -2,7 +2,7 @@
 // Fetched 2026-11-13 from https://ui.shadcn.com/r/styles/base-vega/badge.json. Local edits are marked "aviary:".
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { type VariantProps, cva } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/utils';
 
 // aviary: authkit's `.badge` — 18px mono pill, soft fill + 22% border.

@@ -11,7 +11,7 @@
 //   SOAK_CELLS=full SOAK_HEAPSNAPSHOT=/tmp/full.heapsnapshot node --expose-gc dist/soak.js
 
 import { Logger } from '@nestjs/common';
-import { type SoakConfig, buildMatrix, resolveRunOptions, selectCells } from './config.js';
+import { buildMatrix, resolveRunOptions, type SoakConfig, selectCells } from './config.js';
 import { formatBytes, formatSlope } from './regression.js';
 import { type CellResult, runCell } from './run-cell.js';
 

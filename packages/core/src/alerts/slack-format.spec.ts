@@ -1,7 +1,7 @@
 // packages/core/src/alerts/slack-format.spec.ts
 import { describe, expect, it } from 'vitest';
 import type { AlertPayload, ExceptionAlertContext } from './alert-rule.js';
-import { type SlackMessage, formatSlackMessage } from './slack-format.js';
+import { formatSlackMessage, type SlackMessage } from './slack-format.js';
 
 function exceptionContext(overrides: Partial<ExceptionAlertContext> = {}): ExceptionAlertContext {
   return {

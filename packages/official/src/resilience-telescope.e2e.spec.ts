@@ -15,8 +15,8 @@ import { ResilienceModule, ResilienceService } from '@nestjs/resilience';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { resilienceTelescopeExtension } from './resilience-telescope.js';
 import { NestResilienceWatcher } from './resilience.watcher.js';
+import { resilienceTelescopeExtension } from './resilience-telescope.js';
 
 const holder = globalThis as Record<symbol, unknown>;
 const devTool = (name: string): TelescopeDevTool => {

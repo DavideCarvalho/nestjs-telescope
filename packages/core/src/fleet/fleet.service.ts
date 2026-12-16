@@ -14,9 +14,9 @@ import {
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import {
-  type UptimeCheckState,
   publishCheckStates,
   publishedCheckStates,
+  type UptimeCheckState,
 } from '../alerts/integrations/check-states.js';
 import type { ResolvedCoreConfig } from '../config/options.js';
 import {
@@ -40,8 +40,8 @@ import {
 import {
   type HeartbeatShipping,
   type InstanceState,
-  WEB_ROLE,
   normalizeHeartbeat,
+  WEB_ROLE,
 } from './heartbeat.js';
 import { FleetRegistry, InstanceReporter } from './registry.js';
 import { MemoryFleetStore } from './store.js';

@@ -1,7 +1,7 @@
 // packages/drizzle/src/telescope-drizzle.logger.spec.ts
 import type { RecordInput } from '@dudousxd/nestjs-telescope';
-import { setTelescopeRecordSink } from '@dudousxd/nestjs-telescope';
 import * as telescope from '@dudousxd/nestjs-telescope';
+import { setTelescopeRecordSink } from '@dudousxd/nestjs-telescope';
 import type { Logger } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TelescopeDrizzleLogger, telescopeDrizzleLogger } from './telescope-drizzle.logger.js';
@@ -45,7 +45,7 @@ describe('telescopeDrizzleLogger', () => {
     const params: unknown[] = [1];
     telescopeDrizzleLogger((input) => records.push(input)).logQuery('select $1', params);
     params.push(2);
-    expect((records[0]?.content as { bindings: unknown[] }).bindings).toEqual([1]);
+    expect((records[0]!.content as { bindings: unknown[] }).bindings).toEqual([1]);
   });
 
   it('never throws into the query when recording fails', () => {

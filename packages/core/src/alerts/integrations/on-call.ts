@@ -1,11 +1,11 @@
 // packages/core/src/alerts/integrations/on-call.ts
 import type { AlertChannel } from '../alert-channel.js';
 import type { AlertPayload, AlertSeverity } from '../alert-rule.js';
-import { type HttpDeps, deliver } from './http.js';
+import { deliver, type HttpDeps } from './http.js';
 import {
-  type ChannelRouting,
   appOf,
   boundedIncidentKey,
+  type ChannelRouting,
   clip,
   detailsOf,
   incidentKey,

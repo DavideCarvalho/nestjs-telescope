@@ -6,7 +6,7 @@ import type { ProfileHandle } from '../profiling/profiler.service.js';
 import { ProfilerService } from '../profiling/profiler.service.js';
 import { normalizeRoute } from '../query/normalize-route.js';
 import { currentSpanLinks, isTracingActive, traceScopeForRequest } from '../tracing/runtime.js';
-import { type TraceScope, enterTraceScope, runInTraceScope } from '../tracing/scope.js';
+import { enterTraceScope, runInTraceScope, type TraceScope } from '../tracing/scope.js';
 import { TelescopeTracing } from '../tracing/tracing.service.js';
 import { normalizeRequest } from './platform-request.js';
 import {

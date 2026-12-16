@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { estimatePercentileFromHistogram } from './estimate-percentile.js';
-import { LATENCY_BOUNDARIES_MS, emptyHistogram, incrementHistogram } from './rollup-store.js';
+import { emptyHistogram, incrementHistogram, LATENCY_BOUNDARIES_MS } from './rollup-store.js';
 
 /** Exact nearest-rank percentile over raw values (mirrors stats.ts `percentile`). */
 function exactPercentile(values: number[], fraction: number): number {

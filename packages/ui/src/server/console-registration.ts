@@ -1,8 +1,8 @@
 import {
-  TELESCOPE_CONSOLE_ID,
   normalizeTelescopePath,
   registerAviaryConsole,
   resolveConsoleAuthorize,
+  TELESCOPE_CONSOLE_ID,
   telescopeConsoleSearch,
 } from '@dudousxd/nestjs-telescope';
 import {

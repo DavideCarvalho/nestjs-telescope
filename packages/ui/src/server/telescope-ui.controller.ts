@@ -3,10 +3,10 @@ import { basename, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   ConsolePage,
-  TELESCOPE_CONSOLE_ID,
   consoleSwitcherConfig,
   normalizeTelescopePath,
   readAviaryConsoles,
+  TELESCOPE_CONSOLE_ID,
 } from '@dudousxd/nestjs-telescope';
 import {
   Controller,

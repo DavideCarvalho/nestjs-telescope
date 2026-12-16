@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { type Duration, HISTOGRAM_BUCKET_COUNT, durationToMs } from '@dudousxd/nestjs-telescope';
+import { type Duration, durationToMs, HISTOGRAM_BUCKET_COUNT } from '@dudousxd/nestjs-telescope';
 
 /** How long entries live, by type. Enforced by the table's TTL, so nothing prunes rows. */
 export interface ClickHouseRetention {

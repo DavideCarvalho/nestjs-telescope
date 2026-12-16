@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { TelescopeClient, TelescopeMeta } from '../../client/index.js';
 import { LAST_PAGE_META } from '../../testing/mock-telescope-client.js';
 import { TelescopeProvider } from '../telescope-context.js';
-import { RetentionIndicator, formatRetention, samplingNote } from './retention-indicator.js';
+import { formatRetention, RetentionIndicator, samplingNote } from './retention-indicator.js';
 
 function mockClient(meta: TelescopeMeta): TelescopeClient {
   const unused = async (): Promise<never> => {

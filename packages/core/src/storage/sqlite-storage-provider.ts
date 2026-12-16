@@ -18,9 +18,9 @@ import {
   type LeaseCapableStorage,
   type Page,
   type PruneScope,
+  quantileRank,
   type TagCount,
   type TagQuery,
-  quantileRank,
 } from './storage-provider.js';
 
 export interface SqliteStorageOptions {

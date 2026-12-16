@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TABLE_FILTER_PREFIX, readTableQuery } from './table-query.js';
+import { readTableQuery, TABLE_FILTER_PREFIX } from './table-query.js';
 
 /**
  * `readTableQuery` is the whole reason the table SPI is safe to hand to sibling

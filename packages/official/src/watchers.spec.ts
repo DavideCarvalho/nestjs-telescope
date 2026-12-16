@@ -3,20 +3,20 @@ import {
   type BatchHandle,
   type BatchOrigin,
   type RecordInput,
-  type WatcherContext,
   resolveConfig,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  NestAuthWatcher,
   authenticationEntry,
   authorizationEntry,
   fingerprint,
   maskEmail,
+  NestAuthWatcher,
 } from './auth.watcher.js';
 import { ChannelWatcher, eventOf } from './channel-watcher.js';
 import { WORKFLOW_EVENT_TYPES } from './channels.js';
-import { NestMailWatcher, mailEntry } from './mail.watcher.js';
+import { mailEntry, NestMailWatcher } from './mail.watcher.js';
 import { officialWatchers } from './official-watchers.js';
 import { NestResilienceWatcher, resilienceEntry } from './resilience.watcher.js';
 import { NestWorkflowsWatcher, workflowEntry } from './workflows.watcher.js';

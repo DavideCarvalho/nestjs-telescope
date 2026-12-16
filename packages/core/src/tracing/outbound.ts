@@ -14,10 +14,10 @@
 import diagnostics_channel from 'node:diagnostics_channel';
 import { isOtelPropagationActive, isTelescopeWork } from '../otel/telescope-runtime.js';
 import {
-  type ResolvedPropagation,
   isPropagationTarget,
   originOf,
   propagatesOutbound,
+  type ResolvedPropagation,
 } from './config.js';
 import { outgoingTraceHeaders } from './runtime.js';
 

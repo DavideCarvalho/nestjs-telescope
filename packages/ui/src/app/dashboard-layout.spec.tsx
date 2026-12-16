@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { TelescopeClient } from '../client/index.js';
 import { ENTRY_TYPES, TelescopeProvider } from '../react/index.js';
 import { LAST_PAGE_META, mockTelescopeClient } from '../testing/mock-telescope-client.js';
-import { DashboardLayout, activeNavId, visibleTopNav } from './dashboard-layout.js';
+import { activeNavId, DashboardLayout, visibleTopNav } from './dashboard-layout.js';
 import { ThemeProvider } from './theme-context.js';
 
 const TOP_NAV = [

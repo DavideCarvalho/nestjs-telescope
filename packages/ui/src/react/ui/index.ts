@@ -11,24 +11,25 @@
  * into the dependency graph of every host that touches the barrel. The guard for
  * that lives in `../console-subpath.spec.ts`.
  */
-export { cn } from './cn.js';
-export { Badge, badgeVariants, type BadgeProps } from './badge.js';
-export { Button, buttonVariants, type ButtonProps } from './button.js';
+
+export { Badge, type BadgeProps, badgeVariants } from './badge.js';
+export { Button, type ButtonProps, buttonVariants } from './button.js';
 export {
+  type ChartConfig,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-  chartBrushProps,
-  chartColorVar,
-  useSeriesToggle,
-  type ChartConfig,
   type ChartLegendContentProps,
   type ChartSeriesConfig,
+  ChartTooltip,
+  ChartTooltipContent,
   type ChartTooltipContentProps,
+  chartBrushProps,
+  chartColorVar,
   type SeriesToggle,
+  useSeriesToggle,
 } from './chart.js';
+export { cn } from './cn.js';
 export {
   Dialog,
   DialogBackdrop,
@@ -54,8 +55,8 @@ export {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
   type TableProps,
+  TableRow,
 } from './table.js';
 export { Tabs, TabsList, TabsPanel, TabsTab } from './tabs.js';
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './tooltip.js';

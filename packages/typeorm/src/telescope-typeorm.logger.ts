@@ -1,7 +1,8 @@
 // packages/typeorm/src/telescope-typeorm.logger.ts
-import { EntryType, type RecordInput, queryFamilyHash } from '@dudousxd/nestjs-telescope';
+
 // Namespace import: `markCoveredByTelescope` is new in core 3, so with core 2 the call below is skipped.
 import * as telescope from '@dudousxd/nestjs-telescope';
+import { EntryType, queryFamilyHash, type RecordInput } from '@dudousxd/nestjs-telescope';
 import type { Logger, QueryRunner } from 'typeorm';
 
 export interface TelescopeTypeOrmLoggerOptions {
@@ -20,7 +21,7 @@ export interface TelescopeTypeOrmLoggerOptions {
 export class TelescopeTypeOrmLogger implements Logger {
   constructor(
     private readonly record: (input: RecordInput) => void,
-    private readonly slowMs = 1000,
+    readonly _slowMs = 1000,
   ) {
     // SQL is recorded here, so the OpenTelemetry span processor skips the DB driver spans.
     telescope.markCoveredByTelescope?.('query');

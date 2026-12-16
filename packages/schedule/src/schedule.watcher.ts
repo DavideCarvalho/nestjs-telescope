@@ -2,25 +2,25 @@
 import 'reflect-metadata';
 import {
   EntryType,
+  isScheduleKind,
   type RecordInput,
+  type ScheduledTask,
   type ScheduleKind,
   type ScheduleManager,
   type ScheduleManagerContext,
   type ScheduleRunStatus,
-  type ScheduledTask,
   type Watcher,
   type WatcherContext,
-  isScheduleKind,
 } from '@dudousxd/nestjs-telescope';
 import { Logger } from '@nestjs/common';
 import type { ModuleRef } from '@nestjs/core';
 import { SchedulerRegistry } from '@nestjs/schedule';
 import {
-  type ExplorerInstrumentation,
-  type ScheduleRunner,
-  type ScheduledFn,
   bindScheduleRunner,
+  type ExplorerInstrumentation,
   installExplorerInstrumentation,
+  type ScheduledFn,
+  type ScheduleRunner,
 } from './explorer-instrumentation.js';
 
 /** The `@nestjs/schedule` metadata keys its decorators set on each handler.

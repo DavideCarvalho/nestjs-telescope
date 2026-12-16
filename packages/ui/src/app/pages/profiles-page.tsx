@@ -1,5 +1,5 @@
 import { parseAsString, useQueryState } from 'nuqs';
-import { type JSX, useState } from 'react';
+import { useState } from 'react';
 import type { CpuProfileContent, Entry, HotFrame } from '../../client/index.js';
 import {
   Flamegraph,

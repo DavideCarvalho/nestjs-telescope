@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState } from 'react';
-import { type TelescopeClient, createTelescopeClient } from '../client/index.js';
+import { createTelescopeClient, type TelescopeClient } from '../client/index.js';
 
 const TelescopeContext = createContext<TelescopeClient | null>(null);
 
@@ -13,7 +13,10 @@ const LiveTailContext = createContext<LiveTailValue | null>(null);
 export function TelescopeProvider({
   client,
   children,
-}: { client?: TelescopeClient; children: React.ReactNode }): React.JSX.Element {
+}: {
+  client?: TelescopeClient;
+  children: React.ReactNode;
+}): React.JSX.Element {
   const value = client ?? createTelescopeClient();
   const [paused, setPaused] = useState(false);
   const liveTail = useMemo<LiveTailValue>(() => ({ paused, setPaused }), [paused]);

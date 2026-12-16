@@ -54,13 +54,6 @@ import { TelescopeConsolesController } from './console-switcher.js';
 import { TELESCOPE_ROUTES_MOUNTED, TelescopeDevToolsRegistration } from './dev-tools.js';
 import { dynamicController } from './dynamic-controller.js';
 import { createExtensionContext } from './extension-context.factory.js';
-import { TelescopeCrashCapture } from './telescope-crash-capture.service.js';
-import { TelescopeExceptionInterceptor } from './telescope-exception.interceptor.js';
-import { TelescopeOverloadGuard } from './telescope-overload-guard.service.js';
-import { TelescopePruner } from './telescope-pruner.service.js';
-import { TelescopeRequestMiddleware } from './telescope-request.middleware.js';
-import { TelescopeTools } from './telescope-tools.js';
-import { TelescopeWatcherRegistrar } from './telescope-watcher-registrar.service.js';
 import { TelescopeController } from './telescope.controller.js';
 import {
   TELESCOPE_CONFIG,
@@ -70,6 +63,13 @@ import {
   type TelescopeModuleOptions,
 } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeCrashCapture } from './telescope-crash-capture.service.js';
+import { TelescopeExceptionInterceptor } from './telescope-exception.interceptor.js';
+import { TelescopeOverloadGuard } from './telescope-overload-guard.service.js';
+import { TelescopePruner } from './telescope-pruner.service.js';
+import { TelescopeRequestMiddleware } from './telescope-request.middleware.js';
+import { TelescopeTools } from './telescope-tools.js';
+import { TelescopeWatcherRegistrar } from './telescope-watcher-registrar.service.js';
 
 /** The defined keys of `source` among `keys`. */
 function pick<T extends object, K extends keyof T>(source: T, keys: K[]): Partial<Pick<T, K>> {

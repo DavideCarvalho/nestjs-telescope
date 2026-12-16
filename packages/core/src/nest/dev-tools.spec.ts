@@ -2,21 +2,21 @@ import 'reflect-metadata';
 import { type ExecutionContext, type INestApplication, Logger } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EntryType } from '../entry/entry.js';
 import type { Entry } from '../entry/entry.js';
+import { EntryType } from '../entry/entry.js';
 import type { PulseService } from '../pulse/pulse.service.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
 import { authorizeByToken } from './console-authorize.js';
 import {
   DEV_TOOLS_SLOT,
-  type TelescopeDevTool,
   extensionDevTools,
+  type TelescopeDevTool,
   telescopeDevTools,
 } from './dev-tools.js';
-import { TelescopeTools } from './telescope-tools.js';
 import { TelescopeModule } from './telescope.module.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
 import type { TelescopeService } from './telescope.service.js';
+import { TelescopeTools } from './telescope-tools.js';
 
 const TOKEN = 'console-token-123';
 const holder = globalThis as Record<symbol, unknown>;

@@ -5,12 +5,12 @@ import { ModuleRef } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  anyAuthorize,
+  authorizeByToken,
   CONSOLE_AUTHORIZE_MISSING_WARNING,
   CONSOLE_GATE,
   type ConsoleAuthorize,
   type ConsoleAuthorizer,
-  anyAuthorize,
-  authorizeByToken,
   normalizeConsoleResult,
   resolveConsoleAuthorize,
 } from './console-authorize.js';

@@ -8,8 +8,8 @@ import {
 import { Logger } from '@nestjs/common';
 import { contextFromParams, isInternalContext, lazyLogInput } from './log-extract.js';
 import {
-  type LogSinkInput,
   isTelescopeRecordingLog,
+  type LogSinkInput,
   setTelescopeLogSink,
   withTelescopeLogRecording,
 } from './log-sink.js';

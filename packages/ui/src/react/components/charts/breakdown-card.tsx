@@ -1,4 +1,3 @@
-import type { JSX } from 'react';
 import { useMemo } from 'react';
 import { Bar, BarChart, Cell, Pie, PieChart } from 'recharts';
 import {

@@ -1,21 +1,21 @@
 // packages/core/src/pulse/pulse.service.ts
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { collectEntriesInWindow } from '../metrics/collect-window.js';
-import { type TimeseriesReport, bucketTimeseries } from '../metrics/timeseries.js';
+import { bucketTimeseries, type TimeseriesReport } from '../metrics/timeseries.js';
 import { TELESCOPE_STORAGE } from '../nest/telescope.options.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
 import { ScopedAggregateUnsupported } from '../storage/tenant-scoped-storage.js';
 import {
+  aggregatePulseInStore,
   PULSE_CARDS,
   type PulseCard,
   type PulsePlan,
-  aggregatePulseInStore,
 } from './pulse-from-store.js';
 import {
-  type PulseAggregates,
-  type PulseSummary,
   aggregatePulse,
   finalizePulse,
+  type PulseAggregates,
+  type PulseSummary,
 } from './pulse-summary.js';
 
 const DEFAULT_TOP_N = 5;

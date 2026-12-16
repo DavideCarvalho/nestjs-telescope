@@ -79,8 +79,8 @@ export type {
   StatusPageSyncDeps,
 } from './status-pages.js';
 export {
-  StatusPageSync,
   componentStatuses,
+  StatusPageSync,
   statusForKey,
   statusPageRequests,
 } from './status-pages.js';

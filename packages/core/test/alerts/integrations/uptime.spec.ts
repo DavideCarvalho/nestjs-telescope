@@ -1,7 +1,6 @@
 import { Logger } from '@nestjs/common';
 // packages/core/test/alerts/integrations/uptime.spec.ts
-import { afterEach, describe, expect, it } from 'vitest';
-import { vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { customChannel } from '../../../src/alerts/alert-channel.js';
 import {
   type UptimeCheckState as CheckState,
@@ -15,8 +14,8 @@ import {
   heartbeatRequests,
 } from '../../../src/alerts/integrations/heartbeats.js';
 import {
-  StatusPageSync,
   componentStatuses,
+  StatusPageSync,
   statusForKey,
 } from '../../../src/alerts/integrations/status-pages.js';
 import { TelescopeAlerter } from '../../../src/alerts/telescope-alerter.js';
@@ -370,7 +369,7 @@ describe('StatusPageSync', () => {
       (c) =>
         c.url.endsWith('/incidents/inc-9') && (c.json as any).incident.status === 'investigating',
     );
-    expect((update?.json as any).incident).toMatchObject({
+    expect((update!.json as any).incident).toMatchObject({
       component_ids: ['cRedis', 'cPg'],
       components: { cRedis: 'major_outage', cPg: 'major_outage' },
     });
@@ -381,7 +380,7 @@ describe('StatusPageSync', () => {
     states = [up('redis'), up('postgres')];
     await sync.tick();
     const resolve = calls.slice(before).find((c) => c.url.endsWith('/incidents/inc-9'));
-    expect((resolve?.json as any).incident).toMatchObject({
+    expect((resolve!.json as any).incident).toMatchObject({
       status: 'resolved',
       components: { cRedis: 'operational', cPg: 'operational' },
     });

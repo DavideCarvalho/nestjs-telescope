@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetConsoleCache } from '../console-data';
 import type { AviaryShellConfig } from '../shell-config';
 import { AppShell, type NavSection } from './app-shell';
-import { type SearchCommand, filterCommands, matchScore } from './console-search';
+import { filterCommands, matchScore, type SearchCommand } from './console-search';
 import { consoleCommands, pageCommands } from './navigation';
 
 function respond(body: unknown, status = 200) {

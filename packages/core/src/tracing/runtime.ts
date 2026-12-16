@@ -4,7 +4,7 @@
 // whether incoming traces are continued, whether requests start traces, and where a
 // nestjs-context trace id comes from. On a `Symbol.for()` slot, like the scope.
 import { activeOtelSpan, isTelescopeWork } from '../otel/telescope-runtime.js';
-import { type TraceScope, currentTraceScope, newTraceScope, runInTraceScope } from './scope.js';
+import { currentTraceScope, newTraceScope, runInTraceScope, type TraceScope } from './scope.js';
 import {
   formatTraceparent,
   isTraceId,

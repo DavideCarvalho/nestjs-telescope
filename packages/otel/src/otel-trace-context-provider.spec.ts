@@ -1,8 +1,8 @@
 import {
   type Context,
   type ContextManager,
-  ROOT_CONTEXT,
   context,
+  ROOT_CONTEXT,
   trace,
 } from '@opentelemetry/api';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';

@@ -8,8 +8,8 @@ import {
   CHART_THEME,
   type ChartExtraRow,
   type ChartRow,
-  SERIES_COLORS,
   chartTooltip,
+  SERIES_COLORS,
 } from './chart-kit';
 
 const percent = (fraction: number) => `${(fraction * 100).toFixed(fraction < 0.1 ? 1 : 0)}%`;

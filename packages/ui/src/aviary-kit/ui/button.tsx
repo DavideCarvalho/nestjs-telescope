@@ -1,7 +1,7 @@
 // Vendored from shadcn/ui, registry style "base-vega" (Base UI flavour), item "button".
 // Fetched 2026-11-13 from https://ui.shadcn.com/r/styles/base-vega/button.json. Local edits are marked "aviary:".
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import { type VariantProps, cva } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/utils';
 
 const buttonVariants = cva(

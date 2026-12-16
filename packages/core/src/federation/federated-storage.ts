@@ -7,10 +7,10 @@
 import { Logger } from '@nestjs/common';
 import type { Entry } from '../entry/entry.js';
 import {
+  mergeHistograms,
   type RollupBucket,
   type RollupDelta,
   type RollupStore,
-  mergeHistograms,
 } from '../rollup/rollup-store.js';
 import { decodeCursor, encodeCursor } from '../storage/cursor.js';
 import type {
@@ -27,11 +27,11 @@ import type {
   TagQuery,
 } from '../storage/storage-provider.js';
 import {
-  type TenantView,
   activeTenantView,
   openTenantView,
-  withTenantView,
+  type TenantView,
   withoutTenantView,
+  withTenantView,
 } from '../storage/tenant-scoped-storage.js';
 import type { FederatedStorageSource } from './config.js';
 import { activeFederationScope } from './scope.js';
@@ -49,11 +49,7 @@ interface Member {
 const DEFAULT_LIMIT = 50;
 /** This app's store's optional maintenance methods, passed through. */
 type OwnCapability =
-  | 'pruneScoped'
-  | 'pruneScopedBatch'
-  | 'tryAcquireLease'
-  | 'releaseLease'
-  | 'markFamilySeen';
+  'pruneScoped' | 'pruneScopedBatch' | 'tryAcquireLease' | 'releaseLease' | 'markFamilySeen';
 /** Optional reads: offered when every store a read goes to offers them. */
 const READ_CAPABILITIES = new Set(['aggregate', 'queryRollups']);
 /** Every optional method, hidden when not offered. */

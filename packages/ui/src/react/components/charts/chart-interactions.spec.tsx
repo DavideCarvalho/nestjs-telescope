@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { cloneElement, isValidElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { activeChartLabel } from './chart-selection.js';
 import type { ChartSelection } from './chart-selection.js';
+import { activeChartLabel } from './chart-selection.js';
 
 // jsdom measures Recharts' ResponsiveContainer at 0x0, so its child chart never
 // renders any marks. Mock the container to hand its single child a fixed size —

@@ -5,7 +5,7 @@ import type { TelescopeClient } from '../../../client/telescope-client.js';
 import type { TelescopeMeta } from '../../../client/types.js';
 import { mockTelescopeClient } from '../../../testing/mock-telescope-client.js';
 import { TelescopeProvider } from '../../telescope-context.js';
-import { PanelActionsProvider, actionShownFor, fillFromRow } from './panel-actions.js';
+import { actionShownFor, fillFromRow, PanelActionsProvider } from './panel-actions.js';
 import { PanelTable } from './panel-table.js';
 import type { TableColumnSpec } from './table-columns.js';
 

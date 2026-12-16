@@ -4,8 +4,8 @@ import {
   type QueueMetricsReport,
   QueueSparkline,
   QueuesPanel,
-  WindowSelect,
   useQueues,
+  WindowSelect,
 } from '../../react/index.js';
 import { RowsSkeleton } from '../page-chrome.js';
 import { useWindowParam } from '../url-state.js';

@@ -13,12 +13,12 @@ import {
   ServerIcon,
 } from '../aviary-kit/icons';
 import { cn } from '../aviary-kit/lib/utils';
-import { readShellConfig } from '../aviary-kit/shell-config';
 import { AppShell, type NavItem, type NavSection } from '../aviary-kit/shell/app-shell';
 import type { SearchCommand } from '../aviary-kit/shell/console-search';
+import { readShellConfig } from '../aviary-kit/shell-config';
 import {
-  RetentionIndicator,
   allEntryTypes,
+  RetentionIndicator,
   useLiveTail,
   useMeta,
   visibleEntryTypes,

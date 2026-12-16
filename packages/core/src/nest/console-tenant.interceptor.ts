@@ -14,7 +14,7 @@ import { ModuleRef } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import { CONTEXT_ACCESSOR } from '../context/context-accessor.js';
 import { openFederationScope } from '../federation/scope.js';
-import { type TenantView, openTenantView } from '../storage/tenant-scoped-storage.js';
+import { openTenantView, type TenantView } from '../storage/tenant-scoped-storage.js';
 import { type ConsoleAppSelection, consoleAppsFor, requestedApp } from './console-app-scope.js';
 import { type ConsoleTenantSelection, consoleTenantsFor } from './console-tenant-scope.js';
 import {

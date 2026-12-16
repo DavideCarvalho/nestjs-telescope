@@ -4,7 +4,7 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { type VariantProps, cva } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { useIsMobile } from '../hooks/use-mobile';
 import { PanelLeftIcon } from '../icons';

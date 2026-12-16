@@ -10,11 +10,11 @@ import {
   type AiStepTiming,
   type AiUnpricedRow,
   type AiUsageReport,
+  relativeTime,
   StackedAreaChartCard,
   type StackedAreaRow,
-  WindowSelect,
-  relativeTime,
   useAi,
+  WindowSelect,
 } from '../../react/index.js';
 import {
   Badge,
@@ -286,7 +286,10 @@ function StepBar({ step, scaleMs }: { step: AiStepTiming; scaleMs: number }): Re
 export function RunDetail({
   run,
   onClose,
-}: { run: AiRunRow; onClose: () => void }): React.JSX.Element {
+}: {
+  run: AiRunRow;
+  onClose: () => void;
+}): React.JSX.Element {
   const scaleMs = Math.max(1, ...run.stepTimings.map((s) => (s.modelMs ?? 0) + s.toolsMs));
   return (
     <Panel>

@@ -2,17 +2,17 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { EntryType } from '../entry/entry.js';
 import { TELESCOPE_STORAGE } from '../nest/telescope.options.js';
-import { type RollupStore, floorToBucket, isRollupStore } from '../rollup/rollup-store.js';
+import { floorToBucket, isRollupStore, type RollupStore } from '../rollup/rollup-store.js';
 import type { EntryQuery, StorageProvider } from '../storage/storage-provider.js';
 import { ScopedAggregateUnsupported } from '../storage/tenant-scoped-storage.js';
 import { collectEntriesInWindow } from './collect-window.js';
-import { timeseriesFromRollups } from './timeseries-from-rollups.js';
 import {
-  type TimeseriesReport,
   bucketGeometry,
   bucketTimeseries,
+  type TimeseriesReport,
   timeseriesFromCounts,
 } from './timeseries.js';
+import { timeseriesFromRollups } from './timeseries-from-rollups.js';
 
 /** Metric universe queried when no explicit `type` filter is supplied. */
 const BUILTIN_METRICS: string[] = Object.values(EntryType);

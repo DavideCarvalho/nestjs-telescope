@@ -10,7 +10,7 @@ import {
   StartMessageMoveTaskCommand,
 } from '@aws-sdk/client-sqs';
 import { describe, expect, it, vi } from 'vitest';
-import { type SqsClientLike, createAwsSqsOps } from './aws-sqs-ops.js';
+import { createAwsSqsOps, type SqsClientLike } from './aws-sqs-ops.js';
 
 function makeClient(send: SqsClientLike['send']): SqsClientLike {
   return { send };

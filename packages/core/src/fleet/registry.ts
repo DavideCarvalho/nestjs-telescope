@@ -3,18 +3,18 @@ import { randomUUID } from 'node:crypto';
 import type { HealthChecks } from './checks.js';
 import {
   DEFAULT_DERIVE,
+  deriveFleet,
   type FleetApp,
   type FleetDeriveOptions,
   type InstanceRecord,
-  deriveFleet,
 } from './derive.js';
 import {
   type HeartbeatShipping,
   type InstanceHeartbeat,
   type InstanceState,
-  WEB_ROLE,
   normalizeRole,
   normalizeWatchers,
+  WEB_ROLE,
 } from './heartbeat.js';
 import type { FleetStore } from './store.js';
 

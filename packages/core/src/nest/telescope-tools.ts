@@ -1,6 +1,7 @@
 // packages/core/src/nest/telescope-tools.ts
-import { EntryType } from '../entry/entry.js';
+
 import type { Entry } from '../entry/entry.js';
+import { EntryType } from '../entry/entry.js';
 import { buildWaterfall } from '../metrics/waterfall.js';
 import type { PulseService } from '../pulse/pulse.service.js';
 import type { EntryQuery, StorageProvider } from '../storage/storage-provider.js';

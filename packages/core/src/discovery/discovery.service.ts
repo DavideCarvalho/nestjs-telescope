@@ -29,8 +29,8 @@ import type { ServerUrl } from '../topology/server-url.js';
 import { SERVER_URL } from '../topology/transport.js';
 import { attachDiscoveryToAxios } from './axios.js';
 import { DiscoveryClient } from './client.js';
-import { type ResolvedDiscovery, defaultSnapshotPath, resolveDiscovery } from './config.js';
-import { ServiceDirectory, publishDirectory } from './directory.js';
+import { defaultSnapshotPath, type ResolvedDiscovery, resolveDiscovery } from './config.js';
+import { publishDirectory, ServiceDirectory } from './directory.js';
 import { type InstalledRewrite, installFetchRewrite, installNodeHttpRewrite } from './rewrite.js';
 import { DiscoveryPublisher } from './server.js';
 

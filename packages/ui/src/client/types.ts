@@ -9,6 +9,7 @@ export type {
   ScheduleKind,
   ScheduleRunStatus,
 } from '@dudousxd/nestjs-telescope';
+
 import type { QueueActionName } from '@dudousxd/nestjs-telescope';
 
 /** Capability hints returned alongside the live queue list. */
@@ -345,8 +346,7 @@ export interface ProfilerStatus {
  * diagnoser failure) — surfaced rather than thrown, like {@link ExplainResult}.
  */
 export type DiagnoseResult =
-  | { ok: true; markdown: string; cached: boolean }
-  | { ok: false; message: string };
+  { ok: true; markdown: string; cached: boolean } | { ok: false; message: string };
 
 /**
  * Outcome of the read-only `GET /exceptions/:id/diagnosis`: the ALREADY-cached

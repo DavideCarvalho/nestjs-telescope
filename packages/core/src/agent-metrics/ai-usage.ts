@@ -1,12 +1,12 @@
 // packages/core/src/agent-metrics/ai-usage.ts
 import type { Entry } from '../entry/entry.js';
 import {
+  agentEventOfEntry,
   type RunObservation,
   type RunStatus,
+  readAgentEvent,
   type StepTiming,
   type UsageObservation,
-  agentEventOfEntry,
-  readAgentEvent,
 } from './agent-events.js';
 
 /** One row of a spend breakdown (by feature, model or actor). */

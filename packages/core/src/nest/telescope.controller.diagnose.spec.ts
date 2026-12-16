@@ -3,7 +3,7 @@ import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { DiagnoseContext, ExceptionDiagnoser } from '../ai/diagnoser.js';
 import type { ExceptionContent } from '../entry/content.js';
 import { type Entry, EntryType } from '../entry/entry.js';

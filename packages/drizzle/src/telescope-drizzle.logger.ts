@@ -9,14 +9,15 @@
 // `durationMs` are null and nothing is tagged `slow`. Durations of database calls come from the
 // OpenTelemetry `pg` instrumentation when a host runs it, which this logger then defers to (see
 // `markCoveredByTelescope` below).
-import {
-  EntryType,
-  type RecordInput,
-  queryFamilyHash,
-  telescopeRecord,
-} from '@dudousxd/nestjs-telescope';
+
 // Namespace import: `markCoveredByTelescope` is optional on older cores.
 import * as telescope from '@dudousxd/nestjs-telescope';
+import {
+  EntryType,
+  queryFamilyHash,
+  type RecordInput,
+  telescopeRecord,
+} from '@dudousxd/nestjs-telescope';
 import { DefaultLogger, type Logger } from 'drizzle-orm';
 
 export interface TelescopeDrizzleLoggerOptions {

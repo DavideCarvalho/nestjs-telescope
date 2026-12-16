@@ -7,8 +7,7 @@ import { isEntryId } from '../topology/wire.js';
 
 /** An app's store, or a function that builds it (called once, at boot). */
 export type FederatedStorageSource =
-  | StorageProvider
-  | (() => StorageProvider | Promise<StorageProvider>);
+  StorageProvider | (() => StorageProvider | Promise<StorageProvider>);
 
 /** One federated app: the store its own telescope writes, read by this console. */
 export interface FederatedAppOptions {

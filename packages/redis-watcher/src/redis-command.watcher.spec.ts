@@ -11,9 +11,9 @@ import {
   type BatchHandle,
   type BatchOrigin,
   type RecordInput,
-  type WatcherContext,
   resolveConfig,
   telescopeRuntime,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import { describe, expect, it } from 'vitest';
 import {

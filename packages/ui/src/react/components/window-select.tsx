@@ -7,7 +7,10 @@ export type WindowLabel = (typeof WINDOWS)[number];
 export function WindowSelect({
   value,
   onChange,
-}: { value: string; onChange: (w: string) => void }): React.JSX.Element {
+}: {
+  value: string;
+  onChange: (w: string) => void;
+}): React.JSX.Element {
   return (
     <Select
       value={value}

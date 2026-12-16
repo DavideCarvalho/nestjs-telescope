@@ -70,7 +70,7 @@ describe('toWireError', () => {
       }),
     );
 
-    expect((error?.tags?.blob as string).length).toBe(512);
+    expect((error!.tags!.blob as string).length).toBe(512);
     expect(error?.tags?.blob).toMatch(/…$/);
   });
 

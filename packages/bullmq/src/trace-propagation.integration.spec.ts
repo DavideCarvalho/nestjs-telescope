@@ -7,12 +7,12 @@ import 'reflect-metadata';
 import type { Entry } from '@dudousxd/nestjs-telescope';
 import {
   InMemoryStorageProvider,
-  TelescopeModule,
-  TelescopeService,
   newTraceScope,
   runInTraceScope,
+  TelescopeModule,
+  TelescopeService,
 } from '@dudousxd/nestjs-telescope';
-import { BullModule, Processor, WorkerHost, getQueueToken } from '@nestjs/bullmq';
+import { BullModule, getQueueToken, Processor, WorkerHost } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import type { Job, Queue } from 'bullmq';

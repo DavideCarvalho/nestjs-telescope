@@ -1,6 +1,7 @@
 // packages/mikro-orm/src/telescope-mikro-orm.logger.spec.ts
-import { setTelescopeRecordSink } from '@dudousxd/nestjs-telescope';
+
 import type { RecordInput } from '@dudousxd/nestjs-telescope';
+import { setTelescopeRecordSink } from '@dudousxd/nestjs-telescope';
 import type { LoggerOptions } from '@mikro-orm/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { telescopeMikroOrmLogger } from './telescope-mikro-orm.logger.js';

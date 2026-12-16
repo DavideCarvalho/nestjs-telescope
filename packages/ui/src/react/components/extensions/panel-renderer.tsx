@@ -1,4 +1,3 @@
-import type { JSX } from 'react';
 import type { Panel } from '../../../client/types.js';
 import { Button } from '../../ui/button.js';
 import { AreaChartCard } from '../charts/area-chart-card.js';

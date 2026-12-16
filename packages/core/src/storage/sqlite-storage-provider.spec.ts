@@ -42,7 +42,7 @@ describe('SqliteStorageProvider', () => {
     ]);
     const found = await store.find('1');
     expect(found?.id).toBe('1');
-    expect((found?.content as { a: number }).a).toBe(1);
+    expect((found!.content as { a: number }).a).toBe(1);
     expect(found?.batch.map((e) => e.id)).toEqual(['1', '2']);
   });
 

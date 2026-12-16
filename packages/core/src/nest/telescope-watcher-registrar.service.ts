@@ -17,8 +17,8 @@ import {
   type TelescopeModuleOptions,
 } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
-import { createWatcherContext } from './watcher-context.factory.js';
 import type { Watcher } from './watcher.js';
+import { createWatcherContext } from './watcher-context.factory.js';
 
 @Injectable()
 export class TelescopeWatcherRegistrar implements OnApplicationBootstrap, OnApplicationShutdown {

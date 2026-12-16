@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
 import type { Entry } from '../entry/entry.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import { TelescopeCrashCapture } from './telescope-crash-capture.service.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeCrashCapture } from './telescope-crash-capture.service.js';
 
 /**
  * Vitest installs its OWN `unhandledRejection` / `uncaughtException` listeners

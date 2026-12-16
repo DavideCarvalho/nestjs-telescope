@@ -10,7 +10,7 @@ import type {
   QueueSummary,
 } from '@dudousxd/nestjs-telescope';
 import { DiscoveryService } from '@nestjs/core';
-import { type QueueLike, discoverQueues, hasJobOps } from './queue-discovery.js';
+import { discoverQueues, hasJobOps, type QueueLike } from './queue-discovery.js';
 
 // BullMQ list names accepted by Queue.getJobs()/getJobCounts(). 'waiting' maps
 // to the internal 'wait' list (BullMQ also accepts 'waiting' as an alias, but

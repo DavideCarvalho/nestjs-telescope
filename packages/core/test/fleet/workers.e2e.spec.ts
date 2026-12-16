@@ -8,16 +8,16 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  InMemoryStorageProvider,
-  TelescopeFleet,
-  TelescopeModule,
-  type TelescopeModuleOptions,
   checks,
   createIngestHandler,
   hmacTenantVerifier,
+  InMemoryStorageProvider,
   ingestBatch,
   markFleetWorker,
   signTenantToken,
+  TelescopeFleet,
+  TelescopeModule,
+  type TelescopeModuleOptions,
 } from '../../src/index.js';
 
 const SECRET = 'workers-secret';

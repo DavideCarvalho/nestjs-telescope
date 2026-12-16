@@ -5,7 +5,7 @@
 import type { StorageProvider } from '../storage/storage-provider.js';
 import type { TelescopeServerUrlSource } from './server-url.js';
 import type { TenantTokenSource, TenantVerifier } from './tenant-auth.js';
-import { type TenantTransport, httpTransport } from './transport.js';
+import { httpTransport, type TenantTransport } from './transport.js';
 import { isEntryId } from './wire.js';
 
 export type TelescopeTopology = 'standalone' | 'control-plane' | 'tenant';

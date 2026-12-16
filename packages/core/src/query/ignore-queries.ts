@@ -15,9 +15,7 @@ import type { RecordInput } from '../entry/entry.js';
  *   `true` to ignore it.
  */
 export type QueryIgnoreRule =
-  | string
-  | RegExp
-  | ((sql: string, content: Record<string, unknown>) => boolean);
+  string | RegExp | ((sql: string, content: Record<string, unknown>) => boolean);
 
 const normalize = (sql: string): string => sql.replace(/\s+/g, ' ').trim().toLowerCase();
 

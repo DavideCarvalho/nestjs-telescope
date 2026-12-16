@@ -2,7 +2,7 @@
 // HTTP: one trace across both, the callee nested under the caller in the waterfall, an app column,
 // and a viewer limited to some apps seeing only their spans.
 import 'reflect-metadata';
-import { type IncomingHttpHeaders, type Server, createServer } from 'node:http';
+import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import {
   Controller,

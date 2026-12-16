@@ -5,8 +5,8 @@ import { durationToMs } from '../config/parse-duration.js';
 import { type Entry, EntryType } from '../entry/entry.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
 import {
-  type TenantView,
   activeTenantView,
+  type TenantView,
   withTenantView,
 } from '../storage/tenant-scoped-storage.js';
 import { buildDiagnoseContext } from './diagnose-context-builder.js';

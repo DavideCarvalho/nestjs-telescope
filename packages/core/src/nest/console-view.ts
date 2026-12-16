@@ -5,11 +5,11 @@
 import { readTenancy, tenantTagPrefix } from '../context/tenancy.js';
 import { federatedAppNames } from '../federation/config.js';
 import { type FederationScope, federationScopeOf } from '../federation/scope.js';
-import { type TenantView, intersectViews, tenantViewOf } from '../storage/tenant-scoped-storage.js';
+import { intersectViews, type TenantView, tenantViewOf } from '../storage/tenant-scoped-storage.js';
 import {
+  appViewOf,
   type ConsoleAppSelection,
   type ConsoleApps,
-  appViewOf,
   selectConsoleApp,
 } from './console-app-scope.js';
 import {

@@ -1,4 +1,3 @@
-import type { JSX } from 'react';
 import type { Panel } from '../../../client/types.js';
 import { RowActionButton } from './panel-actions.js';
 import type { PanelColumnDef, PanelRow } from './table-features.js';

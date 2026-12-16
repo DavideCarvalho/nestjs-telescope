@@ -1,15 +1,15 @@
-import { type JSX, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Table, TableBody, TableCell, TableRow } from '../../ui/table.js';
 import { PanelColumnMenu } from './panel-column-menu.js';
 import { PanelTableHeader } from './panel-table-header.js';
-import { type TableColumnSpec, buildPanelColumns } from './table-columns.js';
+import { buildPanelColumns, type TableColumnSpec } from './table-columns.js';
 import {
   type ColumnFiltersState,
   type ColumnVisibilityState,
-  type PanelRow,
-  type SortingState,
   flexRender,
+  type PanelRow,
   panelTableFeatures,
+  type SortingState,
   useTable,
 } from './table-features.js';
 import type { TableFilterState, TableSortState } from './table-query.js';

@@ -1,7 +1,7 @@
 import type { ClientExceptionContent, Entry, ExceptionContent } from '@dudousxd/nestjs-telescope';
 import { EntryType } from '@dudousxd/nestjs-telescope';
 import type { WireError } from '../wire/telemetry-wire.js';
-import { type WireTags, asRecord, nonEmptyString, putTag, tagsOrUndefined } from './tag-values.js';
+import { asRecord, nonEmptyString, putTag, tagsOrUndefined, type WireTags } from './tag-values.js';
 
 /** How many `ExceptionContent.context` keys may reach the wire. */
 const MAX_CONTEXT_TAGS = 8;

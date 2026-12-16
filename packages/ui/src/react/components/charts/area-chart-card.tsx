@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useId, useMemo } from 'react';
 import { Area, AreaChart, Brush, CartesianGrid, XAxis, YAxis } from 'recharts';
 import {
@@ -9,7 +9,7 @@ import {
   chartColorVar,
 } from '../../ui/chart.js';
 import { ChartCard, ChartEmptyState } from './chart-card.js';
-import { type ChartSelection, activeChartLabel, chartSelection } from './chart-selection.js';
+import { activeChartLabel, type ChartSelection, chartSelection } from './chart-selection.js';
 import { ACCENT_HEX, chartConfig } from './chart-theme.js';
 
 export interface AreaChartPoint {

@@ -12,8 +12,8 @@ import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.j
 import { SqliteStorageProvider } from '../storage/sqlite-storage-provider.js';
 import type { EntryAggregation, StorageProvider } from '../storage/storage-provider.js';
 import {
-  ScopedAggregateUnsupported,
   asTenantScopedStorage,
+  ScopedAggregateUnsupported,
   tenantViewOf,
   withTenantView,
 } from '../storage/tenant-scoped-storage.js';

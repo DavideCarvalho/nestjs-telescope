@@ -22,8 +22,8 @@ import { isFleetRule } from './alert-rule.js';
 import { FleetRuleEvaluator, type FleetSource } from './fleet-rules.js';
 import {
   type CheckStateSource,
-  type UptimeCheckState,
   publishedCheckStates,
+  type UptimeCheckState,
 } from './integrations/check-states.js';
 import { HeartbeatMonitor } from './integrations/heartbeats.js';
 import { routesTo } from './integrations/incident.js';

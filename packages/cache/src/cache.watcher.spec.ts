@@ -3,8 +3,8 @@ import {
   type BatchHandle,
   type BatchOrigin,
   type RecordInput,
-  type WatcherContext,
   resolveConfig,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { describe, expect, it, vi } from 'vitest';

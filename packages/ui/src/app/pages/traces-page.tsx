@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeftIcon, ChevronRightIcon } from '../../aviary-kit/icons';
 import { Button } from '../../aviary-kit/ui/button';
 import type { TraceSummary } from '../../client/index.js';
-import { WindowSelect, dotForType, relativeTime, useTraces } from '../../react/index.js';
+import { dotForType, relativeTime, useTraces, WindowSelect } from '../../react/index.js';
 import { PageEmpty, RowsSkeleton, TelescopePage } from '../page-chrome.js';
 import { useWindowParam } from '../url-state.js';
 import { useAppLabels } from './trace-page.js';

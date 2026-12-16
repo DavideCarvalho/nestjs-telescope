@@ -49,11 +49,12 @@ import {
   type TracesResult,
   TracesService,
 } from '../metrics/traces.service.js';
-import { type Waterfall, buildWaterfall } from '../metrics/waterfall.js';
+import { buildWaterfall, type Waterfall } from '../metrics/waterfall.js';
 import { CPU_PROFILE_ENTRY_TYPE, ProfilerService } from '../profiling/profiler.service.js';
 import type { CpuProfileContent } from '../profiling/types.js';
 import { type PulseResult, PulseService } from '../pulse/pulse.service.js';
 import {
+  isQueueState,
   QUEUE_ACTIONS,
   type QueueActionName,
   type QueueCounts,
@@ -61,7 +62,6 @@ import {
   type QueueJobDetail,
   type QueueManager,
   type QueueSummary,
-  isQueueState,
 } from '../queue/queue-manager.js';
 import { QueueManagerRegistry } from '../queue/queue-manager.registry.js';
 import type { ScheduledTask } from '../schedule/schedule-manager.js';
@@ -75,26 +75,26 @@ import type {
 } from '../storage/storage-provider.js';
 import {
   activeTenantView,
-  withTenantView,
   withoutTenantView,
+  withTenantView,
 } from '../storage/tenant-scoped-storage.js';
 // packages/core/src/nest/telescope.controller.ts
 import { TelescopeKnownApps } from '../topology/known-apps.js';
 import { APP_TAG_PREFIX } from '../topology/wire.js';
 import {
+  appViewOf,
   type ConsoleAppSelection,
   type ConsoleApps,
   type ConsoleAppsInfo,
-  appViewOf,
   restrictsApps,
   selectConsoleApp,
 } from './console-app-scope.js';
-import type { ConsoleTenancyInfo } from './console-tenant-scope.js';
 import {
   consoleAppCallOf,
   consoleTenantCallOf,
   consoleTenantViewOf,
 } from './console-tenant.interceptor.js';
+import type { ConsoleTenancyInfo } from './console-tenant-scope.js';
 import { resolveConsoleView } from './console-view.js';
 import { auditExtensionAction, consoleCallerOf } from './extension-audit.js';
 import { createExtensionContext } from './extension-context.factory.js';
@@ -117,15 +117,15 @@ import {
   toProviderQuery,
 } from './list-wire.js';
 import { type ReplayResult, replayRequest } from './request-replay.js';
-import { type PruneRun, TelescopePruner } from './telescope-pruner.service.js';
+import type { TelescopeModuleOptions } from './telescope.options.js';
 import {
   TELESCOPE_CONFIG,
   TELESCOPE_EXTENSIONS,
   TELESCOPE_OPTIONS,
   TELESCOPE_STORAGE,
 } from './telescope.options.js';
-import type { TelescopeModuleOptions } from './telescope.options.js';
 import { type TelescopeHealth, type TelescopeMeta, TelescopeService } from './telescope.service.js';
+import { type PruneRun, TelescopePruner } from './telescope-pruner.service.js';
 
 /** Entries per page of `GET entries`: the default, and the cap (a trace's waterfall reads 500). */
 const ENTRY_PAGE = { defaultSize: 50, maxSize: 500 } as const;

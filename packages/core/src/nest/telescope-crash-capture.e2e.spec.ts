@@ -8,9 +8,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Entry } from '../entry/entry.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
 import type { TraceContext } from '../trace/trace-context-provider.js';
-import { TelescopeCrashCapture } from './telescope-crash-capture.service.js';
 import { TelescopeModule } from './telescope.module.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeCrashCapture } from './telescope-crash-capture.service.js';
 
 /**
  * A stand-in for an OpenTelemetry context provider: an ALS entered by a raw

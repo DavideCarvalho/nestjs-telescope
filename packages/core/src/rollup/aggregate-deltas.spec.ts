@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import type { Entry } from '../entry/entry.js';
 import { aggregateDeltas } from './aggregate-deltas.js';
 import {
-  HISTOGRAM_BUCKET_COUNT,
-  type RollupDelta,
   emptyHistogram,
   floorToBucket,
+  HISTOGRAM_BUCKET_COUNT,
   histogramBucketIndex,
   incrementHistogram,
+  type RollupDelta,
 } from './rollup-store.js';
 
 /** Builds the expected histogram from a list of durations (nulls skipped). */

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LAST_PAGE_META } from '../testing/mock-telescope-client.js';
-import { NO_APPS, createTelescopeClient, pageApp, withConsoleScope } from './telescope-client.js';
+import { createTelescopeClient, NO_APPS, pageApp, withConsoleScope } from './telescope-client.js';
 
 function jsonResponse(body: unknown): Response {
   return { ok: true, status: 200, json: async () => body } as Response;

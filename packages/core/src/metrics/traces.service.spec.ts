@@ -72,7 +72,7 @@ describe('TracesService', () => {
     expect(result.traces[0]?.rootLabel).toBe('GET /a');
     const withContent = getSpy.mock.calls.filter((call) => !(call[0] as EntryQuery).omitContent);
     expect(withContent).toHaveLength(1);
-    expect((withContent[0]?.[0] as EntryQuery).ids).toHaveLength(1);
+    expect((withContent[0]![0] as EntryQuery).ids).toHaveLength(1);
   });
 
   it('rejects a non-positive window', async () => {

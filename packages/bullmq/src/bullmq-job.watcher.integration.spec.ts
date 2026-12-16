@@ -30,7 +30,7 @@ import {
   type TraceContext,
   type TraceContextProvider,
 } from '@dudousxd/nestjs-telescope';
-import { BullModule, Processor, WorkerHost, getQueueToken } from '@nestjs/bullmq';
+import { BullModule, getQueueToken, Processor, WorkerHost } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 import type { Job, Queue } from 'bullmq';

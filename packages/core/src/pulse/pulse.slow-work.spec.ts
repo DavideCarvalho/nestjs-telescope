@@ -8,8 +8,8 @@ import type { Entry } from '../entry/entry.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
 import { SqliteStorageProvider } from '../storage/sqlite-storage-provider.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
-import { durableStepName, rankSlowWork, slowWorkKind } from './pulse-summary.js';
 import { PulseService } from './pulse.service.js';
+import { durableStepName, rankSlowWork, slowWorkKind } from './pulse-summary.js';
 
 let seq = 0;
 function entry(type: string, extra: Partial<Entry>): Entry {

@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
 import { ExtensionRegistry } from '../extension/registry.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import { TelescopeWatcherRegistrar } from './telescope-watcher-registrar.service.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeWatcherRegistrar } from './telescope-watcher-registrar.service.js';
 import type { Watcher } from './watcher.js';
 
 describe('TelescopeWatcherRegistrar', () => {

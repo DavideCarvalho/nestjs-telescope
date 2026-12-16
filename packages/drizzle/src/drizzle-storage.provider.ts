@@ -42,15 +42,14 @@ import type {
   TagQuery,
 } from '@dudousxd/nestjs-telescope';
 import {
-  HISTOGRAM_BUCKET_COUNT,
   decodeCursor,
   encodeCursor,
+  HISTOGRAM_BUCKET_COUNT,
   isBatchOrigin,
   mergeHistograms,
   normalizeHistogram,
 } from '@dudousxd/nestjs-telescope';
 import {
-  type SQL,
   and,
   asc,
   desc,
@@ -64,9 +63,10 @@ import {
   lte,
   notInArray,
   or,
+  type SQL,
   sql,
 } from 'drizzle-orm';
-import { type NodePgDatabase, drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import { aggregateSql, numbered } from './aggregate-sql.js';
 import { qualified, reconcileSchema } from './boot-ddl.js';

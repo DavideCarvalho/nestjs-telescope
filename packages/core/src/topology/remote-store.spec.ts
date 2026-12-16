@@ -4,7 +4,7 @@ import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.j
 import { resolveTopology } from './config.js';
 import { RemoteTelescopeStore } from './remote-store.js';
 import { hmacTenantVerifier } from './tenant-auth.js';
-import { type SendResult, type TenantTransport, httpTransport, ingestUrl } from './transport.js';
+import { httpTransport, ingestUrl, type SendResult, type TenantTransport } from './transport.js';
 import type { IngestBatch } from './wire.js';
 
 function entry(id: string, content: unknown = { uri: `/${id}` }): Entry {

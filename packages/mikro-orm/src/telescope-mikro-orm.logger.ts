@@ -1,12 +1,13 @@
 // packages/mikro-orm/src/telescope-mikro-orm.logger.ts
-import {
-  EntryType,
-  type RecordInput,
-  queryFamilyHash,
-  telescopeRecord,
-} from '@dudousxd/nestjs-telescope';
+
 // Namespace import: `markCoveredByTelescope` is new in core 3, so with core 2 the call below is skipped.
 import * as telescope from '@dudousxd/nestjs-telescope';
+import {
+  EntryType,
+  queryFamilyHash,
+  type RecordInput,
+  telescopeRecord,
+} from '@dudousxd/nestjs-telescope';
 import { DefaultLogger, type LogContext, type LoggerOptions } from '@mikro-orm/core';
 
 export interface TelescopeLoggerOptions {

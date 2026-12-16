@@ -4,8 +4,8 @@
 // for the console's calls (the API, the dev tools, the switcher's search); anything else (the
 // recorder, the pruner, the alerter) runs outside a scope and only touches this app's own store.
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { type ConsoleAppSelection, appViewOf } from '../nest/console-app-scope.js';
-import { type TenantView, intersectViews } from '../storage/tenant-scoped-storage.js';
+import { appViewOf, type ConsoleAppSelection } from '../nest/console-app-scope.js';
+import { intersectViews, type TenantView } from '../storage/tenant-scoped-storage.js';
 
 /** One store a call reads: this app's own (`app: null`) or a federated app's, through `view`. */
 export interface FederationMember {

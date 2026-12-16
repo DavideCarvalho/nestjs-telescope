@@ -12,7 +12,14 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-telescope/issues"
   },
-  "keywords": ["nestjs", "telescope", "parquet", "s3", "storage", "observability"],
+  "keywords": [
+    "nestjs",
+    "telescope",
+    "parquet",
+    "s3",
+    "storage",
+    "observability"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "sideEffects": false,
@@ -25,7 +32,11 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist/", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
@@ -33,9 +44,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit"
   },
   "dependencies": {
-    "hyparquet": "1.31.5",
-    "hyparquet-compressors": "1.1.2",
-    "hyparquet-writer": "0.17.0"
+    "hyparquet": "1.35.1",
+    "hyparquet-compressors": "1.1.5",
+    "hyparquet-writer": "0.18.9"
   },
   "peerDependencies": {
     "@aws-sdk/client-s3": ">=3.0.0",
@@ -52,17 +63,17 @@
     }
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "3.1154.0",
-    "@duckdb/node-api": "1.5.6-r.1",
+    "@aws-sdk/client-s3": "3.1191.0",
+    "@duckdb/node-api": "2.0.1-r.1",
     "@dudousxd/nestjs-telescope": "workspace:*",
     "@dudousxd/nestjs-telescope-testing": "workspace:*",
-    "@nestjs/common": "12.0.3",
-    "@types/node": "24.19.2",
+    "@nestjs/common": "12.7.1",
+    "@types/node": "26.6.12",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
-    "typescript": "5.9.3",
-    "uuid": "11.1.1",
-    "vitest": "3.2.7"
+    "typescript": "7.0.2",
+    "uuid": "14.0.3",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

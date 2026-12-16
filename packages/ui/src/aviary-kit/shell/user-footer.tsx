@@ -80,7 +80,6 @@ export function UserFooter({ viewer, signOut }: { viewer?: Viewer; signOut?: Sig
               title="Sign out"
               className="text-dim"
               nativeButton={false}
-              // biome-ignore lint/a11y/useAnchorContent: Base UI renders the icon into this anchor; it carries aria-label
               render={<a href={signOut.href} />}
             >
               <SignOutIcon className="size-[13px]" />

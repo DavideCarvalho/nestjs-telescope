@@ -9,11 +9,11 @@ import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.j
 import { isPropagationTarget, resolvePropagation } from './config.js';
 import { injectIntoClientRequest, injectIntoUndiciRequest } from './outbound.js';
 import {
-  TELESCOPE_TRACING_KEY,
-  type TelescopeTracingSlot,
   outgoingTraceHeaders,
   publishTracingSlot,
   setTracingRuntime,
+  TELESCOPE_TRACING_KEY,
+  type TelescopeTracingSlot,
   traceScopeForRequest,
 } from './runtime.js';
 import { newTraceScope, runInTraceScope } from './scope.js';

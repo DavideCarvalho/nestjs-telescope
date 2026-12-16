@@ -8,11 +8,11 @@
 // with an explicit token.
 import 'reflect-metadata';
 import type { Entry } from '@dudousxd/nestjs-telescope';
-import { TelescopeModule, TelescopeService, detectNPlusOne } from '@dudousxd/nestjs-telescope';
+import { detectNPlusOne, TelescopeModule, TelescopeService } from '@dudousxd/nestjs-telescope';
 import { Controller, Get, type INestApplication, Inject, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { eq } from 'drizzle-orm';
-import { type NodePgDatabase, drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { integer, pgTable, text } from 'drizzle-orm/pg-core';
 import pg from 'pg';
 import request from 'supertest';
@@ -106,7 +106,7 @@ describe.skipIf(postgres.skipReason !== null)('telescopeDrizzleLogger in a Nest 
     expect(req).toBeDefined();
     const queries = all.filter((e) => e.type === 'query' && e.batchId === req?.batchId);
     expect(queries).toHaveLength(1);
-    expect((queries[0]?.content as { sql: string }).sql).toMatch(/from "author"/);
+    expect((queries[0]!.content as { sql: string }).sql).toMatch(/from "author"/);
   });
 
   it('lets the N+1 detector see a loop of identical queries in one request', async () => {

@@ -1,10 +1,10 @@
 // packages/core/src/rollup/aggregate-deltas.ts
 import type { Entry } from '../entry/entry.js';
 import {
-  type RollupDelta,
   emptyHistogram,
   floorToBucket,
   incrementHistogram,
+  type RollupDelta,
 } from './rollup-store.js';
 
 /**

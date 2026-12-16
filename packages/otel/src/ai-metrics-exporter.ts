@@ -1,13 +1,13 @@
 // packages/otel/src/ai-metrics-exporter.ts
 import {
-  AGENT_METRICS,
   AGENT_METRIC_BUCKETS_MS,
+  AGENT_METRICS,
   type AgentMetricKey,
   type AgentObservation,
-  type TelescopeExtension,
-  type Watcher,
   agentMetricPoints,
   subscribeAgentObservations,
+  type TelescopeExtension,
+  type Watcher,
 } from '@dudousxd/nestjs-telescope';
 import { type Counter, type Histogram, type Meter, metrics } from '@opentelemetry/api';
 

@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import {
-  UseConsoleAuthorize,
   consoleAuthorizeMissingWarning,
   dynamicController,
   normalizeTelescopePath,
+  UseConsoleAuthorize,
 } from '@dudousxd/nestjs-telescope';
 import {
   type DynamicModule,

@@ -69,9 +69,9 @@ import type {
   TagQuery,
 } from '@dudousxd/nestjs-telescope';
 import {
-  HISTOGRAM_BUCKET_COUNT,
   decodeCursor,
   encodeCursor,
+  HISTOGRAM_BUCKET_COUNT,
   isBatchOrigin,
   mergeHistograms,
   normalizeHistogram,
@@ -80,8 +80,8 @@ import type { EntityManager, EntityMetadata, FilterQuery, Options } from '@mikro
 import { MikroORM, raw } from '@mikro-orm/core';
 import { aggregateSql } from './aggregate-sql.js';
 import {
-  OVERVIEW_INDEX_NAMES,
   keepForeignIndexes,
+  OVERVIEW_INDEX_NAMES,
   overviewIndexStatements,
 } from './overview-indexes.js';
 import { TelescopeEntry, type TelescopeEntryRow } from './telescope-entry.entity.js';

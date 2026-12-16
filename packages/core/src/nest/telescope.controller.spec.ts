@@ -17,10 +17,10 @@ import type { PulseService } from '../pulse/pulse.service.js';
 import type { QueueManagerRegistry } from '../queue/queue-manager.registry.js';
 import type { ScheduleManagerRegistry } from '../schedule/schedule-manager.registry.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import type { TelescopePruner } from './telescope-pruner.service.js';
 import { TelescopeController } from './telescope.controller.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
+import type { TelescopePruner } from './telescope-pruner.service.js';
 
 function entry(over: Partial<Entry>): Entry {
   return {

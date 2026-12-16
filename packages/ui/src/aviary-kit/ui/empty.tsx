@@ -1,6 +1,6 @@
 // Vendored from shadcn/ui, registry style "base-vega" (Base UI flavour), item "empty".
 // Fetched 2026-11-13 from https://ui.shadcn.com/r/styles/base-vega/empty.json. Local edits are marked "aviary:".
-import { type VariantProps, cva } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/utils';
 
 function Empty({ className, ...props }: React.ComponentProps<'div'>) {

@@ -2,13 +2,7 @@ import type { QueueState, QueueSummary } from '../../../client/index.js';
 import { useLiveQueues } from '../../use-telescope-queries.js';
 import { QUEUE_STATE_ORDER, STATE_ACCENT } from './queue-format.js';
 
-function CountBadge({
-  state,
-  value,
-}: {
-  state: QueueState;
-  value: number;
-}): React.JSX.Element {
+function CountBadge({ state, value }: { state: QueueState; value: number }): React.JSX.Element {
   const emphasize = state === 'failed' && value > 0;
   return (
     <span

@@ -8,8 +8,8 @@ import { SqliteDriver } from '@mikro-orm/sqlite';
 import { describe, expect, it } from 'vitest';
 import { MikroOrmStorageProvider } from './mikro-orm-storage.provider.js';
 import {
-  OVERVIEW_INDEX_NAMES,
   keepForeignIndexes,
+  OVERVIEW_INDEX_NAMES,
   overviewIndexStatements,
 } from './overview-indexes.js';
 

@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { TimeseriesBucket } from '../../client/index.js';
-import { StackedBars, deriveTypes, stackedBarLayout } from './stacked-bars.js';
+import { deriveTypes, StackedBars, stackedBarLayout } from './stacked-bars.js';
 
 const buckets: TimeseriesBucket[] = [
   { t: '', total: 3, byType: { request: 2, query: 1 } },

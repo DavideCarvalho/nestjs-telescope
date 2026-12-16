@@ -1,6 +1,6 @@
 // packages/core/src/sse/stream.controller.ts
 import { Controller, Inject, Sse } from '@nestjs/common';
-import { type Observable, merge, timer } from 'rxjs';
+import { merge, type Observable, timer } from 'rxjs';
 import { bufferTime, filter, map } from 'rxjs/operators';
 import { activeTenantView } from '../storage/tenant-scoped-storage.js';
 import { EntryEvents } from './entry-events.js';
