@@ -88,10 +88,10 @@ jobs:
 
       - name: Update the skills
         if: steps.changesets.outputs.found == 'true'
-        uses: pullfrog/pullfrog@v0.1.81
+        uses: pullfrog/pullfrog@v0.1.181
         with:
           prompt_file: .skills-prompt.txt
-          model: opencode-go/muse-spark-1.3-contributor
+          model: opencode-go/muse-ember-1.1
           push: restricted
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
