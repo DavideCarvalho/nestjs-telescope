@@ -1,23 +1,24 @@
 // packages/bullmq/src/bullmq-job.watcher.ts
+
+// Namespace import: `markFleetWorker` is new in core 5.7, so with an older core the call is skipped.
+import * as telescope from '@dudousxd/nestjs-telescope';
 import {
   EntryType,
   type RecordInput,
   type Watcher,
   type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
-// Namespace import: `markFleetWorker` is new in core 5.7, so with an older core the call is skipped.
-import * as telescope from '@dudousxd/nestjs-telescope';
 import { WorkerHost } from '@nestjs/bullmq';
 import { Logger } from '@nestjs/common';
 import { DiscoveryService } from '@nestjs/core';
-import { type JobLike, type JobStatus, buildJobContent } from './job-content.js';
+import { buildJobContent, type JobLike, type JobStatus } from './job-content.js';
 import {
-  type JobRunner,
-  type ProcessorInstrumentation,
   bindJobRunner,
   installProcessorInstrumentation,
   instrumentProcessor,
   isInstrumentedProcessor,
+  type JobRunner,
+  type ProcessorInstrumentation,
 } from './processor-instrumentation.js';
 import { installQueuePropagation, jobParentSpanId, runInJobTrace } from './trace-propagation.js';
 

@@ -1,5 +1,5 @@
 // packages/ui/src/react/components/flamegraph-view.tsx
-import { type JSX, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { FlameNode } from '../../client/index.js';
 import { flameColor, flameDepth, flattenFlame, formatProfileMs } from './flamegraph.js';
 

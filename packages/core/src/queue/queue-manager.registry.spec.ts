@@ -10,7 +10,6 @@ import type {
   QueueJobDetail,
   QueueManager,
   QueueManagerContext,
-  QueueState,
   QueueSummary,
 } from './queue-manager.js';
 import { QueueManagerRegistry } from './queue-manager.registry.js';

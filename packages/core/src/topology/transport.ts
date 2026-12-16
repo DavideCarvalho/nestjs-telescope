@@ -3,7 +3,7 @@
 // How a tenant's batches reach the control plane. HTTP is the default; broker drivers carry the
 // same batch in an envelope with the token.
 import type { IngestHandler } from './ingest.js';
-import { ServerUrl, type TelescopeServerUrlSource, assertServerUrlSource } from './server-url.js';
+import { assertServerUrlSource, ServerUrl, type TelescopeServerUrlSource } from './server-url.js';
 import type { IngestBatch } from './wire.js';
 
 /**

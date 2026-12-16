@@ -3,10 +3,10 @@
 // BullMQ: one job per batch. `bullmq` is an optional peer, imported only when this driver is used.
 import { createHash } from 'node:crypto';
 import {
-  type TenantTransport,
-  type TransportListener,
   importPeer,
   isDeadLetter,
+  type TenantTransport,
+  type TransportListener,
 } from '../transport.js';
 import type { IngestEnvelope } from '../wire.js';
 

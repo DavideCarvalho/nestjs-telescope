@@ -4,11 +4,11 @@ import { type Entry, EntryType } from '../entry/entry.js';
 import { TELESCOPE_STORAGE } from '../nest/telescope.options.js';
 import { estimatePercentileFromHistogram } from '../rollup/estimate-percentile.js';
 import {
-  type RollupStore,
   emptyHistogram,
   floorToBucket,
   isRollupStore,
   mergeHistograms,
+  type RollupStore,
 } from '../rollup/rollup-store.js';
 import type { EntryQuery, StorageProvider } from '../storage/storage-provider.js';
 import { collectEntriesInWindow } from './collect-window.js';

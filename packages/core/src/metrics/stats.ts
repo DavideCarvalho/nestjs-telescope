@@ -6,7 +6,7 @@ import type {
   RequestContent,
 } from '../entry/content.js';
 import { type Entry, EntryType } from '../entry/entry.js';
-import { type TimeseriesReport, bucketTimeseries } from './timeseries.js';
+import { bucketTimeseries, type TimeseriesReport } from './timeseries.js';
 
 export interface LatencyStats {
   count: number;

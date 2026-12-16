@@ -29,8 +29,7 @@ export type TenancyOption =
       nullRows?: 'tenantless' | 'shared';
     };
 export type Tenancy =
-  | { enabled: false }
-  | { enabled: true; nullRows: 'tenantless' | 'shared'; filter(): TenantFilter };
+  { enabled: false } | { enabled: true; nullRows: 'tenantless' | 'shared'; filter(): TenantFilter };
 
 interface FilterOptions {
   kinds?: string[];

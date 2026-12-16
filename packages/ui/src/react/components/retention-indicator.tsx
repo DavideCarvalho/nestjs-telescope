@@ -43,6 +43,7 @@ export function RetentionIndicator(): React.JSX.Element | null {
       )}
       {note ? (
         <span
+          role="note"
           aria-label={note}
           className="cursor-help rounded-full border border-line px-1 text-[9px] text-muted-foreground"
         >

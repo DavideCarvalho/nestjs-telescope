@@ -40,6 +40,7 @@ export function RowsSkeleton({
 }): React.JSX.Element {
   return (
     <div
+      role="progressbar"
       aria-busy="true"
       aria-label="Loading"
       className={cn('aviary-surface rounded-lg border border-border px-4 py-2', className)}
@@ -63,6 +64,7 @@ export function RowsSkeleton({
 export function BlockSkeleton({ height = 220 }: { height?: number }): React.JSX.Element {
   return (
     <div
+      role="progressbar"
       aria-busy="true"
       aria-label="Loading"
       className="aviary-surface flex flex-col gap-3 rounded-lg border border-border p-4"

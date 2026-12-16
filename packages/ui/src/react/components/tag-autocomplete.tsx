@@ -151,7 +151,6 @@ export function TagAutocomplete({
       {showList ? (
         <div
           id={listboxId}
-          // biome-ignore lint/a11y/useSemanticElements: a <select> can't render styled tag+count option rows; ARIA combobox listbox pattern
           role="listbox"
           aria-label="Tag suggestions"
           tabIndex={-1}
@@ -163,7 +162,6 @@ export function TagAutocomplete({
             <div
               key={suggestion.tag}
               id={`${listboxId}-option-${index}`}
-              // biome-ignore lint/a11y/useSemanticElements: <option> can't host the styled tag+count layout; ARIA combobox option pattern
               role="option"
               tabIndex={-1}
               aria-selected={index === highlight}

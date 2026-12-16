@@ -1,8 +1,8 @@
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
-import { TelescopeRequestMiddleware } from '../nest/telescope-request.middleware.js';
 import { TelescopeService } from '../nest/telescope.service.js';
+import { TelescopeRequestMiddleware } from '../nest/telescope-request.middleware.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
 import type { InspectorSessionLike } from './cpu-profiler.js';
 import { CpuProfiler } from './cpu-profiler.js';
@@ -172,6 +172,6 @@ describe('profiling — middleware integration', () => {
     const all = (await storage.get({})).data;
     const profile = all.find((e) => e.type === 'cpu_profile');
     expect(profile).toBeDefined();
-    expect((profile?.content as { reason: string }).reason).toBe('manual');
+    expect((profile!.content as { reason: string }).reason).toBe('manual');
   });
 });

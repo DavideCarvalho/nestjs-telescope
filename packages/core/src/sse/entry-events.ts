@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { Subject } from 'rxjs';
 import type { Observable } from 'rxjs';
+import { Subject } from 'rxjs';
 import { map } from 'rxjs/operators';
 import type { Entry } from '../entry/entry.js';
 

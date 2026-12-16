@@ -8,8 +8,8 @@ import {
   type Counter,
   type Histogram,
   type Meter,
-  type Tracer,
   metrics,
+  type Tracer,
   trace,
 } from '@opentelemetry/api';
 import { entryToSpan } from './entry-to-span.js';
@@ -35,7 +35,7 @@ export class TelescopeOtelExporter implements TelescopeExtension {
   private readonly counters = new Map<string, Counter>();
   private readonly histograms = new Map<string, Histogram>();
 
-  constructor(private readonly options: TelescopeOtelExporterOptions = {}) {
+  constructor(readonly options: TelescopeOtelExporterOptions = {}) {
     this.meter = options.meter ?? metrics.getMeter('telescope');
     this.tracer = options.tracer ?? trace.getTracer('telescope');
   }

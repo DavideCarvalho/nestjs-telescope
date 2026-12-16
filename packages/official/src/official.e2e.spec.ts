@@ -8,17 +8,17 @@ import {
   type AgentObservation,
   type Entry,
   InMemoryStorageProvider,
+  subscribeAgentObservations,
   TelescopeModule,
   TelescopeService,
   type TraceContext,
-  subscribeAgentObservations,
 } from '@dudousxd/nestjs-telescope';
 import { AiModule, AiService } from '@nestjs/ai';
 import { FakeModel } from '@nestjs/ai/testing';
 import { AuthenticationModule, TokenService } from '@nestjs/authentication';
 import { AuthorizationModule, Can, Policy } from '@nestjs/authorization';
 import { Controller, Get, type INestApplication, Inject, Injectable } from '@nestjs/common';
-import { InMemoryMailTransport, MailModule, MailTransport, Mailer } from '@nestjs/mail';
+import { InMemoryMailTransport, Mailer, MailModule, MailTransport } from '@nestjs/mail';
 import { CircuitBreakerPolicy, RetryPolicy } from '@nestjs/resilience';
 import { Test } from '@nestjs/testing';
 import { Workflow, WorkflowClient, type WorkflowContext, WorkflowsModule } from '@nestjs/workflows';
@@ -327,7 +327,7 @@ describe('official channels + @nestjs/ai usage (e2e, real packages)', () => {
       cacheReadTokens: 200,
       costSource: 'estimate',
     });
-    expect((usage?.content as { costUsd: number }).costUsd).toBeGreaterThan(0);
+    expect((usage!.content as { costUsd: number }).costUsd).toBeGreaterThan(0);
     expectSameTrace(batch, [usage!]);
     const fresh = observations.slice(before);
     expect(fresh).toEqual([

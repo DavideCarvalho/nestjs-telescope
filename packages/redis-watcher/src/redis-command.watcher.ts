@@ -1,12 +1,13 @@
 // packages/redis-watcher/src/redis-command.watcher.ts
+
+// Namespace import: `markCoveredByTelescope` is new in core 3, so with core 2 the call below is skipped.
+import * as telescope from '@dudousxd/nestjs-telescope';
 import {
   EntryType,
   type RecordInput,
   type Watcher,
   type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
-// Namespace import: `markCoveredByTelescope` is new in core 3, so with core 2 the call below is skipped.
-import * as telescope from '@dudousxd/nestjs-telescope';
 import { redactRedisArgs } from './redis-redaction.js';
 
 /** A single ioredis command, structurally. `name` is the command (e.g. `get`);

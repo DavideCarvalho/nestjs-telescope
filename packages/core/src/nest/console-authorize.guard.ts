@@ -29,8 +29,8 @@ import {
   type ConsoleDecision,
   resolveConsoleAuthorize,
 } from './console-authorize.js';
-import { rememberConsoleTenants } from './console-tenant-scope.js';
 import { ConsoleTenantInterceptor } from './console-tenant.interceptor.js';
+import { rememberConsoleTenants } from './console-tenant-scope.js';
 import { rememberConsoleCaller } from './extension-audit.js';
 import { TELESCOPE_OPTIONS } from './telescope.options.js';
 

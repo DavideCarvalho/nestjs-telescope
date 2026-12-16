@@ -364,7 +364,11 @@ function KeyColumn({
   label,
   keys,
   accent,
-}: { label: string; keys: string[]; accent: string }): React.JSX.Element {
+}: {
+  label: string;
+  keys: string[];
+  accent: string;
+}): React.JSX.Element {
   return (
     <div className="rounded bg-panel p-2">
       <div className="mb-1.5 text-[10px] uppercase tracking-[0.12em] text-faint">{label}</div>

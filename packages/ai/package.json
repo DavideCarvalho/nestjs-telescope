@@ -33,7 +33,11 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist/", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
@@ -45,12 +49,12 @@
     "ai": ">=5.0.0"
   },
   "devDependencies": {
-    "@ai-sdk/provider": "2.0.4",
+    "@ai-sdk/provider": "4.0.41",
     "@dudousxd/nestjs-telescope": "workspace:*",
-    "@types/node": "24.19.2",
-    "ai": "5.0.259",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "@types/node": "26.6.12",
+    "ai": "7.1.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

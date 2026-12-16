@@ -5,11 +5,11 @@
 import { hostname } from 'node:os';
 import type { IngestHandler } from '../ingest.js';
 import {
+  importPeer,
+  isDeadLetter,
   type TenantTransport,
   type TransportListener,
   type TransportLogger,
-  importPeer,
-  isDeadLetter,
 } from '../transport.js';
 import type { IngestEnvelope } from '../wire.js';
 

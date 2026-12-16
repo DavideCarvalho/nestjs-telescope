@@ -8,8 +8,8 @@ import type { Entry } from '../entry/entry.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
 import { SqliteStorageProvider } from '../storage/sqlite-storage-provider.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
-import { type TraceSummary, summarizeTraces } from './traces.js';
-import { TracesService, decodeTracesCursor, encodeTracesCursor } from './traces.service.js';
+import { summarizeTraces, type TraceSummary } from './traces.js';
+import { decodeTracesCursor, encodeTracesCursor, TracesService } from './traces.service.js';
 
 const NOW = Date.parse('2026-11-17T12:00:00.000Z');
 const WINDOW = 3_600_000;

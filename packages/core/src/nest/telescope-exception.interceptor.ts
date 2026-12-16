@@ -6,7 +6,7 @@ import {
   Injectable,
   type NestInterceptor,
 } from '@nestjs/common';
-import { type Observable, catchError, throwError } from 'rxjs';
+import { catchError, type Observable, throwError } from 'rxjs';
 import { captureException } from './exception-capture.js';
 import { TELESCOPE_OPTIONS, type TelescopeModuleOptions } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';

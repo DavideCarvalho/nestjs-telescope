@@ -1,6 +1,6 @@
 // packages/core/src/alerts/alert-channel.ts
 import type { AlertPayload, AlertSeverity } from './alert-rule.js';
-import { type SlackChannelOptions, formatSlackMessage } from './slack-format.js';
+import { formatSlackMessage, type SlackChannelOptions } from './slack-format.js';
 
 /**
  * A delivery destination for a fired alert. An alert fans out to EVERY configured

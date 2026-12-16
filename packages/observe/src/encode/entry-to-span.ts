@@ -3,13 +3,13 @@ import { EntryType } from '@dudousxd/nestjs-telescope';
 import type { WireSpan } from '../wire/telemetry-wire.js';
 import { entryStartMs } from './entry-start.js';
 import {
-  type WireTags,
   asRecord,
   finiteNumber,
   nonEmptyString,
   putTag,
   tagsOrUndefined,
   truncateTagValue,
+  type WireTags,
 } from './tag-values.js';
 import { toWireError } from './wire-error.js';
 

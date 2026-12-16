@@ -1,5 +1,5 @@
-import { Module } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, describe, expect, it } from 'vitest';

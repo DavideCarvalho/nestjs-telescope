@@ -1,18 +1,5 @@
 // packages/official/src/index.ts
-export * from './channels.js';
-export { ChannelWatcher, type ChannelMapper, appOfEvent } from './channel-watcher.js';
-export { NestResilienceWatcher, resilienceEntry } from './resilience.watcher.js';
-export { NestWorkflowsWatcher, workflowEntry } from './workflows.watcher.js';
-export {
-  NestAuthWatcher,
-  type NestAuthWatcherOptions,
-  authenticationEntry,
-  authorizationEntry,
-  fingerprint,
-  maskEmail,
-} from './auth.watcher.js';
-export { NEST_MAIL_MAILER, NestMailWatcher, mailEntry } from './mail.watcher.js';
-export { officialWatchers, type OfficialWatchersOptions } from './official-watchers.js';
+
 export {
   type NestAiUsageEvent,
   type TelescopeAiUsageListener,
@@ -21,13 +8,27 @@ export {
   usagePayload,
 } from './ai-usage.js';
 export {
+  authenticationEntry,
+  authorizationEntry,
+  fingerprint,
+  maskEmail,
+  NestAuthWatcher,
+  type NestAuthWatcherOptions,
+} from './auth.watcher.js';
+export { appOfEvent, type ChannelMapper, ChannelWatcher } from './channel-watcher.js';
+export * from './channels.js';
+export { mailEntry, NEST_MAIL_MAILER, NestMailWatcher } from './mail.watcher.js';
+export {
   ObserveTraceContextProvider,
   type ObserveTracer,
   syntheticSpanId,
   toW3cTraceId,
 } from './observe-trace-context.provider.js';
+export { type OfficialWatchersOptions, officialWatchers } from './official-watchers.js';
+export { NestResilienceWatcher, resilienceEntry } from './resilience.watcher.js';
 export {
-  resilienceTelescopeExtension,
   type ResilienceCircuitRow,
   type ResilienceTelescopeOptions,
+  resilienceTelescopeExtension,
 } from './resilience-telescope.js';
+export { NestWorkflowsWatcher, workflowEntry } from './workflows.watcher.js';

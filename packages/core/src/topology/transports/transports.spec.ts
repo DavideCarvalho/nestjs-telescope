@@ -308,7 +308,7 @@ describe('mixed fleet: HTTP and broker tenants into one control plane', () => {
     const httpTenant = transports.http({
       url: 'http://cp/telescope',
       fetch: async (_url, init) => {
-        const token = String((init?.headers as Record<string, string>).authorization).slice(7);
+        const token = String((init!.headers as Record<string, string>).authorization).slice(7);
         const outcome = await cp.handler({ token, body: JSON.parse(String(init?.body)) });
         return new Response(null, { status: outcome.status === 'stored' ? 202 : 400 });
       },

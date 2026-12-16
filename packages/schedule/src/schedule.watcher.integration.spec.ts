@@ -29,8 +29,13 @@ import {
   type TraceContextProvider,
 } from '@dudousxd/nestjs-telescope';
 import { Injectable, Module, NotFoundException } from '@nestjs/common';
-import { Cron, CronExpression, Interval, SchedulerRegistry } from '@nestjs/schedule';
-import { ScheduleModule } from '@nestjs/schedule';
+import {
+  Cron,
+  CronExpression,
+  Interval,
+  ScheduleModule,
+  SchedulerRegistry,
+} from '@nestjs/schedule';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ScheduleWatcher } from './schedule.watcher.js';

@@ -335,7 +335,7 @@ export function rejectUnknownParams(query: Query, allowed: readonly string[]): v
     const name = bracket > 0 ? key.slice(0, bracket) : key;
     if (known.has(name)) continue;
     const accepted = allowed.length > 0 ? quoteList(allowed) : '(none)';
-    const legacy = Object.prototype.hasOwnProperty.call(LEGACY_PARAMS, name)
+    const legacy = Object.hasOwn(LEGACY_PARAMS, name)
       ? (LEGACY_PARAMS[name] as readonly string[])
       : undefined;
     let hint: string;
@@ -513,7 +513,7 @@ export function parseFilterParams<const S extends Record<string, readonly string
   const fieldNames = Object.keys(options.fields);
 
   const push = (field: string, op: string | undefined, raw: unknown, forceList: boolean) => {
-    if (!Object.prototype.hasOwnProperty.call(options.fields, field)) {
+    if (!Object.hasOwn(options.fields, field)) {
       const list = fieldNames.length > 0 ? fieldNames.join(', ') : '(none)';
       throw filterError(`unknown field "${field}". Filterable fields: ${list}.`);
     }

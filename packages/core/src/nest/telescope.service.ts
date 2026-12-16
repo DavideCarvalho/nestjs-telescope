@@ -21,8 +21,12 @@ import { lenientTenancy, readTenancy, tenantTagPrefix } from '../context/tenancy
 import { setTelescopeDump } from '../dump/telescope-dump.js';
 import { type BatchOrigin, type Entry, EntryType, type RecordInput } from '../entry/entry.js';
 import { ExtensionRegistry } from '../extension/registry.js';
-import type { ExtensionContext } from '../extension/types.js';
-import type { DashboardSection, ExtensionActionInfo, Panel } from '../extension/types.js';
+import type {
+  DashboardSection,
+  ExtensionActionInfo,
+  ExtensionContext,
+  Panel,
+} from '../extension/types.js';
 import {
   coveredEntryType,
   isTelescopeSpanProcessorActive,
@@ -33,11 +37,11 @@ import { setTelescopeRecordSink } from '../record/telescope-record.js';
 import { Recorder, type RecorderSelfMetrics } from '../recorder/recorder.js';
 import { EntryEvents } from '../sse/entry-events.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
-import { type TenantView, intersectViews, tenantViewOf } from '../storage/tenant-scoped-storage.js';
+import { intersectViews, type TenantView, tenantViewOf } from '../storage/tenant-scoped-storage.js';
 // packages/core/src/nest/telescope.service.ts
 import { isTracingActive } from '../tracing/runtime.js';
 import { appOfEntry, appViewOf } from './console-app-scope.js';
-import { type ExceptionCaptureDetails, captureException } from './exception-capture.js';
+import { captureException, type ExceptionCaptureDetails } from './exception-capture.js';
 import {
   TELESCOPE_CONFIG,
   TELESCOPE_EXTENSIONS,

@@ -1,7 +1,7 @@
 // packages/ai/src/prompt.spec.ts
 import type { DiagnoseContext } from '@dudousxd/nestjs-telescope';
 import { describe, expect, it } from 'vitest';
-import { SYSTEM_PROMPT, buildUserPrompt } from './prompt.js';
+import { buildUserPrompt, SYSTEM_PROMPT } from './prompt.js';
 
 function context(overrides: Partial<DiagnoseContext> = {}): DiagnoseContext {
   return {

@@ -3,9 +3,8 @@ import type { ModuleRef } from '@nestjs/core';
 import { describe, expect, it, vi } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
 import type { TelescopeModuleOptions } from '../nest/telescope.options.js';
-import type { WatcherContext } from '../nest/watcher.js';
-import type { Watcher } from '../nest/watcher.js';
-import type { ScheduleManager, ScheduledTask } from './schedule-manager.js';
+import type { Watcher, WatcherContext } from '../nest/watcher.js';
+import type { ScheduledTask, ScheduleManager } from './schedule-manager.js';
 import { ScheduleManagerRegistry } from './schedule-manager.registry.js';
 
 // ModuleRef is never invoked by the registry (it only forwards it on ctx); an

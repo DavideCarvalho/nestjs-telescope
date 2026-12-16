@@ -62,7 +62,11 @@ export function StackedBars({
   buckets,
   width = 640,
   height = 48,
-}: { buckets: TimeseriesBucket[]; width?: number; height?: number }): React.JSX.Element {
+}: {
+  buckets: TimeseriesBucket[];
+  width?: number;
+  height?: number;
+}): React.JSX.Element {
   const types = deriveTypes(buckets);
   const segments = stackedBarLayout(buckets, types, width, height);
   return (
@@ -74,9 +78,9 @@ export function StackedBars({
       role="img"
       aria-label="throughput by type"
     >
-      {segments.map((segment, index) => (
+      {segments.map((segment) => (
         <rect
-          key={`${segment.type}-${segment.x}-${index}`}
+          key={`${segment.type}-${segment.x}-${segment.y}`}
           x={segment.x}
           y={segment.y}
           width={Math.max(0, segment.width - 0.5)}

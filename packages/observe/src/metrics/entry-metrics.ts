@@ -1,6 +1,6 @@
-import { type RecordInput, isErrorEntry } from '@dudousxd/nestjs-telescope';
+import { isErrorEntry, type RecordInput } from '@dudousxd/nestjs-telescope';
 import type { Clock } from '../observe-options.js';
-import { type WireCustomMetric, labelKey } from '../wire/telemetry-wire.js';
+import { labelKey, type WireCustomMetric } from '../wire/telemetry-wire.js';
 
 /** Cumulative entry count, split by entry type and whether the entry looks like a failure. */
 const COUNTER_NAME = 'telescope.entries';

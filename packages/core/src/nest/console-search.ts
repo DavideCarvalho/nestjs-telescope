@@ -8,12 +8,12 @@ import { withTenantView } from '../storage/tenant-scoped-storage.js';
 import type { ConsoleDecide } from './console-authorize.js';
 import type { AviaryConsoleSearchHit } from './console-switcher.js';
 import { resolveConsoleView } from './console-view.js';
-import { summarizeEntry } from './telescope-tools.js';
 import {
   TELESCOPE_OPTIONS,
   TELESCOPE_STORAGE,
   type TelescopeModuleOptions,
 } from './telescope.options.js';
+import { summarizeEntry } from './telescope-tools.js';
 
 function optional<T>(moduleRef: ModuleRef, token: symbol): T | undefined {
   try {

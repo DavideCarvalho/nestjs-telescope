@@ -65,7 +65,7 @@ const num = (value: unknown): number => (value === null || value === undefined ?
 const escapeLike = (value: string): string => value.replace(/[!%_]/g, (char) => `!${char}`);
 
 function windowWhere(
-  context: AggregateSqlContext,
+  _context: AggregateSqlContext,
   window: AggregateWindow,
   params: unknown[],
 ): string {
@@ -100,7 +100,7 @@ function windowWhere(
  * About log2(count) comparisons per row, and nothing but comparisons.
  */
 function bucketCase(
-  context: AggregateSqlContext,
+  _context: AggregateSqlContext,
   startMs: number,
   widthMs: number,
   count: number,

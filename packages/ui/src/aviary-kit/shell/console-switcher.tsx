@@ -1,12 +1,12 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { type SwitcherConsole, loadConsoles } from '../console-data';
+import { loadConsoles, type SwitcherConsole } from '../console-data';
 import {
   CheckIcon,
   ChevronDownIcon,
   type ConsoleIconKey,
   ConsoleTile,
-  SearchIcon,
   consoleAccent,
+  SearchIcon,
 } from '../icons';
 import { cn } from '../lib/utils';
 import type { SwitcherConfig } from '../shell-config';
@@ -89,11 +89,7 @@ export function ConsoleSwitcher({
               <CheckIcon aria-label="Current console" className="ml-auto text-brand" />
             </DropdownMenuItem>
             {consoles.map((c) => (
-              <DropdownMenuItem
-                key={c.id}
-                // biome-ignore lint/a11y/useAnchorContent: Base UI renders the tile and label into this anchor
-                render={<a href={c.href} />}
-              >
+              <DropdownMenuItem key={c.id} render={<a href={c.href} />}>
                 <ConsoleTile icon={c.icon} accent={consoleAccent(c.id, c.icon)} />
                 <ConsoleLabel title={c.title} pkg={c.package} />
               </DropdownMenuItem>

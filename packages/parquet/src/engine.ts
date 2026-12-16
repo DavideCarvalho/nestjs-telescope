@@ -4,7 +4,7 @@ import { parquetMetadataAsync, parquetReadObjects } from 'hyparquet';
 import { compressors } from 'hyparquet-compressors';
 import { type ColdFilter, lowerBound, matches, upperBound } from './filter.js';
 import type { ColdLocation, StoredObject } from './location.js';
-import { type Column, type ParquetRow, newestFirst, rowToEntry } from './rows.js';
+import { type Column, newestFirst, type ParquetRow, rowToEntry } from './rows.js';
 
 /** Reads cold files. Writing and compaction always go through hyparquet-writer. */
 export interface ColdEngine {

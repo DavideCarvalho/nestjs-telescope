@@ -6,8 +6,8 @@
 // the hydration pass and the output are shared.
 import { EntryType } from '../entry/entry.js';
 import {
-  type TimeseriesReport,
   bucketGeometry,
+  type TimeseriesReport,
   timeseriesFromCounts,
 } from '../metrics/timeseries.js';
 import type {
@@ -22,15 +22,15 @@ import {
   type NPlusOneAccumulator,
   type PulseAggregates,
   type PulseOptions,
-  type SlowRouteHotspot,
-  type SlowWork,
   rankExceptionFamilies,
   rankJobHotspots,
   rankNPlusOne,
   rankRouteHotspots,
-  rankSlowWork,
   rankSlowest,
+  rankSlowWork,
   rankUserLoad,
+  type SlowRouteHotspot,
+  type SlowWork,
   slowWorkKind,
   userFromTags,
 } from './pulse-summary.js';

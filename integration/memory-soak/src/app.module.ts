@@ -14,8 +14,8 @@ import { CacheWatcher } from '@dudousxd/nestjs-telescope-cache';
 import { type DynamicModule, Module } from '@nestjs/common';
 import { CACHE_EMIT_HOLDER, CacheEmitHolder } from './cache-emit-holder.js';
 import type { SoakConfig } from './config.js';
-import { SoakBridge } from './soak-bridge.js';
 import { SoakController } from './soak.controller.js';
+import { SoakBridge } from './soak-bridge.js';
 import { buildStorage } from './storage-factory.js';
 import { SOAK_CONFIG } from './tokens.js';
 

@@ -129,11 +129,7 @@ export interface FleetAlertContext {
  * ratio in [0, 1].
  */
 export type AlertMetric =
-  | 'request-p95-ms'
-  | 'request-p99-ms'
-  | 'query-p95-ms'
-  | 'query-p99-ms'
-  | 'cache-hit-rate';
+  'request-p95-ms' | 'request-p99-ms' | 'query-p95-ms' | 'query-p99-ms' | 'cache-hit-rate';
 
 /**
  * A coarse geo location resolved from a client IP, attached to an exception alert

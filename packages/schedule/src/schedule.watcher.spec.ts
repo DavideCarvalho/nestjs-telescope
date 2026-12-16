@@ -14,19 +14,19 @@ import 'reflect-metadata';
 import {
   type BatchHandle,
   type BatchOrigin,
-  type RecordInput,
-  type WatcherContext,
   captureException,
+  type RecordInput,
   resolveConfig,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import { NotFoundException } from '@nestjs/common';
 import type { ModuleRef } from '@nestjs/core';
 import { Cron, Interval, SchedulerRegistry } from '@nestjs/schedule';
 import { describe, expect, it } from 'vitest';
 import {
-  type ScheduledFn,
   installExplorerInstrumentation,
   instrumentScheduledMethod,
+  type ScheduledFn,
 } from './explorer-instrumentation.js';
 import { ScheduleWatcher } from './schedule.watcher.js';
 

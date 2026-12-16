@@ -1,6 +1,7 @@
 // packages/core/src/metrics/waterfall.ts
-import { EntryType } from '../entry/entry.js';
+
 import type { Entry } from '../entry/entry.js';
+import { EntryType } from '../entry/entry.js';
 import { APP_TAG_PREFIX } from '../topology/wire.js';
 
 /**

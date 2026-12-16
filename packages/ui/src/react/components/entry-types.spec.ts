@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ENTRY_TYPES,
   dotForType,
+  ENTRY_TYPES,
   labelForType,
   resolveEntryQuery,
   visibleEntryTypes,

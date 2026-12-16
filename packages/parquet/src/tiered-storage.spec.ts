@@ -4,10 +4,10 @@ import { join } from 'node:path';
 import type { Entry } from '@dudousxd/nestjs-telescope';
 import {
   InMemoryStorageProvider,
-  TelescopePruner,
   isLeaseCapableStorage,
   isRollupStore,
   resolveConfig,
+  TelescopePruner,
 } from '@dudousxd/nestjs-telescope';
 import { makeEntry } from '@dudousxd/nestjs-telescope-testing/conformance';
 import { Logger } from '@nestjs/common';

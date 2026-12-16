@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { consoleWatchers, fleetWatchers } from '../../src/fleet/watchers.js';
 import {
-  InstanceReporter,
   getTenantWatchers,
+  InstanceReporter,
   normalizeHeartbeat,
   normalizeWatchers,
   registerTenantWatchers,

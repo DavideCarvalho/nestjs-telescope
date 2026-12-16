@@ -12,7 +12,13 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-telescope/issues"
   },
-  "keywords": ["nestjs", "telescope", "typeorm", "observability", "query"],
+  "keywords": [
+    "nestjs",
+    "telescope",
+    "typeorm",
+    "observability",
+    "query"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "sideEffects": false,
@@ -25,7 +31,11 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist/", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
@@ -34,16 +44,16 @@
   },
   "peerDependencies": {
     "@dudousxd/nestjs-telescope": "^2.0.1 || ^3.0.0 || ^4.0.0 || ^5.0.0",
-    "typeorm": ">=0.3.0",
-    "reflect-metadata": ">=0.1.13"
+    "reflect-metadata": ">=0.1.13",
+    "typeorm": ">=0.3.0"
   },
   "devDependencies": {
     "@dudousxd/nestjs-telescope": "workspace:*",
-    "typeorm": "0.3.31",
+    "@types/node": "26.6.12",
     "reflect-metadata": "0.2.2",
-    "@types/node": "24.19.2",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "typeorm": "1.1.4",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

@@ -24,7 +24,6 @@ import { EntitySchema, MikroORM, RequestContext } from '@mikro-orm/core';
 import { SqliteDriver } from '@mikro-orm/sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MikroOrmStorageProvider } from './mikro-orm-storage.provider.js';
-import { TelescopeEntry } from './telescope-entry.entity.js';
 
 let idCounter = 0;
 

@@ -7,8 +7,8 @@
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { emptyHistogram, incrementHistogram, isRollupStore } from '@dudousxd/nestjs-telescope';
 import type { RollupDelta } from '@dudousxd/nestjs-telescope';
+import { emptyHistogram, incrementHistogram, isRollupStore } from '@dudousxd/nestjs-telescope';
 import { MikroORM } from '@mikro-orm/core';
 import { SqliteDriver } from '@mikro-orm/sqlite';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

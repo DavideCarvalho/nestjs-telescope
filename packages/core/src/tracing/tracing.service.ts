@@ -24,8 +24,8 @@ import { resolveTopology } from '../topology/config.js';
 import { attachTracingToAxios } from './axios.js';
 import {
   type PropagationOptions,
-  type ResolvedPropagation,
   propagatesOutbound,
+  type ResolvedPropagation,
   resolvePropagation,
 } from './config.js';
 import { installOutboundPropagation } from './outbound.js';

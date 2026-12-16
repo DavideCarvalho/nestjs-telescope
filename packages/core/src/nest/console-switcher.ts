@@ -1,11 +1,11 @@
 // packages/core/src/nest/console-switcher.ts
 import {
   Controller,
+  createParamDecorator,
   type ExecutionContext,
   Get,
   Header,
   Query,
-  createParamDecorator,
 } from '@nestjs/common';
 
 // ── the console registry (v1), re-declared: no Aviary console imports another ──────────────
@@ -15,13 +15,7 @@ export const AVIARY_CONSOLES_SLOT = Symbol.for('@dudousxd/aviary:consoles');
 
 /** The icon a console shows in the switcher. An unknown value renders as `generic`. */
 export type AviaryConsoleIcon =
-  | 'workflow'
-  | 'telescope'
-  | 'media'
-  | 'payments'
-  | 'agent'
-  | 'identity'
-  | 'generic';
+  'workflow' | 'telescope' | 'media' | 'payments' | 'agent' | 'identity' | 'generic';
 
 /** What a console's `authorize` answers; only `allowed: true` lists it. */
 export interface AviaryConsoleDecision {

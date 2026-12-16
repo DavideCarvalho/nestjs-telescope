@@ -8,7 +8,7 @@ import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { runAsTelescopeWork } from '../otel/telescope-runtime.js';
 import { ServerUrl } from '../topology/server-url.js';
-import { type TenantTokenSource, resolveTenantToken } from '../topology/tenant-auth.js';
+import { resolveTenantToken, type TenantTokenSource } from '../topology/tenant-auth.js';
 import type { DiscoveryMap, ServiceDirectory } from './directory.js';
 
 /** Options of {@link DiscoveryClient}. */

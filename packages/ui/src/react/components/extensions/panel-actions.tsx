@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { type JSX, type ReactNode, createContext, useContext, useState } from 'react';
+import { createContext, type ReactNode, useContext, useState } from 'react';
 import type { ColumnAction, ExtensionActionInfo } from '../../../client/types.js';
 import { useOptionalTelescopeClient } from '../../telescope-context.js';
 import { Button } from '../../ui/button.js';

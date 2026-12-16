@@ -3,7 +3,7 @@
 // trace with no app code, a bare axios instance or a CustomAxiosSource can be handed over, the
 // nodeHttp hook never adds a second header, and Fastify continues an incoming trace like Express.
 import 'reflect-metadata';
-import { type IncomingHttpHeaders, type Server, createServer } from 'node:http';
+import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { HttpModule, HttpService } from '@nestjs/axios';
 import { Controller, Get, type INestApplication, Inject, Injectable, Module } from '@nestjs/common';

@@ -1,12 +1,12 @@
 // packages/core/src/otel/telescope-runtime.spec.ts
 import { describe, expect, it } from 'vitest';
 import {
-  TELESCOPE_RUNTIME_KEY,
   asTelescopeWorkStorage,
   isTelescopeWork,
   markCoveredByTelescope,
   runAsTelescopeWork,
   runCoveredByTelescope,
+  TELESCOPE_RUNTIME_KEY,
   telescopeRuntime,
 } from './telescope-runtime.js';
 

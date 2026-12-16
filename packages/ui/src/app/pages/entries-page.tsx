@@ -5,15 +5,15 @@ import { PageHeader, Toolbar } from '../../aviary-kit/blocks/page-header';
 import { PageBody } from '../../aviary-kit/shell/app-shell';
 import { readHashSearch } from '../../aviary-kit/url-state/hash-url';
 import {
+  dotForType,
   EntriesTable,
   EntryInsights,
-  TagAutocomplete,
-  USER_TAG_FILTER_PREFIX,
-  dotForType,
   isKnownType,
   isUserTag,
   labelForType,
   resolveEntryQuery,
+  TagAutocomplete,
+  USER_TAG_FILTER_PREFIX,
   useEntries,
   userTagId,
 } from '../../react/index.js';

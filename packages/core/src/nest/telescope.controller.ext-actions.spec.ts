@@ -11,9 +11,9 @@ import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ExtensionRegistry } from '../extension/registry.js';
 import {
+  defineTelescopeExtension,
   type ExtensionActionContext,
   type ExtensionContext,
-  defineTelescopeExtension,
 } from '../extension/types.js';
 import { consoleCallerOf, rememberConsoleCaller } from './extension-audit.js';
 import { TelescopeModule } from './telescope.module.js';

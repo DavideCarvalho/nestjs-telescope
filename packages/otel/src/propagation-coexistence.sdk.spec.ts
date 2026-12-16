@@ -1,7 +1,7 @@
 // packages/otel/src/propagation-coexistence.sdk.spec.ts
 import 'reflect-metadata';
 import diagnostics_channel from 'node:diagnostics_channel';
-import { type IncomingHttpHeaders, type Server, createServer } from 'node:http';
+import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import {
   EntryType,

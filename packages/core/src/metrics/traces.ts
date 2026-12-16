@@ -1,6 +1,7 @@
 // packages/core/src/metrics/traces.ts
-import { EntryType } from '../entry/entry.js';
+
 import type { Entry } from '../entry/entry.js';
+import { EntryType } from '../entry/entry.js';
 import { appOfTraceEntry } from './waterfall.js';
 
 export interface TraceSummary {

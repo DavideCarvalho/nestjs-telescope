@@ -8,16 +8,16 @@ import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   type ConsoleAuthorizeResult,
+  checks,
   EntryType,
+  hmacTenantVerifier,
   InMemoryStorageProvider,
+  registerTenantWatchers,
+  signTenantToken,
   TelescopeFleet,
   TelescopeModule,
   type TelescopeModuleOptions,
   TelescopeService,
-  checks,
-  hmacTenantVerifier,
-  registerTenantWatchers,
-  signTenantToken,
   transports,
 } from '../../src/index.js';
 import { fakeRedis } from '../topology/transport-fakes.js';

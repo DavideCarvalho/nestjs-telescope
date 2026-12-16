@@ -4,8 +4,8 @@ import {
   type BatchHandle,
   type BatchOrigin,
   type RecordInput,
-  type WatcherContext,
   resolveConfig,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import axiosModule from 'axios';
 import { afterEach, describe, expect, it, vi } from 'vitest';

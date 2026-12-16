@@ -14,7 +14,7 @@ import type {
 } from '@dudousxd/nestjs-telescope';
 import { decodeCursor, encodeCursor, isRollupStore } from '@dudousxd/nestjs-telescope';
 import { Logger } from '@nestjs/common';
-import { type ParquetColdStore, dedupe } from './parquet-cold-store.js';
+import { dedupe, type ParquetColdStore } from './parquet-cold-store.js';
 import { newestFirst } from './rows.js';
 
 export interface TieredStorageOptions {

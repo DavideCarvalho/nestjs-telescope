@@ -3,8 +3,7 @@ import type { Entry } from '@dudousxd/nestjs-telescope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObserveExporter } from './observe-exporter.js';
 import type { FetchLike, ObserveExporterOptions } from './observe-options.js';
-import type { WireRuntimeMetrics } from './wire/telemetry-wire.js';
-import type { WireTelemetryBatch } from './wire/telemetry-wire.js';
+import type { WireRuntimeMetrics, WireTelemetryBatch } from './wire/telemetry-wire.js';
 
 const START = Date.parse('2026-01-01T00:00:00.000Z');
 

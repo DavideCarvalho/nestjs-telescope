@@ -1,4 +1,4 @@
-import type { CSSProperties, JSX, ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Legend, ResponsiveContainer, Tooltip } from 'recharts';
 import { Button } from './button.js';

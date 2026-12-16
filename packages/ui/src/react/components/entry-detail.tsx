@@ -6,7 +6,7 @@ import { CacheBadge } from './cache-badge.js';
 import { ExportJsonToolbar } from './export-json-toolbar.js';
 import { InertiaBadge } from './inertia-badge.js';
 import { InertiaBody } from './inertia-body.js';
-import { OfficialEventBody, isOfficialEventType } from './official-event.js';
+import { isOfficialEventType, OfficialEventBody } from './official-event.js';
 import { RequestTimeline } from './request-timeline.js';
 import { buildTraceHref } from './trace-link.js';
 import { buildUserActivityHref, findUserTag, userTagId } from './user-tag.js';
@@ -14,7 +14,10 @@ import { buildUserActivityHref, findUserTag, userTagId } from './user-tag.js';
 export function EntryDetail({
   entry,
   onSelect,
-}: { entry: EntryWithBatch; onSelect?: (id: string) => void }): React.JSX.Element {
+}: {
+  entry: EntryWithBatch;
+  onSelect?: (id: string) => void;
+}): React.JSX.Element {
   const { data: meta } = useMeta();
   const showTimeline = entry.type === 'request' && entry.batch.length > 1;
   const userTag = findUserTag(entry.tags);
@@ -444,7 +447,11 @@ function QueryBody({
   entryId,
   content,
   explainEnabled,
-}: { entryId: string; content: unknown; explainEnabled: boolean }): React.JSX.Element {
+}: {
+  entryId: string;
+  content: unknown;
+  explainEnabled: boolean;
+}): React.JSX.Element {
   const record =
     typeof content === 'object' && content !== null ? (content as Record<string, unknown>) : {};
   const sql = typeof record.sql === 'string' ? record.sql : String(record.sql ?? '');
@@ -538,7 +545,11 @@ function TraceRow({
   traceId,
   spanId,
   traceLink,
-}: { traceId: string; spanId: string | null; traceLink: string | null }): React.JSX.Element {
+}: {
+  traceId: string;
+  spanId: string | null;
+  traceLink: string | null;
+}): React.JSX.Element {
   const href = buildTraceHref(traceLink, traceId, spanId ?? '');
   return (
     <div>
@@ -588,7 +599,10 @@ function TraceRow({
 function DiagnosePanel({
   entryId,
   aiEnabled,
-}: { entryId: string; aiEnabled: boolean }): React.JSX.Element | null {
+}: {
+  entryId: string;
+  aiEnabled: boolean;
+}): React.JSX.Element | null {
   const diagnose = useDiagnose();
   // Gated on `aiEnabled`: when AI is off we never fetch (the panel also returns
   // null below, but the hook must be called unconditionally to respect the

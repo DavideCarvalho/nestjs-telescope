@@ -21,8 +21,7 @@ const RELEASE_MAX = 256;
  * gets a generic 400 with a fixed reason, never a reflection of what it sent.
  */
 export type ClientErrorValidation =
-  | { ok: true; value: Omit<ClientExceptionContent, 'clientIp'> }
-  | { ok: false; reason: string };
+  { ok: true; value: Omit<ClientExceptionContent, 'clientIp'> } | { ok: false; reason: string };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

@@ -2,7 +2,7 @@
 // Fetched 2026-11-13 from https://ui.shadcn.com/r/styles/base-vega/input-group.json. Local edits are marked "aviary:".
 'use client';
 
-import { type VariantProps, cva } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '../lib/utils';
 

@@ -1066,7 +1066,7 @@ describe('Recorder', () => {
     });
 
     it('swallows a throwing hook without counting a drop or breaking record()', () => {
-      const { recorder, storage } = makeRecorder({
+      const { recorder } = makeRecorder({
         onRecorded: () => {
           throw new Error('hook boom');
         },

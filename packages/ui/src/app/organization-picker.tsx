@@ -76,6 +76,7 @@ export function OrganizationPicker(): React.JSX.Element | null {
       <button
         type="button"
         className={`${chip} hover:bg-panel-2`}
+        aria-label={`Organization: ${label(info.selected)}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
@@ -96,7 +97,6 @@ export function OrganizationPicker(): React.JSX.Element | null {
           />
           <div
             id={listboxId}
-            // biome-ignore lint/a11y/useSemanticElements: a styled option list, ARIA listbox pattern
             role="listbox"
             aria-label="Organizations"
             tabIndex={-1}
@@ -105,7 +105,6 @@ export function OrganizationPicker(): React.JSX.Element | null {
             {choices.map((choice) => (
               <div
                 key={choice.id ?? '*'}
-                // biome-ignore lint/a11y/useSemanticElements: styled row, ARIA option pattern
                 role="option"
                 tabIndex={0}
                 aria-selected={choice.id === info.selected}

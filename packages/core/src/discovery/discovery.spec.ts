@@ -12,11 +12,11 @@ import {
   DISCOVERY_SLOT,
   type DiscoveryContract,
   type DiscoveryMap,
-  ServiceDirectory,
   publishDirectory,
+  ServiceDirectory,
 } from './directory.js';
 import { DiscoveryError, installFetchRewrite, isAppHost, rewriteTarget } from './rewrite.js';
-import { DiscoveryPublisher, buildDiscoveryMap, discoveryScopeOf } from './server.js';
+import { buildDiscoveryMap, DiscoveryPublisher, discoveryScopeOf } from './server.js';
 
 const NOW = 1_000_000;
 

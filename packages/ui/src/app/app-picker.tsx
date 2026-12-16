@@ -78,16 +78,11 @@ export function AppPicker(): React.JSX.Element | null {
   ];
 
   return (
-    <div
-      ref={containerRef}
-      className="relative"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') setOpen(false);
-      }}
-    >
+    <div ref={containerRef} className="relative">
       <button
         type="button"
         className={`${chip} hover:bg-panel-2`}
+        aria-label={`App: ${label(info.selected)}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
@@ -104,6 +99,7 @@ export function AppPicker(): React.JSX.Element | null {
             autoFocus
             onChange={(event) => setSearch(event.target.value)}
             onKeyDown={(event) => {
+              if (event.key === 'Escape') setOpen(false);
               if (event.key === 'ArrowDown') {
                 event.preventDefault();
                 moveFocus(listboxRef.current, 1);
@@ -115,7 +111,6 @@ export function AppPicker(): React.JSX.Element | null {
           <div
             ref={listboxRef}
             id={listboxId}
-            // biome-ignore lint/a11y/useSemanticElements: a styled option list, ARIA listbox pattern
             role="listbox"
             aria-label="Apps"
             tabIndex={-1}
@@ -124,12 +119,12 @@ export function AppPicker(): React.JSX.Element | null {
             {choices.map((choice) => (
               <div
                 key={choice.id ?? '*'}
-                // biome-ignore lint/a11y/useSemanticElements: styled row, ARIA option pattern
                 role="option"
                 tabIndex={0}
                 aria-selected={choice.id === info.selected}
                 onClick={() => selectApp(choice.id)}
                 onKeyDown={(event) => {
+                  if (event.key === 'Escape') setOpen(false);
                   if (event.key === 'Enter') selectApp(choice.id);
                   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                     event.preventDefault();

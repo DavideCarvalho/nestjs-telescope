@@ -1,5 +1,5 @@
 import { type ConsoleIconKey, consoleIconKey } from './icons';
-import { type SearchConfig, type SwitcherConfig, isSafeHref } from './shell-config';
+import { isSafeHref, type SearchConfig, type SwitcherConfig } from './shell-config';
 
 /**
  * The two requests the switcher and ⌘K make, with every entry sanitized (unsafe hrefs dropped,

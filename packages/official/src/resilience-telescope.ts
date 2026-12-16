@@ -1,10 +1,5 @@
 // packages/official/src/resilience-telescope.ts
-import {
-  TELESCOPE_STORAGE,
-  collectEntriesInWindow,
-  durationToMs,
-  telescopeRecord,
-} from '@dudousxd/nestjs-telescope';
+
 import type {
   DashboardSpec,
   DataProvider,
@@ -13,6 +8,12 @@ import type {
   Panel,
   StorageProvider,
   TelescopeExtension,
+} from '@dudousxd/nestjs-telescope';
+import {
+  collectEntriesInWindow,
+  durationToMs,
+  TELESCOPE_STORAGE,
+  telescopeRecord,
 } from '@dudousxd/nestjs-telescope';
 import { OfficialEntryType, RESILIENCE_EVENT_TYPES } from './channels.js';
 

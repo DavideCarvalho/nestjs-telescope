@@ -10,8 +10,8 @@ import type { ResolvedCoreConfig } from '../config/options.js';
 import type { TelescopePruneLock } from '../prune/prune-lock.js';
 import {
   PRUNE_LOCK_KEY,
-  StorageLeasePruneLock,
   pruneLockUnavailable,
+  StorageLeasePruneLock,
 } from '../prune/prune-lock.js';
 import type {
   BoundedPruneScope,

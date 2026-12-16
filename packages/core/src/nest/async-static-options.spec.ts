@@ -6,8 +6,8 @@ import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { withStaticOptions } from './async-static-options.js';
 import { TelescopeModule } from './telescope.module.js';
-import { TELESCOPE_OPTIONS } from './telescope.options.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
+import { TELESCOPE_OPTIONS } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
 
 const marker: ClassDecorator = () => {};

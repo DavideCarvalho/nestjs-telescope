@@ -3,7 +3,10 @@ import type { PulseReport } from '../../client/index.js';
 function Section({
   title,
   children,
-}: { title: string; children: React.ReactNode }): React.JSX.Element {
+}: {
+  title: string;
+  children: React.ReactNode;
+}): React.JSX.Element {
   return (
     <section className="aviary-surface mb-4 rounded-lg border border-border">
       <h3 className="border-b border-border px-4 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-fg">

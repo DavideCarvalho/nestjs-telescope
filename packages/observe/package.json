@@ -13,7 +13,14 @@
   "bugs": {
     "url": "https://github.com/DavideCarvalho/nestjs-telescope/issues"
   },
-  "keywords": ["nestjs", "telescope", "observe", "observability", "exporter", "apm"],
+  "keywords": [
+    "nestjs",
+    "telescope",
+    "observe",
+    "observability",
+    "exporter",
+    "apm"
+  ],
   "author": "Davi Carvalho <davi@goflip.ai>",
   "type": "module",
   "sideEffects": false,
@@ -26,15 +33,19 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist/", "README.md", "CHANGELOG.md"],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "peerDependencies": {
     "@dudousxd/nestjs-telescope": "^2.0.1 || ^3.0.0 || ^4.0.0 || ^5.0.0"
   },
   "devDependencies": {
     "@dudousxd/nestjs-telescope": "workspace:*",
-    "@types/node": "24.19.2",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"

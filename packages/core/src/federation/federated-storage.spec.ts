@@ -6,8 +6,8 @@ import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.j
 import type { EntryAggregation, StorageProvider } from '../storage/storage-provider.js';
 import { asTenantScopedStorage, withTenantView } from '../storage/tenant-scoped-storage.js';
 import {
-  FederatedStorage,
   decodeMergedCursor,
+  FederatedStorage,
   mergeAggregates,
   mergeRollups,
 } from './federated-storage.js';

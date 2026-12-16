@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HealthChecks, checks, redisMemory, summarizeChecks } from '../../src/index.js';
+import { checks, HealthChecks, redisMemory, summarizeChecks } from '../../src/index.js';
 
 function clock(start = 1_000_000) {
   let now = start;

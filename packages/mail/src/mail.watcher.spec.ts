@@ -3,8 +3,8 @@ import {
   type BatchHandle,
   type BatchOrigin,
   type RecordInput,
-  type WatcherContext,
   resolveConfig,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import { describe, expect, it } from 'vitest';
 import { type MailOptions, type MailTransport, MailWatcher } from './mail.watcher.js';

@@ -19,7 +19,7 @@ import {
 import { TelescopeService } from '../nest/telescope.service.js';
 import type { StorageProvider } from '../storage/storage-provider.js';
 import { type ResolvedTopology, resolveTopology } from './config.js';
-import { type IngestHandler, createIngestHandler } from './ingest.js';
+import { createIngestHandler, type IngestHandler } from './ingest.js';
 import { TelescopeKnownApps } from './known-apps.js';
 import type { TelescopeTransport, TransportListener } from './transport.js';
 

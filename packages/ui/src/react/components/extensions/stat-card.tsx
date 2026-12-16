@@ -1,5 +1,3 @@
-import type { JSX } from 'react';
-
 export interface PanelThresholds {
   warn: number;
   bad: number;

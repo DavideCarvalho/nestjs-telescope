@@ -14,12 +14,12 @@ import { TelescopeProvider } from '../../react/index.js';
 import { LAST_PAGE_META, mockTelescopeClient } from '../../testing/mock-telescope-client.js';
 import { settleUrlWrites } from '../settle-url.js';
 import {
-  OVERVIEW_PULSE,
-  OverviewPage,
-  QUEUE_WAITING_ATTENTION_THRESHOLD,
   deriveErrorRate,
   deriveSlowRequestCount,
   formatErrorRate,
+  OVERVIEW_PULSE,
+  OverviewPage,
+  QUEUE_WAITING_ATTENTION_THRESHOLD,
   queuesNeedingAttention,
   slowWorkView,
   toByTypeRows,

@@ -12,9 +12,7 @@ export type ConsoleApps = '*' | string[];
 
 /** The apps one console call shows, after `?app=` met the grant. */
 export type ConsoleAppSelection =
-  | { kind: 'all' }
-  | { kind: 'apps'; ids: string[] }
-  | { kind: 'none'; forged?: string };
+  { kind: 'all' } | { kind: 'apps'; ids: string[] } | { kind: 'none'; forged?: string };
 
 /** Reads `apps` from an `authorize` result: `'*'`, a list of non-empty ids, or absent. */
 export function consoleAppsOf(result: unknown): ConsoleApps | undefined {

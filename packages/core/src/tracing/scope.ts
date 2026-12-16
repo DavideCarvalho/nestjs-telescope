@@ -4,7 +4,7 @@
 // than OpenTelemetry: the caller's trace id when there was a caller, and a span id of its own that
 // the calls and jobs it makes name as their parent.
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { type TraceParent, newSpanId, newTraceId } from './traceparent.js';
+import { newSpanId, newTraceId, type TraceParent } from './traceparent.js';
 
 export interface TraceScope {
   /** The trace id a caller sent (`traceparent`, a job's trace context). `null`: no caller. */

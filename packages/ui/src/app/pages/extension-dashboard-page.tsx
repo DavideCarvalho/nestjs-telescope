@@ -1,4 +1,3 @@
-import type { JSX } from 'react';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PageBody } from '../../aviary-kit/shell/app-shell';
@@ -7,9 +6,9 @@ import type { ChartSelection } from '../../react/components/charts/chart-selecti
 import { PanelActionsProvider } from '../../react/components/extensions/panel-actions.js';
 import { PanelView } from '../../react/components/extensions/panel-renderer.js';
 import {
+  buildTableQuery,
   type TableFilterState,
   type TableSortState,
-  buildTableQuery,
 } from '../../react/components/extensions/table-query.js';
 import { Button } from '../../react/ui/button.js';
 import { useExtensionData, useMeta } from '../../react/use-telescope-queries.js';

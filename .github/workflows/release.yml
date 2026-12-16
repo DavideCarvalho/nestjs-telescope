@@ -211,7 +211,7 @@ jobs:
       # git and creates the GitHub releases.
       - name: Publish to npm
         if: steps.version.outputs.superseded != 'true'
-        uses: changesets/action@v1.9.0
+        uses: changesets/action@v2.2.0
         with:
           publish: pnpm release
         env:

@@ -1,7 +1,7 @@
 // packages/ai/src/ai-sdk-diagnoser.ts
 import type { DiagnoseContext, ExceptionDiagnoser } from '@dudousxd/nestjs-telescope';
-import { type LanguageModel, generateText } from 'ai';
-import { SYSTEM_PROMPT, buildUserPrompt } from './prompt.js';
+import { generateText, type LanguageModel } from 'ai';
+import { buildUserPrompt, SYSTEM_PROMPT } from './prompt.js';
 
 /**
  * Default cap on generated tokens. The system prompt asks for a bounded (~400

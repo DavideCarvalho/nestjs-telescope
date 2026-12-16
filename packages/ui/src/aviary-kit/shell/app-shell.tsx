@@ -163,7 +163,6 @@ function NavItems({
                 aria-current={active ? 'page' : undefined}
                 className={navButtonClass}
                 render={
-                  // biome-ignore lint/a11y/useAnchorContent: Base UI renders the item's icon and label into this anchor
                   <a
                     href={item.href}
                     onClick={(e) => {

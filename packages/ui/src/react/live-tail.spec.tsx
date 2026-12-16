@@ -4,11 +4,11 @@ import type { TelescopeClient } from '../client/index.js';
 import { LAST_PAGE_META, mockTelescopeClient } from '../testing/mock-telescope-client.js';
 import { TelescopeProvider, useLiveTail } from './telescope-context.js';
 import {
-  REFETCH_MS,
   entriesQuery,
   liveQueuesQuery,
   metaQuery,
   pulseQuery,
+  REFETCH_MS,
 } from './use-telescope-queries.js';
 
 function mockClient(): TelescopeClient {

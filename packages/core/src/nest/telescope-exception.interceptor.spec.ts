@@ -12,9 +12,9 @@ import { lastValueFrom, throwError } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import { TelescopeExceptionInterceptor } from './telescope-exception.interceptor.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeExceptionInterceptor } from './telescope-exception.interceptor.js';
 
 function buildInterceptor(options: TelescopeModuleOptions = {}) {
   const storage = new InMemoryStorageProvider();
@@ -44,8 +44,8 @@ describe('TelescopeExceptionInterceptor', () => {
 
     const entry = (await storage.get({ type: 'exception' })).data[0];
     expect(entry).toBeDefined();
-    expect((entry?.content as { class: string }).class).toBe('TypeError');
-    expect((entry?.content as { message: string }).message).toBe('boom');
+    expect((entry!.content as { class: string }).class).toBe('TypeError');
+    expect((entry!.content as { message: string }).message).toBe('boom');
     // familyHash now = name:message:topFrame so two unrelated call sites that
     // throw the same name+message stay distinct families. The top frame is the
     // real call site from this test, so assert the stable prefix + a frame.
@@ -102,7 +102,7 @@ describe('TelescopeExceptionInterceptor', () => {
 
     const entries = (await storage.get({ type: 'exception' })).data;
     expect(entries).toHaveLength(1);
-    expect((entries[0]?.content as { class: string }).class).toBe('InternalServerErrorException');
+    expect((entries[0]!.content as { class: string }).class).toBe('InternalServerErrorException');
   });
 
   it('records a custom HttpException with a 5xx status', async () => {
@@ -137,6 +137,6 @@ describe('TelescopeExceptionInterceptor', () => {
 
     const entries = (await storage.get({ type: 'exception' })).data;
     expect(entries).toHaveLength(1);
-    expect((entries[0]?.content as { class: string }).class).toBe('ForbiddenException');
+    expect((entries[0]!.content as { class: string }).class).toBe('ForbiddenException');
   });
 });

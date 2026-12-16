@@ -68,7 +68,7 @@ describe('Exception capture over HTTP (e2e)', () => {
     expect(exception?.content).toMatchObject({ class: 'TypeError', message: 'kaboom' });
     // The interceptor supplies no extra context — the request entry in the same
     // batch already says which route it was.
-    expect((exception?.content as { context: Record<string, unknown> }).context).toEqual({});
+    expect((exception!.content as { context: Record<string, unknown> }).context).toEqual({});
     expect(exception?.batchId).toBe(requestEntry?.batchId);
   });
 
@@ -84,7 +84,7 @@ describe('Exception capture over HTTP (e2e)', () => {
     expect(entries.filter((entry) => entry.type === 'exception')).toHaveLength(0);
     // Not lost: the request entry still carries the 4xx status code.
     const requestEntry = entries.find((entry) => entry.type === 'request');
-    expect((requestEntry?.content as { statusCode: number }).statusCode).toBe(403);
+    expect((requestEntry!.content as { statusCode: number }).statusCode).toBe(403);
   });
 
   it('restores 4xx capture under the captureHttp4xx escape hatch', async () => {

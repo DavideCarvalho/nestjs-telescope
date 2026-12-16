@@ -1,13 +1,14 @@
 // packages/prisma/src/prisma-query.watcher.ts
+
+// Namespace import: `markCoveredByTelescope` is new in core 3, so with core 2 the call below is skipped.
+import * as telescope from '@dudousxd/nestjs-telescope';
 import {
   EntryType,
+  queryFamilyHash,
   type RecordInput,
   type Watcher,
   type WatcherContext,
-  queryFamilyHash,
 } from '@dudousxd/nestjs-telescope';
-// Namespace import: `markCoveredByTelescope` is new in core 3, so with core 2 the call below is skipped.
-import * as telescope from '@dudousxd/nestjs-telescope';
 
 /** The structural shape of a Prisma `query` event. Mirrors `Prisma.QueryEvent`
  *  without coupling to the generated `@prisma/client` types. */

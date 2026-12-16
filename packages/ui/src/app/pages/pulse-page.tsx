@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import {
+  deriveTypes,
   PulsePanel,
   StackedAreaChartCard,
-  WindowSelect,
-  deriveTypes,
   usePulse,
   useTimeseries,
+  WindowSelect,
 } from '../../react/index.js';
 import { RowsSkeleton, TelescopePage } from '../page-chrome.js';
 import { useWindowParam } from '../url-state.js';

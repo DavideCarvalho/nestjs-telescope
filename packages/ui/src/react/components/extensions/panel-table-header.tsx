@@ -1,8 +1,8 @@
-import { type JSX, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../../ui/button.js';
 import { Input } from '../../ui/input.js';
 import { TableHead, TableHeader, TableRow } from '../../ui/table.js';
-import { type PanelHeader, type PanelTableInstance, flexRender } from './table-features.js';
+import { flexRender, type PanelHeader, type PanelTableInstance } from './table-features.js';
 
 /** The three sort states a header can be in, as a glyph. `↕` is the "you can
  *  sort by this" affordance, dimmed so it reads as available rather than active. */

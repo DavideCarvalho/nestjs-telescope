@@ -4,14 +4,14 @@ import {
   type ColumnDef,
   type ColumnFiltersState,
   type ColumnVisibilityState,
-  type Header,
-  type Row,
-  type SortingState,
-  type Table,
   columnFilteringFeature,
   columnVisibilityFeature,
   flexRender,
+  type Header,
+  type Row,
   rowSortingFeature,
+  type SortingState,
+  type Table,
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
@@ -82,5 +82,5 @@ export type PanelHeader = Header<PanelTableFeatures, PanelRow, unknown>;
 export type PanelCell = Cell<PanelTableFeatures, PanelRow, unknown>;
 export type PanelTableRow = Row<PanelTableFeatures, PanelRow>;
 
-export { flexRender, useTable };
 export type { ColumnFiltersState, ColumnVisibilityState, SortingState };
+export { flexRender, useTable };

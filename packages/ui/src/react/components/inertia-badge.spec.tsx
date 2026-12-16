@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { InertiaBadge, humanBytes, inertiaBadges } from './inertia-badge.js';
+import { humanBytes, InertiaBadge, inertiaBadges } from './inertia-badge.js';
 
 function content(over: Record<string, unknown> = {}): Record<string, unknown> {
   return {

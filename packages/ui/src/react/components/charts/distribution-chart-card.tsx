@@ -1,4 +1,3 @@
-import type { JSX } from 'react';
 import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import {

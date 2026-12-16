@@ -8,7 +8,9 @@
 // Not part of the package. Delete when done.
 
 import 'reflect-metadata';
+
 console.log('[smoke] module evaluating');
+
 import {
   InMemoryStorageProvider,
   TelescopeModule,

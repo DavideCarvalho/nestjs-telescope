@@ -11,8 +11,8 @@ import {
   usePrune,
   usePrunes,
 } from '../../react/index.js';
-import { Button } from '../../react/ui/index.js';
 import {
+  Button,
   Table,
   TableBody,
   TableCell,
@@ -228,8 +228,8 @@ export function PrunesPage(): React.JSX.Element {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {runs.map((run, index) => (
-                <PruneRow key={`${run.at}:${index}`} run={run} />
+              {runs.map((run) => (
+                <PruneRow key={`${run.at}:${run.trigger}:${run.durationMs}`} run={run} />
               ))}
             </TableBody>
           </Table>

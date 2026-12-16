@@ -1,6 +1,6 @@
 import type { RecordInput } from '@dudousxd/nestjs-telescope';
 import { describe, expect, it } from 'vitest';
-import { type WireCustomMetric, labelKey } from '../wire/telemetry-wire.js';
+import { labelKey, type WireCustomMetric } from '../wire/telemetry-wire.js';
 import { EntryMetrics } from './entry-metrics.js';
 
 function record(type: string, overrides: Partial<RecordInput> = {}): RecordInput {

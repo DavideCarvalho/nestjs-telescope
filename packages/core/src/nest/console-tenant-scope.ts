@@ -20,9 +20,7 @@ export interface ConsoleTenantScope {
 
 /** The data one console call answers with, after `?tenant=` met the scope. */
 export type ConsoleTenantSelection =
-  | { kind: 'all' }
-  | { kind: 'tenant'; id: string }
-  | { kind: 'none'; forged?: string };
+  { kind: 'all' } | { kind: 'tenant'; id: string } | { kind: 'none'; forged?: string };
 
 /**
  * Reads `tenants` from an `authorize` result: `'*'`, a list of non-empty ids, or absent. A list

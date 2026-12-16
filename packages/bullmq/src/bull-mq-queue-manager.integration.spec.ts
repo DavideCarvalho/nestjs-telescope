@@ -17,7 +17,7 @@
 // resolved from the registry (app.get(QueueManagerRegistry).get('bullmq')).
 import 'reflect-metadata';
 import { QueueManagerRegistry, TelescopeModule } from '@dudousxd/nestjs-telescope';
-import { BullModule, Processor, WorkerHost, getQueueToken } from '@nestjs/bullmq';
+import { BullModule, getQueueToken, Processor, WorkerHost } from '@nestjs/bullmq';
 import { type INestApplication, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import type { Queue } from 'bullmq';

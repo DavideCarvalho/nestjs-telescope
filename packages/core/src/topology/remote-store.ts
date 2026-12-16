@@ -17,7 +17,7 @@ import type {
   TagCount,
   TagQuery,
 } from '../storage/storage-provider.js';
-import { type TenantTokenSource, resolveTenantToken } from './tenant-auth.js';
+import { resolveTenantToken, type TenantTokenSource } from './tenant-auth.js';
 import type { TenantTransport } from './transport.js';
 import { APP_TAG_PREFIX, type IngestBatch, ingestBatch } from './wire.js';
 

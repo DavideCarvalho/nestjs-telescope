@@ -1,8 +1,22 @@
 import { type ComponentType, createElement } from 'react';
-import { docs } from 'collections/server';
+import { defineDocs } from 'fumadocs-mdx/macro';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { loader } from 'fumadocs-core/source';
 import * as lucide from 'lucide-react';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema,
+    postprocess: {
+      includeProcessedMarkdown: true,
+    },
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
 
 const lucideExports = lucide as unknown as Record<string, ComponentType | undefined>;
 

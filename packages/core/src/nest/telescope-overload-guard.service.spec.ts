@@ -2,9 +2,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { resolveConfig } from '../config/resolve-config.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import { TelescopeOverloadGuard } from './telescope-overload-guard.service.js';
 import type { TelescopeModuleOptions } from './telescope.options.js';
 import { TelescopeService } from './telescope.service.js';
+import { TelescopeOverloadGuard } from './telescope-overload-guard.service.js';
 
 function service(options: TelescopeModuleOptions = {}) {
   return new TelescopeService(resolveConfig(options), new InMemoryStorageProvider(), options);

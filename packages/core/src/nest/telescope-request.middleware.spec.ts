@@ -5,12 +5,12 @@ import { resolveConfig } from '../config/resolve-config.js';
 import { buildWaterfall } from '../metrics/waterfall.js';
 import { telescopeRuntime } from '../otel/telescope-runtime.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
+import type { TelescopeHttpRequest, TelescopeModuleOptions } from './telescope.options.js';
+import { TelescopeService } from './telescope.service.js';
 import {
   TelescopeRequestMiddleware,
   telescopeRequestCapture,
 } from './telescope-request.middleware.js';
-import type { TelescopeHttpRequest, TelescopeModuleOptions } from './telescope.options.js';
-import { TelescopeService } from './telescope.service.js';
 
 /** Builds a minimal request/response pair, drives it through the middleware,
  *  flushes, and returns the recorded `request` entry's `content`. */
@@ -87,8 +87,8 @@ describe('TelescopeRequestMiddleware', () => {
     const request = all.find((e) => e.type === 'request');
     const query = all.find((e) => e.type === 'query');
     expect(request).toBeDefined();
-    expect((request?.content as { method: string }).method).toBe('GET');
-    expect((request?.content as { statusCode: number }).statusCode).toBe(200);
+    expect((request!.content as { method: string }).method).toBe('GET');
+    expect((request!.content as { statusCode: number }).statusCode).toBe(200);
     expect(request?.batchId).toBe(query?.batchId); // correlated
     // The request entry groups by its normalized route family (id segment → :id).
     expect(request?.familyHash).toBe('GET /orders/:id');
@@ -157,7 +157,7 @@ describe('TelescopeRequestMiddleware', () => {
     const all = (await storage.get({})).data;
     const request = all.find((e) => e.type === 'request');
     expect(request).toBeDefined();
-    expect((request?.content as { uri: string }).uri).toBe('/api/user/me');
+    expect((request!.content as { uri: string }).uri).toBe('/api/user/me');
   });
 
   it('tags a replayed request (x-telescope-replay header) with `replay`', async () => {
@@ -264,7 +264,7 @@ describe('TelescopeRequestMiddleware', () => {
 
     const all = (await storage.get({})).data;
     const request = all.find((e) => e.type === 'request');
-    expect((request?.content as { user: unknown }).user).toEqual({ sub: 'custom-123' });
+    expect((request!.content as { user: unknown }).user).toEqual({ sub: 'custom-123' });
   });
 
   it('records null payload and user when the request has neither (no throw)', async () => {

@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 import { Area, AreaChart, Brush, CartesianGrid, XAxis, YAxis } from 'recharts';
 import {
@@ -12,7 +12,7 @@ import {
   useSeriesToggle,
 } from '../../ui/chart.js';
 import { ChartCard, ChartEmptyState } from './chart-card.js';
-import { type ChartSelection, activeChartLabel, chartSelection } from './chart-selection.js';
+import { activeChartLabel, type ChartSelection, chartSelection } from './chart-selection.js';
 import { chartConfig, hexForType } from './chart-theme.js';
 
 /** Each row carries the x-axis `label` plus one numeric key per series. */

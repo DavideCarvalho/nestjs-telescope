@@ -4,8 +4,8 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
-import { authorizeByToken } from './console-authorize.js';
 import type { ConsoleDecision } from './console-authorize.js';
+import { authorizeByToken } from './console-authorize.js';
 import {
   AVIARY_CONSOLES_SLOT,
   type AviaryConsoleEntry,
@@ -19,6 +19,7 @@ import {
   searchVisibleConsoles,
 } from './console-switcher.js';
 import { TelescopeModule } from './telescope.module.js';
+
 const TOKEN = 'console-token-123';
 const holder = globalThis as Record<symbol, unknown>;
 const context = {} as ExecutionContext;

@@ -1,6 +1,6 @@
 // packages/core/src/http/http-client.watcher.e2e.spec.ts
 import 'reflect-metadata';
-import { type Server, createServer } from 'node:http';
+import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { Controller, Get, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';

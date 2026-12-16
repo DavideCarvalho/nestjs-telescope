@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { FlameNode } from '../../src/client/types.js';
-import { Flamegraph } from '../../src/react/components/flamegraph-view.js';
 import { flameDepth, flattenFlame } from '../../src/react/components/flamegraph.js';
+import { Flamegraph } from '../../src/react/components/flamegraph-view.js';
 
 const TREE: FlameNode = {
   name: '(root)',

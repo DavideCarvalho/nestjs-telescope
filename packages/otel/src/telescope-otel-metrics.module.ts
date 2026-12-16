@@ -1,8 +1,8 @@
 import {
-  type ConsoleAuthorize,
-  UseConsoleAuthorize,
   applyControllerDecorators,
+  type ConsoleAuthorize,
   consoleAuthorizeMissingWarning,
+  UseConsoleAuthorize,
 } from '@dudousxd/nestjs-telescope';
 import { type DynamicModule, Module, type Type } from '@nestjs/common';
 import { TELESCOPE_OTEL_EXPORTER, TelescopeOtelMetricsController } from './metrics.controller.js';

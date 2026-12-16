@@ -2,26 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../aviary-kit/blocks/page-header';
 import { PageBody } from '../../aviary-kit/shell/app-shell';
 import { StatCard } from '../../react/components/extensions/stat-card.js';
-import {
-  AreaChartCard,
-  type AreaChartPoint,
-  Sparkline,
-  StackedAreaChartCard,
-  type StackedAreaRow,
-  WindowSelect,
-  deriveTypes,
-  formatRetention,
-  useHealth,
-  useMeta,
-  usePrune,
-  usePulse,
-  useQueues,
-  useRetention,
-  useServerStats,
-  useServerStatsHistory,
-  useTimeseries,
-  watcherEnabled,
-} from '../../react/index.js';
 import type {
   NPlusOneHotspot,
   PulseRead,
@@ -35,6 +15,26 @@ import type {
   TelescopeHealth,
   TimeseriesReport,
   UserLoad,
+} from '../../react/index.js';
+import {
+  AreaChartCard,
+  type AreaChartPoint,
+  deriveTypes,
+  formatRetention,
+  Sparkline,
+  StackedAreaChartCard,
+  type StackedAreaRow,
+  useHealth,
+  useMeta,
+  usePrune,
+  usePulse,
+  useQueues,
+  useRetention,
+  useServerStats,
+  useServerStatsHistory,
+  useTimeseries,
+  WindowSelect,
+  watcherEnabled,
 } from '../../react/index.js';
 import { useWindowParam } from '../url-state.js';
 
@@ -98,7 +98,9 @@ function formatFlushMs(ms: number | null): string {
 
 function TelescopeHealthCard({
   health,
-}: { health: TelescopeHealth | undefined }): React.JSX.Element {
+}: {
+  health: TelescopeHealth | undefined;
+}): React.JSX.Element {
   return (
     <section className="aviary-surface rounded-lg border border-border p-4">
       <div className="-mx-4 -mt-4 mb-3 flex items-baseline justify-between gap-3 border-b border-border px-4 py-3">
@@ -502,9 +504,7 @@ function QueuesAttentionCard({
  * server did not say (`null`).
  */
 export type SlowWorkView =
-  | { kind: 'rows'; rows: SlowWork[] }
-  | { kind: 'off' }
-  | { kind: 'quiet'; message: string };
+  { kind: 'rows'; rows: SlowWork[] } | { kind: 'off' } | { kind: 'quiet'; message: string };
 
 /** The durable release that times its workflow steps for this card. */
 export const DURABLE_STEP_TIMINGS_SINCE = '@dudousxd/nestjs-durable-telescope 0.13.0';
@@ -654,7 +654,9 @@ function LoadByUserCard({
 /** CPU and memory history sparklines from the server-stats ring buffer. */
 function ResourceHistoryCard({
   history,
-}: { history: ServerStatsHistory | undefined }): React.JSX.Element {
+}: {
+  history: ServerStatsHistory | undefined;
+}): React.JSX.Element {
   const samples = history?.samples ?? [];
   const cpu = samples.map((s) => s.cpuPercent);
   const rss = samples.map((s) => s.rssMb);

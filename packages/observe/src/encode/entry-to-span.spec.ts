@@ -175,7 +175,7 @@ describe('entryToSpan tags', () => {
       ROOT_START,
     );
 
-    expect((span.t?.sql as string).length).toBe(512);
+    expect((span.t!.sql as string).length).toBe(512);
   });
 
   it('keeps cache dimensions but not the key or the cached value', () => {

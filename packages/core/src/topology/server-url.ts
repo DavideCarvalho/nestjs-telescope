@@ -11,8 +11,7 @@
  * `refresh()`, called (instead of the function) when the URL it gave stops answering.
  */
 export type TelescopeServerUrlSource =
-  | string
-  | ((() => string | Promise<string>) & { refresh?: () => string | Promise<string> });
+  string | ((() => string | Promise<string>) & { refresh?: () => string | Promise<string> });
 
 /** Whether `url` is an absolute http(s) URL. */
 function isHttpUrl(url: string): boolean {

@@ -1,4 +1,3 @@
-import type { JSX } from 'react';
 import { useMemo } from 'react';
 import { PolarAngleAxis, RadialBar, RadialBarChart } from 'recharts';
 import { ChartContainer, chartColorVar } from '../../ui/chart.js';

@@ -2,7 +2,7 @@
 import diagnostics_channel from 'node:diagnostics_channel';
 import type { RecordInput, WatcherContext } from '@dudousxd/nestjs-telescope';
 import { describe, expect, it } from 'vitest';
-import { ChannelWatcher, appOfEvent } from './channel-watcher.js';
+import { appOfEvent, ChannelWatcher } from './channel-watcher.js';
 
 describe('the app an event is about', () => {
   it('reads the envelope app first, then the payload app, ignoring invalid names', () => {

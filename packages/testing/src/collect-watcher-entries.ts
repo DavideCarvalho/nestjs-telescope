@@ -1,10 +1,10 @@
 import {
   type BatchHandle,
+  captureException,
   type RecordInput,
+  resolveConfig,
   type Watcher,
   type WatcherContext,
-  captureException,
-  resolveConfig,
 } from '@dudousxd/nestjs-telescope';
 
 export interface CollectedWatcher {

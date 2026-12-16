@@ -1,9 +1,23 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": false,
-    "ignore": ["dist/**", "node_modules/**", ".turbo/**", "coverage/**", "website/**"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/.turbo",
+      "!**/coverage",
+      "!**/website",
+      "!**/*.md",
+      "!**/*.mdx",
+      "!**/*.yaml",
+      "!**/*.yml",
+      "!**/*.html",
+      "!**/*.css",
+      "!**/*.svg"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -12,13 +26,17 @@
     "lineWidth": 100
   },
   "javascript": {
-    "formatter": { "quoteStyle": "single", "semicolons": "always", "trailingCommas": "all" },
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    },
     "parser": { "unsafeParameterDecoratorsEnabled": true }
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "complexity": { "noBannedTypes": "off", "noStaticOnlyClass": "off" },
       "style": { "noNonNullAssertion": "off", "useImportType": "off" },
       "suspicious": {
@@ -29,7 +47,7 @@
   },
   "overrides": [
     {
-      "include": ["**/test/**", "**/*.spec.ts", "**/*.test.ts"],
+      "includes": ["**/test/**", "**/*.spec.ts", "**/*.test.ts"],
       "linter": {
         "rules": {
           "suspicious": { "noExplicitAny": "off" }
@@ -37,7 +55,7 @@
       }
     },
     {
-      "include": ["**/aviary-kit/ui/**", "**/aviary-kit/hooks/**"],
+      "includes": ["**/aviary-kit/ui/**", "**/aviary-kit/hooks/**"],
       "linter": { "enabled": false }
     }
   ]

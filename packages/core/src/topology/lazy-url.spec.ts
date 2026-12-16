@@ -5,7 +5,7 @@ import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.j
 import { resolveTopology } from './config.js';
 import { RemoteTelescopeStore } from './remote-store.js';
 import { ServerUrl } from './server-url.js';
-import { SERVER_URL, httpTransport } from './transport.js';
+import { httpTransport, SERVER_URL } from './transport.js';
 import type { IngestBatch } from './wire.js';
 
 const batch = { v: 1, id: 'b1', sentAt: 'now', entries: [] } as IngestBatch;

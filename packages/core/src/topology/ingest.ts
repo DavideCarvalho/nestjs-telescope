@@ -7,10 +7,10 @@ import type { Entry } from '../entry/entry.js';
 import type { TenantVerifier, VerifiedTenant } from './tenant-auth.js';
 import {
   APP_TAG_PREFIX,
-  type WireEntry,
   fromWireEntry,
   isEntryId,
   parseIngestBatch,
+  type WireEntry,
 } from './wire.js';
 
 /** The capability a scoped token must carry to send entries. Tokens without capabilities may. */

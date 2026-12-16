@@ -20,13 +20,13 @@ import { type ConsoleDecide, resolveConsoleAuthorize } from './console-authorize
 import { consoleTenantsFor, rememberConsoleTenants } from './console-tenant-scope.js';
 import { type ConsoleViewCall, resolveConsoleView } from './console-view.js';
 import { auditExtensionAction } from './extension-audit.js';
-import { type TelescopeToolArgs, TelescopeTools, isToolNotice } from './telescope-tools.js';
 import {
   TELESCOPE_EXTENSIONS,
   TELESCOPE_OPTIONS,
   TELESCOPE_STORAGE,
   type TelescopeModuleOptions,
 } from './telescope.options.js';
+import { isToolNotice, type TelescopeToolArgs, TelescopeTools } from './telescope-tools.js';
 
 const logger = new Logger('TelescopeModule');
 

@@ -2,14 +2,14 @@
 import { durationToMs } from '../../config/parse-duration.js';
 import {
   type CheckStateSource,
-  type UptimeCheckState,
   criticalStates,
   describeProblems,
   readStates,
   statesFor,
+  type UptimeCheckState,
   worstStatus,
 } from './check-states.js';
-import { type HttpDeps, type HttpRequest, deliver } from './http.js';
+import { deliver, type HttpDeps, type HttpRequest } from './http.js';
 
 /**
  * Push uptime monitors (dead man's switches). Telescope pings the provider's URL
@@ -19,12 +19,7 @@ import { type HttpDeps, type HttpRequest, deliver } from './http.js';
  */
 
 export type HeartbeatProvider =
-  | 'healthchecks'
-  | 'betterstack'
-  | 'cronitor'
-  | 'uptime-kuma'
-  | 'uptimerobot'
-  | 'url';
+  'healthchecks' | 'betterstack' | 'cronitor' | 'uptime-kuma' | 'uptimerobot' | 'url';
 
 export interface HeartbeatConfig {
   provider: HeartbeatProvider;

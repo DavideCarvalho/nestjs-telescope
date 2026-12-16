@@ -4,7 +4,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { ScheduleManager, ScheduledTask } from '../schedule/schedule-manager.js';
+import type { ScheduledTask, ScheduleManager } from '../schedule/schedule-manager.js';
 import { TelescopeModule } from './telescope.module.js';
 
 const TASKS: ScheduledTask[] = [

@@ -1,12 +1,12 @@
 // packages/otel/src/span-processor.spec.ts
 import {
-  type RecordInput,
-  type SpanContent,
   isTelescopeSpanProcessorActive,
   markCoveredByTelescope,
+  type RecordInput,
   reportCoveredOutcome,
   runAsTelescopeWork,
   runCoveredByTelescope,
+  type SpanContent,
   telescopeRuntime,
 } from '@dudousxd/nestjs-telescope';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

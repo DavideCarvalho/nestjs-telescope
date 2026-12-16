@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Entry } from '../entry/entry.js';
 import {
-  TELESCOPE_INGEST_CAPABILITY,
-  TELESCOPE_RELAY_CAPABILITY,
   canRelayFor,
   createIngestHandler,
   ingestHttpStatus,
   relayScope,
+  TELESCOPE_INGEST_CAPABILITY,
+  TELESCOPE_RELAY_CAPABILITY,
 } from './ingest.js';
 import { hmacTenantVerifier, signTenantToken } from './tenant-auth.js';
 import {
+  ingestBatch,
   MAX_FUTURE_SKEW_MS,
   MAX_INGEST_ENTRIES,
-  ingestBatch,
   parseIngestBatch,
   resolveCreatedAt,
 } from './wire.js';

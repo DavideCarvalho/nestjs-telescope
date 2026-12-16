@@ -1,18 +1,18 @@
 import type { CacheVolumeOptions, QueryVolumeOptions, SamplingConfig } from '../config/options.js';
 import { passesSampling } from '../config/sampling.js';
-import { type VolumeFilter, compileVolumeFilter } from '../config/volume.js';
+import { compileVolumeFilter, type VolumeFilter } from '../config/volume.js';
 import type { ContextAccessor } from '../context/context-accessor.js';
 import type { TelescopeContext } from '../context/telescope-context.js';
 import {
-  type TelescopeTenancyOption,
   lenientTenancy,
   readTenancy,
+  type TelescopeTenancyOption,
   tenantLevels,
   tenantTagPrefix,
 } from '../context/tenancy.js';
 // packages/core/src/recorder/recorder.ts
 import type { Entry, RecordInput } from '../entry/entry.js';
-import { type QueryIgnoreRule, compileQueryIgnore } from '../query/ignore-queries.js';
+import { compileQueryIgnore, type QueryIgnoreRule } from '../query/ignore-queries.js';
 import type { CompiledRedactSpec, RedactOptions } from '../redaction/redact.js';
 import { compileRedactSpec, redactBoundedWith } from '../redaction/redact.js';
 import { aggregateDeltas } from '../rollup/aggregate-deltas.js';

@@ -3,7 +3,7 @@
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type RollupDelta, emptyHistogram, incrementHistogram } from '@dudousxd/nestjs-telescope';
+import { emptyHistogram, incrementHistogram, type RollupDelta } from '@dudousxd/nestjs-telescope';
 import { SqliteDriver } from '@mikro-orm/sqlite';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MikroOrmStorageProvider } from './mikro-orm-storage.provider.js';

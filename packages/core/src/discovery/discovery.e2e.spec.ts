@@ -4,7 +4,7 @@
 // map, and the start-time self-check.
 import 'reflect-metadata';
 import { mkdtempSync } from 'node:fs';
-import { type IncomingHttpHeaders, type Server, createServer } from 'node:http';
+import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import { Controller, Get, type INestApplication, Module, Param, Query } from '@nestjs/common';
@@ -15,9 +15,9 @@ import { TelescopeModule } from '../nest/telescope.module.js';
 import type { TelescopeModuleOptions } from '../nest/telescope.options.js';
 import { InMemoryStorageProvider } from '../storage/in-memory-storage-provider.js';
 import {
-  type TenantVerifier,
   hmacTenantVerifier,
   signTenantToken,
+  type TenantVerifier,
 } from '../topology/tenant-auth.js';
 import { DISCOVERY_SLOT, type DiscoveryContract } from './directory.js';
 import { TelescopeDiscovery } from './discovery.service.js';

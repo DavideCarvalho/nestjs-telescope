@@ -14,10 +14,10 @@ import 'reflect-metadata';
 import {
   type BatchHandle,
   type BatchOrigin,
-  type RecordInput,
-  type WatcherContext,
   captureException,
+  type RecordInput,
   resolveConfig,
+  type WatcherContext,
 } from '@dudousxd/nestjs-telescope';
 import { WorkerHost } from '@nestjs/bullmq';
 import { NotFoundException } from '@nestjs/common';

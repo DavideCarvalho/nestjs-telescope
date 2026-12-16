@@ -17,7 +17,7 @@ import type { RunOptions, SoakConfig } from './config.js';
 import { writeSnapshot } from './heap-retainers.js';
 import { startLoad } from './load-driver.js';
 import { startOtel } from './otel.js';
-import { type HeapSample, type SlopeResult, computeSlope } from './regression.js';
+import { computeSlope, type HeapSample, type SlopeResult } from './regression.js';
 
 export interface CellResult {
   config: SoakConfig;

@@ -94,7 +94,7 @@ describe('provider key limits', () => {
     const alert = { ...metricAlert(), app: 'x'.repeat(800) };
     await channel.send(alert);
     await channel.send({ ...alert, status: 'resolved' });
-    const alias = (calls[0]?.json as { alias: string }).alias;
+    const alias = (calls[0]!.json as { alias: string }).alias;
     expect(alias.length).toBeLessThanOrEqual(512);
     expect(calls[1]?.url).toContain(`/v2/alerts/${encodeURIComponent(alias)}/close`);
   });

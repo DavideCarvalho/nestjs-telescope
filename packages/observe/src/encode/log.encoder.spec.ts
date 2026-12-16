@@ -1,6 +1,6 @@
 import type { Entry } from '@dudousxd/nestjs-telescope';
 import { describe, expect, it } from 'vitest';
-import { MAX_LOG_TEXT_LENGTH, encodeLog } from './log.encoder.js';
+import { encodeLog, MAX_LOG_TEXT_LENGTH } from './log.encoder.js';
 
 const AT = Date.parse('2026-01-01T00:00:00.000Z');
 

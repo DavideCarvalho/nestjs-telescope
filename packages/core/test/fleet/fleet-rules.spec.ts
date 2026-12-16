@@ -6,12 +6,12 @@ import {
   type CheckState,
   FleetRegistry,
   FleetRuleEvaluator,
+  formatSlackMessage,
   InMemoryStorageProvider,
   type InstanceHeartbeat,
   MemoryFleetStore,
-  TelescopeAlerter,
-  formatSlackMessage,
   resolveAlerts,
+  TelescopeAlerter,
 } from '../../src/index.js';
 
 const quiet = { channels: [{ name: 'quiet', send: async () => {} }] };

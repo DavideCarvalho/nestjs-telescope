@@ -2,10 +2,10 @@ import {
   constants,
   type EventLoopUtilization,
   type IntervalHistogram,
+  monitorEventLoopDelay,
   type PerformanceEntry,
   PerformanceObserver,
   type PerformanceObserverEntryList,
-  monitorEventLoopDelay,
   performance,
 } from 'node:perf_hooks';
 import type { Clock, ExporterLogger } from '../observe-options.js';
