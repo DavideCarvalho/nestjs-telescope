@@ -213,7 +213,7 @@ jobs:
         if: steps.version.outputs.superseded != 'true'
         uses: changesets/action@v2.2.0
         with:
-          publish: pnpm release
+          publish-script: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Deliberately no NODE_AUTH_TOKEN, and no NPM_TOKEN either: publish auth is npm
