@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-telescope-redis
 
+## 3.0.2
+
+### Patch Changes
+
+- [#220](https://github.com/DavideCarvalho/nestjs-telescope/pull/220) [`b90acd9`](https://github.com/DavideCarvalho/nestjs-telescope/commit/b90acd93e9ed27ab4825eb62cba6c50d3f7696dd) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Refresh dependencies to their latest versions and promote every package still at 0.x to 1.0.0.
+
 ## 3.0.1
 
 ### Patch Changes
