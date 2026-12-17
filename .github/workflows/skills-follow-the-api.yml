@@ -88,7 +88,7 @@ jobs:
 
       - name: Update the skills
         if: steps.changesets.outputs.found == 'true'
-        uses: pullfrog/pullfrog@v0.1.181
+        uses: pullfrog/pullfrog@v0.1.182
         with:
           prompt_file: .skills-prompt.txt
           model: opencode-go/muse-ember-1.1
