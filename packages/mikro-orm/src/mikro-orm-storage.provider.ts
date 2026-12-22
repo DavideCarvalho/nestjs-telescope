@@ -863,6 +863,9 @@ export class MikroOrmStorageProvider
         { createdAt: { $lt: cursorDate } },
         { createdAt: cursorDate, id: { $lt: cursor.id } },
       ];
+      // Says nothing the `$or` does not, but it is the term an index can seek to: on the `$or`
+      // alone a deep page walks every newer row.
+      where.$and = [{ createdAt: { $lte: cursorDate } }];
     }
 
     // Free-text scan over the stored content JSON, ANDed with every other filter

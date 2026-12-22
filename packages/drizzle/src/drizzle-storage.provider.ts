@@ -400,7 +400,9 @@ export class DrizzleStorageProvider
         lt(table.createdAt, at),
         and(eq(table.createdAt, at), lt(table.id, cursor.id)),
       );
-      if (older) where.push(older);
+      // `created_at <= at` says nothing new, but it is the term an index can seek to: on the OR
+      // alone a deep page walks every newer row.
+      if (older) where.push(lte(table.createdAt, at), older);
     }
     // Case-insensitive substring of the stored content's text form, ANDed with every other filter.
     // It reads the column in SQL, so it is independent of the omitContent projection.

@@ -217,12 +217,22 @@ export class RedisCommandWatcher implements Watcher {
       const name =
         typeof command.name === 'string' ? command.name.toUpperCase() : String(command.name ?? '');
       const raw = Array.isArray(command.args) ? command.args : [];
-      const args = this.recordValues ? raw : redactRedisArgs(name, raw);
+      const recordValues = this.recordValues;
+      let args: unknown[] | undefined;
       const input: RecordInput = {
         type: EntryType.Redis,
         familyHash: `redis:${name}`,
         tags: ['redis', `redis:${name}`],
-        content: { command: name, args, durationMs },
+        content: {
+          command: name,
+          // Read by the recorder only once it keeps the entry, so a sampled-out command never pays
+          // for redacting its arguments.
+          get args() {
+            args ??= recordValues ? raw : redactRedisArgs(name, raw);
+            return args;
+          },
+          durationMs,
+        },
       };
       if (durationMs !== null) {
         input.durationMs = durationMs;

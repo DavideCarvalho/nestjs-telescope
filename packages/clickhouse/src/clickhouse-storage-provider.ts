@@ -249,8 +249,9 @@ export class ClickHouseStorageProvider implements BoundedPruneCapable, RollupSto
     }
     const cursor = query.cursor ? decodeCursor(query.cursor) : null;
     if (cursor) {
+      // The first term says nothing new, but it is the one partitions and the primary key prune on.
       where.push(
-        "(created_at < fromUnixTimestamp64Milli({cursorAt:Int64}, 'UTC') OR (created_at = fromUnixTimestamp64Milli({cursorAt:Int64}, 'UTC') AND id < {cursorId:String}))",
+        "created_at <= fromUnixTimestamp64Milli({cursorAt:Int64}, 'UTC') AND (created_at < fromUnixTimestamp64Milli({cursorAt:Int64}, 'UTC') OR (created_at = fromUnixTimestamp64Milli({cursorAt:Int64}, 'UTC') AND id < {cursorId:String}))",
       );
       params.cursorAt = cursor.createdAt;
       params.cursorId = cursor.id;
