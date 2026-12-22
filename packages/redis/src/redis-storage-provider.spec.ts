@@ -729,4 +729,26 @@ describe('RedisStorageProvider', () => {
     expect(second.data.map((e) => e.content)).toEqual([{ n: 0 }]);
     expect(second.nextCursor).toBeNull();
   });
+
+  it('takes turns between types, clears orphaned members and forgets empty types', async () => {
+    const at = (ms: number) => new Date(Date.UTC(2026, 0, 1) + ms);
+    await store.store([
+      entry({ id: 'kept', type: 'durable', createdAt: at(0) }),
+      ...Array.from({ length: 5 }, (_, i) =>
+        entry({ id: `cache-${i}`, type: 'cache', createdAt: at(i) }),
+      ),
+      entry({ id: 'query-0', type: 'query', createdAt: at(1) }),
+    ]);
+    // An entry gone without its index members.
+    await redis.del('telescope:e:cache-0', 'telescope:m:cache-0');
+    const scope = { before: at(1_000), excludeTypes: ['durable'], limit: 2 };
+    await store.pruneScopedBatch(scope);
+    await store.pruneScopedBatch(scope);
+    // The backlog of `cache` did not keep `query` waiting.
+    expect(await store.find('query-0')).toBeNull();
+    while ((await store.pruneScopedBatch(scope)).hasMore);
+    expect(await redis.zcard('telescope:idx:type:cache')).toBe(0);
+    expect(await redis.smembers('telescope:types')).toEqual(['durable']);
+    expect(await store.find('kept')).not.toBeNull();
+  });
 });

@@ -42,10 +42,23 @@ const CONTENT_TYPES: Record<string, string> = {
 /** Assets worth compressing (fonts already are). */
 const COMPRESSIBLE = new Set(['.js', '.css', '.svg', '.json', '.map']);
 
+interface HeaderResponse {
+  header(name: string, value: string): unknown;
+  getHeader?(name: string): unknown;
+}
+
+/** Adds `Accept-Encoding` to `Vary`, keeping what the host's middleware (CORS) put there. */
+function varyOnEncoding(response: HeaderResponse): void {
+  const current = response.getHeader?.('Vary');
+  const values = (Array.isArray(current) ? current : [current])
+    .filter((value) => typeof value === 'string' && value !== '')
+    .join(', ');
+  if (values === '*' || /\baccept-encoding\b/i.test(values)) return;
+  response.header('Vary', values === '' ? 'Accept-Encoding' : `${values}, Accept-Encoding`);
+}
+
 /** Express and Fastify responses both set a header with `header(name, value)`. */
-function canSetHeader(
-  response: unknown,
-): response is { header(name: string, value: string): unknown } {
+function canSetHeader(response: unknown): response is HeaderResponse {
   return typeof (response as { header?: unknown } | undefined)?.header === 'function';
 }
 
@@ -158,7 +171,7 @@ export class TelescopeUiController {
     }
     const type = CONTENT_TYPES[extname(safe)] ?? 'application/octet-stream';
     if (COMPRESSIBLE.has(extname(safe)) && canSetHeader(response)) {
-      response.header('Vary', 'Accept-Encoding');
+      varyOnEncoding(response);
       if (acceptsGzip(request)) {
         response.header('Content-Encoding', 'gzip');
         let body = this.gzipped.get(safe);

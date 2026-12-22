@@ -250,6 +250,8 @@ export class DrizzleStorageProvider
   private db: NodePgDatabase<any> | null = null;
   /** `server_version_num`, read once, on the first aggregation. */
   private postgresVersion: number | null = null;
+  /** The type that filled the last "all types but some" prune batch; the next one starts after it. */
+  private lastPrunedType: string | null = null;
 
   constructor(source: DrizzleStorageSource, settings: DrizzleStorageProviderSettings = {}) {
     this.source = source;
@@ -575,14 +577,17 @@ export class DrizzleStorageProvider
     // they are kept longer and so usually hold most of the table.
     const excluded = new Set(input.excludeTypes);
     let deleted = 0;
-    for (const type of await this.distinctTypes()) {
+    for (const type of startingAfter(await this.distinctTypes(), this.lastPrunedType)) {
       if (excluded.has(type)) continue;
       const batch = await this.pruneOldestBatch(
         this.scopedWhere({ before: input.before, type }),
         input.limit - deleted,
       );
       deleted += batch.deleted;
-      if (batch.hasMore) return { deleted, hasMore: true };
+      if (batch.hasMore) {
+        this.lastPrunedType = type;
+        return { deleted, hasMore: true };
+      }
     }
     return { deleted, hasMore: false };
   }
@@ -782,4 +787,11 @@ function rollupUpsertSql(table: string, rows: number): string {
       "sum" = ${table}."sum" + excluded."sum",
       "max" = greatest(${table}."max", excluded."max"),
       "histogram" = jsonb_build_array(${merged})`;
+}
+
+/** `types` starting after `last`, so a type with a long backlog takes turns with the others. */
+function startingAfter(types: string[], last: string | null): string[] {
+  const sorted = [...types].sort();
+  const from = last === null ? -1 : sorted.findIndex((type) => type > last);
+  return from <= 0 ? sorted : [...sorted.slice(from), ...sorted.slice(0, from)];
 }

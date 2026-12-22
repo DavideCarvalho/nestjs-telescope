@@ -603,6 +603,8 @@ export class MikroOrmStorageProvider
   private orm: MikroORM | null = null;
   /** `server_version_num` of a PostgreSQL connection (read once, on the first aggregation). */
   private postgresVersion: number | null = null;
+  /** The type that filled the last "all types but some" prune batch; the next one starts after it. */
+  private lastPrunedType: string | null = null;
 
   constructor(
     source: MikroORM | MikroOrmStorageProviderOptions,
@@ -963,7 +965,7 @@ export class MikroOrmStorageProvider
     // 2.8M kept `durable` entries). Per type it reads only that type's expired rows.
     const excluded = new Set(input.excludeTypes);
     let deleted = 0;
-    for (const type of await distinctTypes(em)) {
+    for (const type of startingAfter(await distinctTypes(em), this.lastPrunedType)) {
       if (excluded.has(type)) continue;
       const batch = await pruneOldestBatch(
         em,
@@ -971,7 +973,10 @@ export class MikroOrmStorageProvider
         limit - deleted,
       );
       deleted += batch.deleted;
-      if (batch.hasMore) return { deleted, hasMore: true };
+      if (batch.hasMore) {
+        this.lastPrunedType = type;
+        return { deleted, hasMore: true };
+      }
     }
     return { deleted, hasMore: false };
   }
@@ -1266,4 +1271,11 @@ function rollupUpsertSql(
     .map((index) => `${cell(current(histogram), index)} + ${cell(incoming(histogram), index)}`)
     .join(', ');
   return `${insert} ${conflict} ${totals}, ${max} = max(${current(max)}, ${incoming(max)}), ${histogram} = json_array(${merged})`;
+}
+
+/** `types` starting after `last`, so a type with a long backlog takes turns with the others. */
+function startingAfter(types: string[], last: string | null): string[] {
+  const sorted = [...types].sort();
+  const from = last === null ? -1 : sorted.findIndex((type) => type > last);
+  return from <= 0 ? sorted : [...sorted.slice(from), ...sorted.slice(0, from)];
 }

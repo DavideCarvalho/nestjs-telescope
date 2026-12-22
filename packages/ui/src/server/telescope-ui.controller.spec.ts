@@ -22,6 +22,7 @@ describe('TelescopeUiController', () => {
       imports: [TelescopeUiModule.forRoot({ assetsDir: dir })],
     }).compile();
     app = moduleRef.createNestApplication();
+    app.enableCors({ origin: ['https://app.example.com'] });
     await app.init();
   });
 
@@ -74,7 +75,7 @@ describe('TelescopeUiController', () => {
       .set('Accept-Encoding', 'br, gzip')
       .expect(200);
     expect(zipped.header['content-encoding']).toBe('gzip');
-    expect(zipped.header.vary).toContain('Accept-Encoding');
+    expect(zipped.header.vary).toBe('Origin, Accept-Encoding');
     expect(zipped.header['cache-control']).toContain('immutable');
     expect(zipped.text).toBe('console.log(1)');
 

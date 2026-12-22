@@ -121,6 +121,19 @@ return 1
 `;
 
 /**
+ * Drop a type from the `types` set when its index is gone. One script, so a flush storing that type
+ * cannot land between the check and the removal.
+ *
+ * KEYS: [typeIndexKey, typesKey]  ARGV: [type]
+ */
+const FORGET_EMPTY_TYPE_LUA = `
+if redis.call('ZCARD', KEYS[1]) == 0 then
+  return redis.call('SREM', KEYS[2], ARGV[1])
+end
+return 0
+`;
+
+/**
  * Redis-backed shared storage provider (ioredis). Suitable for multi-replica
  * deployments where every instance reads/writes the same store.
  *
@@ -154,6 +167,8 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
   private readonly prefix: string;
   /** Whether this process has added the types of older entries to the `types` set. */
   private typesBackfilled = false;
+  /** The type that filled the last "all types but some" prune batch; the next one starts after it. */
+  private lastPrunedType: string | null = null;
 
   constructor(redis: Redis, options: RedisStorageOptions = {}) {
     this.redis = redis;
@@ -483,7 +498,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     const toRemoveMembers = candidates.slice(keep);
     if (toRemoveMembers.length === 0) return 0;
 
-    return (await this.removeMembers(toRemoveMembers, excludeTypes)).removed;
+    return (await this.removeMembers(sourceIndex, toRemoveMembers, excludeTypes)).removed;
   }
 
   /**
@@ -496,6 +511,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
    * prefix forever.
    */
   private async removeMembers(
+    sourceIndex: string,
     members: string[],
     excludeTypes: Set<string> | null,
   ): Promise<{ removed: number; skipped: number }> {
@@ -528,6 +544,9 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
       removed++;
       deletedKeys.push(this.entryKey(id), this.metaKey(id));
       remove(this.indexKey(), member);
+      // Without its entry only the index it was read from is known: left there, it would be read
+      // again by every batch.
+      if (entry === null && sourceIndex !== this.indexKey()) remove(sourceIndex, member);
       if (entry !== null) {
         remove(this.typeIndexKey(entry.type), member);
         if (entry.familyHash !== null) remove(this.familyIndexKey(entry.familyHash), member);
@@ -572,7 +591,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     }
     const excluded = new Set(input.excludeTypes);
     let deleted = 0;
-    for (const type of await this.storedTypes()) {
+    for (const type of startingAfter(await this.storedTypes(), this.lastPrunedType)) {
       if (excluded.has(type)) continue;
       const batch = await this.pruneOldestBatch(
         this.typeIndexKey(type),
@@ -580,7 +599,11 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
         input.limit - deleted,
       );
       deleted += batch.deleted;
-      if (batch.hasMore) return { deleted, hasMore: true };
+      if (!batch.hasMore) await this.forgetTypeIfEmpty(type);
+      if (batch.hasMore) {
+        this.lastPrunedType = type;
+        return { deleted, hasMore: true };
+      }
     }
     return { deleted, hasMore: false };
   }
@@ -594,8 +617,13 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     const boundary = `[${invBound(before.getTime() - 1)}`;
     const page = await this.redis.zrevrangebylex(index, '+', boundary, 'LIMIT', 0, limit);
     if (page.length === 0) return { deleted: 0, hasMore: false };
-    const { removed } = await this.removeMembers(page, null);
+    const { removed } = await this.removeMembers(index, page, null);
     return { deleted: removed, hasMore: page.length === limit };
+  }
+
+  /** Takes a type with no entries left out of the `types` set, so it does not grow for ever. */
+  private async forgetTypeIfEmpty(type: string): Promise<void> {
+    await this.redis.eval(FORGET_EMPTY_TYPE_LUA, 2, this.typeIndexKey(type), this.typesKey(), type);
   }
 
   /**
@@ -984,4 +1012,11 @@ function newestFirst(a: Entry, b: Entry): number {
   const delta = b.createdAt.getTime() - a.createdAt.getTime();
   if (delta !== 0) return delta;
   return a.id < b.id ? 1 : a.id > b.id ? -1 : 0;
+}
+
+/** `types` starting after `last`, so a type with a long backlog takes turns with the others. */
+function startingAfter(types: string[], last: string | null): string[] {
+  const sorted = [...types].sort();
+  const from = last === null ? -1 : sorted.findIndex((type) => type > last);
+  return from <= 0 ? sorted : [...sorted.slice(from), ...sorted.slice(0, from)];
 }
