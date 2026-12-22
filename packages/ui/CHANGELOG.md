@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-telescope-ui
 
+## 5.11.3
+
+### Patch Changes
+
+- [#232](https://github.com/DavideCarvalho/nestjs-telescope/pull/232) [`ad17686`](https://github.com/DavideCarvalho/nestjs-telescope/commit/ad1768649c2040547eb037143da95467728389ac) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - The console loads faster. Each page is its own chunk (the charts load only where a chart is shown), text assets are served gzipped to browsers that accept it, and an entry list that refreshes renders only its new rows.
+
 ## 5.11.2
 
 ### Patch Changes
