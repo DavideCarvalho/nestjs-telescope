@@ -56,8 +56,8 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-telescope": "workspace:*",
-    "@mikro-orm/core": "7.2.14",
-    "@mikro-orm/sqlite": "7.2.14",
+    "@mikro-orm/core": "7.2.16",
+    "@mikro-orm/sqlite": "7.2.16",
     "@nestjs/common": "12.7.1",
     "@nestjs/core": "12.7.1",
     "@nestjs/testing": "12.7.1",
