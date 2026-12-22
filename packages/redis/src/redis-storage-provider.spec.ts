@@ -751,4 +751,21 @@ describe('RedisStorageProvider', () => {
     expect(await redis.smembers('telescope:types')).toEqual(['durable']);
     expect(await store.find('kept')).not.toBeNull();
   });
+
+  it('forgets an emptied type on every prune path', async () => {
+    const types = async () => (await redis.smembers('telescope:types')).sort();
+    await store.store([
+      entry({ id: 'a', type: 'cache' }),
+      entry({ id: 'b', type: 'query' }),
+      entry({ id: 'c', type: 'request' }),
+    ]);
+    expect(await types()).toEqual(['cache', 'query', 'request']);
+    const before = new Date('2026-02-01T00:00:00Z');
+    await store.pruneScopedBatch({ before, type: 'cache', limit: 10 });
+    expect(await types()).toEqual(['query', 'request']);
+    await store.pruneScoped({ before, type: 'query' });
+    expect(await types()).toEqual(['request']);
+    await store.pruneScopedBatch({ before, limit: 10 });
+    expect(await types()).toEqual([]);
+  });
 });

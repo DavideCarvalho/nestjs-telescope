@@ -121,16 +121,18 @@ return 1
 `;
 
 /**
- * Drop a type from the `types` set when its index is gone. One script, so a flush storing that type
- * cannot land between the check and the removal.
+ * Drop types from the `types` set when their index is gone. One script, so a flush storing such a
+ * type cannot land between the check and the removal.
  *
- * KEYS: [typeIndexKey, typesKey]  ARGV: [type]
+ * KEYS: [typesKey, typeIndexKey...]  ARGV: [type...], in the same order
  */
-const FORGET_EMPTY_TYPE_LUA = `
-if redis.call('ZCARD', KEYS[1]) == 0 then
-  return redis.call('SREM', KEYS[2], ARGV[1])
+const FORGET_EMPTY_TYPES_LUA = `
+for i = 1, #ARGV do
+  if redis.call('ZCARD', KEYS[i + 1]) == 0 then
+    redis.call('SREM', KEYS[1], ARGV[i])
+  end
 end
-return 0
+return 1
 `;
 
 /**
@@ -527,6 +529,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
       else values.push(value);
     };
     const tagDecrements = new Map<string, number>();
+    const removedTypes = new Set<string>();
     let removed = 0;
     let skipped = 0;
     for (let i = 0; i < ids.length; i++) {
@@ -549,6 +552,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
       if (entry === null && sourceIndex !== this.indexKey()) remove(sourceIndex, member);
       if (entry !== null) {
         remove(this.typeIndexKey(entry.type), member);
+        removedTypes.add(entry.type);
         if (entry.familyHash !== null) remove(this.familyIndexKey(entry.familyHash), member);
         remove(this.batchKey(entry.batchId), id);
         for (const tag of entry.tags) {
@@ -565,6 +569,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
       for (const chunk of chunks(values, MAX_COMMAND_ARGS)) pipeline.zrem(key, ...chunk);
     }
     await pipeline.exec();
+    await this.forgetEmptyTypes([...removedTypes]);
     if (tagDecrements.size > 0) {
       await this.redis.eval(
         DECREMENT_TAGS_LUA,
@@ -599,7 +604,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
         input.limit - deleted,
       );
       deleted += batch.deleted;
-      if (!batch.hasMore) await this.forgetTypeIfEmpty(type);
+      if (batch.deleted === 0) await this.forgetEmptyTypes([type]);
       if (batch.hasMore) {
         this.lastPrunedType = type;
         return { deleted, hasMore: true };
@@ -621,9 +626,16 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     return { deleted: removed, hasMore: page.length === limit };
   }
 
-  /** Takes a type with no entries left out of the `types` set, so it does not grow for ever. */
-  private async forgetTypeIfEmpty(type: string): Promise<void> {
-    await this.redis.eval(FORGET_EMPTY_TYPE_LUA, 2, this.typeIndexKey(type), this.typesKey(), type);
+  /** Takes the types with no entries left out of the `types` set, so it does not grow for ever. */
+  private async forgetEmptyTypes(types: string[]): Promise<void> {
+    if (types.length === 0) return;
+    await this.redis.eval(
+      FORGET_EMPTY_TYPES_LUA,
+      types.length + 1,
+      this.typesKey(),
+      ...types.map((type) => this.typeIndexKey(type)),
+      ...types,
+    );
   }
 
   /**
