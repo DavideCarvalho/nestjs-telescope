@@ -127,7 +127,7 @@
     "nuqs": "2.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router-dom": "7.18.7",
+    "react-router-dom": "7.18.8",
     "recharts": "3.11.3",
     "reflect-metadata": "0.2.2",
     "supertest": "7.3.2",
