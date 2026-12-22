@@ -18,8 +18,7 @@ export default defineConfig({
   // URL inside the CSS would 404 once the console is mounted anywhere else.
   // The same goes for the page chunks the bundle loads and preloads.
   experimental: {
-    renderBuiltUrl: (_file, { hostType }) => 
-      hostType === 'html' ? undefined : { relative: true },
+    renderBuiltUrl: (_file, { hostType }) => (hostType === 'html' ? undefined : { relative: true }),
   },
   build: {
     outDir: 'dist/spa',
