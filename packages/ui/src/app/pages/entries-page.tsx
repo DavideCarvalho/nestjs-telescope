@@ -1,5 +1,5 @@
 import { useQueryStates } from 'nuqs';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { PageHeader, Toolbar } from '../../aviary-kit/blocks/page-header';
 import { PageBody } from '../../aviary-kit/shell/app-shell';
@@ -7,7 +7,6 @@ import { readHashSearch } from '../../aviary-kit/url-state/hash-url';
 import {
   dotForType,
   EntriesTable,
-  EntryInsights,
   isKnownType,
   isUserTag,
   labelForType,
@@ -20,6 +19,11 @@ import {
 import { Button, Input } from '../../react/ui/index.js';
 import { PageEmpty, RowsSkeleton } from '../page-chrome.js';
 import { textParam } from '../url-state.js';
+
+/** Its own chunk: it is the only part of this page that draws charts. */
+const EntryInsights = lazy(() =>
+  import('../../react/components/entry-insights.js').then((m) => ({ default: m.EntryInsights })),
+);
 
 /**
  * The entries filters in the URL: `?tag=` (a tag, or `user:<id>` for the User control),
@@ -115,7 +119,11 @@ export function EntriesPage(): React.JSX.Element {
             : 'Everything the watchers recorded, newest first. Filter by type, tag, user or content.'
         }
       />
-      {activeType ? <EntryInsights type={activeType} /> : null}
+      {activeType ? (
+        <Suspense fallback={null}>
+          <EntryInsights type={activeType} />
+        </Suspense>
+      ) : null}
       <Toolbar label="Entry filters" className="gap-2">
         {activeType ? (
           <Button

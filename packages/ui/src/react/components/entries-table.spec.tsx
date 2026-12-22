@@ -136,4 +136,27 @@ describe('EntriesTable', () => {
     fireEvent.click(screen.getByRole('link', { name: 'user:7' }));
     expect(onSelect).not.toHaveBeenCalled();
   });
+
+  it('renders only the new row when the list is read again, and calls the latest onSelect', () => {
+    let reads = 0;
+    const counted = (id: string): Entry =>
+      Object.defineProperty(entry({ type: 'query', id }), 'durationMs', {
+        get: () => {
+          reads += 1;
+          return 1;
+        },
+      });
+    const old = ['a', 'b', 'c'].map(counted);
+    const first = vi.fn();
+    const second = vi.fn();
+    const view = render(<EntriesTable entries={old} onSelect={(id) => first(id)} />);
+    const perRow = reads / old.length;
+    reads = 0;
+    view.rerender(<EntriesTable entries={[counted('d'), ...old]} onSelect={(id) => second(id)} />);
+    expect(reads).toBe(perRow);
+
+    fireEvent.click(screen.getAllByRole('row').at(-1) as HTMLElement);
+    expect(first).not.toHaveBeenCalled();
+    expect(second).toHaveBeenCalledWith('c');
+  });
 });

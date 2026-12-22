@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import {
   ConsolePage,
   consoleSwitcherConfig,
@@ -16,6 +17,7 @@ import {
   NotFoundException,
   Param,
   Req,
+  Res,
   StreamableFile,
 } from '@nestjs/common';
 import { resolveConsoleSignOut, resolveConsoleViewer } from './console-shell.js';
@@ -36,6 +38,25 @@ const CONTENT_TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
 };
+
+/** Assets worth compressing (fonts already are). */
+const COMPRESSIBLE = new Set(['.js', '.css', '.svg', '.json', '.map']);
+
+/** Express and Fastify responses both set a header with `header(name, value)`. */
+function canSetHeader(
+  response: unknown,
+): response is { header(name: string, value: string): unknown } {
+  return typeof (response as { header?: unknown } | undefined)?.header === 'function';
+}
+
+function acceptsGzip(request: unknown): boolean {
+  const accepted = (request as { headers?: Record<string, unknown> } | undefined)?.headers?.[
+    'accept-encoding'
+  ];
+  return (
+    typeof accepted === 'string' && /\bgzip\b(?!\s*;\s*q=0(?:\.0*)?\s*(?:,|$))/i.test(accepted)
+  );
+}
 
 /**
  * The SPA is built once with a fixed Vite `base` of `/telescope/`, so every
@@ -92,6 +113,8 @@ async function configBlock(
 export class TelescopeUiController {
   private readonly assetsDir: string;
   private readonly path: string;
+  /** Gzipped text assets, by file name (a name is a content hash). */
+  private readonly gzipped = new Map<string, Buffer>();
 
   constructor(@Inject(TELESCOPE_UI_OPTIONS) private readonly options: TelescopeUiModuleOptions) {
     this.assetsDir = options.assetsDir ?? defaultAssetsDir();
@@ -118,7 +141,11 @@ export class TelescopeUiController {
   // forever — a new bundle gets a new filename referenced by the (uncached) index.
   @Get('assets/:file')
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
-  asset(@Param('file') file: string): StreamableFile {
+  asset(
+    @Param('file') file: string,
+    @Req() request?: unknown,
+    @Res({ passthrough: true }) response?: unknown,
+  ): StreamableFile {
     // Trust assumption: assetsDir holds build-produced files (not user-writable).
     // The basename + resolved-prefix checks below still prevent escaping assets/.
     // basename strips any path components, defeating traversal (../, nested, encoded).
@@ -130,6 +157,18 @@ export class TelescopeUiController {
       throw new NotFoundException();
     }
     const type = CONTENT_TYPES[extname(safe)] ?? 'application/octet-stream';
+    if (COMPRESSIBLE.has(extname(safe)) && canSetHeader(response)) {
+      response.header('Vary', 'Accept-Encoding');
+      if (acceptsGzip(request)) {
+        response.header('Content-Encoding', 'gzip');
+        let body = this.gzipped.get(safe);
+        if (body === undefined) {
+          body = gzipSync(readFileSync(assetPath));
+          this.gzipped.set(safe, body);
+        }
+        return new StreamableFile(body, { type });
+      }
+    }
     return new StreamableFile(readFileSync(assetPath), { type });
   }
 }
