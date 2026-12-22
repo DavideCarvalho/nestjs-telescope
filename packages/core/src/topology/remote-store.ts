@@ -19,7 +19,7 @@ import type {
 } from '../storage/storage-provider.js';
 import { resolveTenantToken, type TenantTokenSource } from './tenant-auth.js';
 import type { TenantTransport } from './transport.js';
-import { APP_TAG_PREFIX, type IngestBatch, ingestBatch } from './wire.js';
+import { APP_TAG_PREFIX, type IngestBatch, ingestBatch, serializeBatch } from './wire.js';
 
 /** Shipping counters of a tenant, for its status and (later) its heartbeat. */
 export interface ShippingStats {
@@ -245,7 +245,7 @@ export class RemoteTelescopeStore implements StorageProvider {
       let count = Math.min(this.batchSize, this.buffer.length);
       for (;;) {
         const batch = ingestBatch(this.buffer.slice(0, count), new Date(this.now()), heartbeat);
-        if (Buffer.byteLength(JSON.stringify(batch), 'utf8') <= this.maxBatchBytes) {
+        if (Buffer.byteLength(serializeBatch(batch), 'utf8') <= this.maxBatchBytes) {
           this.buffer.splice(0, count);
           this.inflight = { batch, size: count };
           this.heartbeat = undefined;
@@ -276,12 +276,18 @@ export class RemoteTelescopeStore implements StorageProvider {
     while (this.buffer.length > 0 || this.inflight !== null || this.heartbeat !== undefined) {
       const remaining = deadline - Date.now();
       if (remaining <= 0) break;
+      // These timers hold the process: with nothing else alive, Node would otherwise exit here and
+      // the entries left would be neither sent nor counted.
+      let timeout: NodeJS.Timeout | undefined;
       await Promise.race([
         this.ship({ ignoreBackoff: true }),
-        new Promise((resolve) => setTimeout(resolve, remaining).unref?.()),
+        new Promise((resolve) => {
+          timeout = setTimeout(resolve, remaining);
+        }),
       ]);
+      clearTimeout(timeout);
       if (this.consecutiveFailures > 0) {
-        await new Promise((resolve) => setTimeout(resolve, Math.min(250, remaining)).unref?.());
+        await new Promise((resolve) => setTimeout(resolve, Math.min(250, remaining)));
       }
     }
     const left = this.buffer.length + (this.inflight?.size ?? 0);

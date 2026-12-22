@@ -67,17 +67,11 @@ export function runTaggers(entry: Entry, taggers: Tagger[]): string[] {
   // (the recorder merges context+input tags without de-duping), so preserve
   // the de-dup contract — but a 0/1-element list cannot contain dups.
   if (taggers.length === 0) return entry.tags.length <= 1 ? entry.tags : [...new Set(entry.tags)];
-  const seen = new Set<string>();
+  // An entry has a handful of tags: scanning them costs less than building a Set per entry.
   const result: string[] = [];
-  const add = (tag: string): void => {
-    if (!seen.has(tag)) {
-      seen.add(tag);
-      result.push(tag);
-    }
-  };
-  for (const tag of entry.tags) add(tag);
+  for (const tag of entry.tags) if (!result.includes(tag)) result.push(tag);
   for (const tagger of taggers) {
-    for (const tag of tagger(entry)) add(tag);
+    for (const tag of tagger(entry)) if (!result.includes(tag)) result.push(tag);
   }
   return result;
 }

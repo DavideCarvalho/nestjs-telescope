@@ -442,4 +442,32 @@ describe('SqliteStorageProvider additive trace-column guard', () => {
     inspect.close();
     expect(indexes).toContain('ix_te_trace');
   });
+
+  it('replaces the family index of an existing database, and lists a family without sorting it', async () => {
+    const path = join(mkdtempSync(join(tmpdir(), 'telescope-family-')), 'telescope.db');
+    const old = new SqliteStorageProvider({ path });
+    await old.store([entry({ id: '1', familyHash: 'f' })]);
+    old.close();
+    const raw = new Database(path);
+    raw.exec(
+      'drop index ix_te_family_created; create index ix_te_family on telescope_entries (family_hash) where family_hash is not null;',
+    );
+    raw.close();
+
+    const upgraded = new SqliteStorageProvider({ path });
+    expect((await upgraded.get({ familyHash: 'f' })).data.map((e) => e.id)).toEqual(['1']);
+    upgraded.close();
+    const check = new Database(path);
+    const names = check
+      .prepare("select name from sqlite_master where type = 'index' and name like 'ix_te_family%'")
+      .all();
+    expect(names).toEqual([{ name: 'ix_te_family_created' }]);
+    const plan = check
+      .prepare(
+        "explain query plan select * from telescope_entries where family_hash = 'f' order by created_at desc, id desc limit 51",
+      )
+      .all() as { detail: string }[];
+    expect(plan.map((step) => step.detail).join()).not.toContain('TEMP B-TREE');
+    check.close();
+  });
 });

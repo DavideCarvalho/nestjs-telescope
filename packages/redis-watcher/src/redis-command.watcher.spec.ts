@@ -218,4 +218,14 @@ describe('RedisCommandWatcher', () => {
 
     expect(JSON.stringify(recorded)).not.toContain('reply-value');
   });
+
+  it('never exposes a raw value, however the entry is read', async () => {
+    const client = fakeClient();
+    const { ctx, recorded } = makeHarness();
+    new RedisCommandWatcher(client).register(ctx);
+    await client.set('session:1', 'csrf-secret');
+    expect(JSON.stringify(recorded)).toContain('session:1');
+    expect(JSON.stringify(recorded)).not.toContain('csrf-secret');
+    expect(JSON.stringify({ ...(recorded[0]?.content as object) })).not.toContain('csrf-secret');
+  });
 });

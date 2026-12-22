@@ -204,8 +204,13 @@ const SHARED_PROVIDERS: Provider[] = [
   TelescopeTracing,
   // Service discovery (`fetch('http://billing/…')`); installs nothing with nothing to resolve.
   TelescopeDiscovery,
-  { provide: APP_INTERCEPTOR, useClass: TelescopeExceptionInterceptor },
 ];
+
+/** Global, so every route handler runs inside it: left out when telescope is known to be off. */
+const EXCEPTION_INTERCEPTOR: Provider = {
+  provide: APP_INTERCEPTOR,
+  useClass: TelescopeExceptionInterceptor,
+};
 
 /**
  * Everything a host controller needs to serve Telescope's routes itself
@@ -251,6 +256,8 @@ export class TelescopeModule implements NestModule {
     if (this.moduleOptions.registerRequestMiddleware === false) {
       return;
     }
+    // Disabled telescope records nothing: no middleware, so requests cost what they do without it.
+    if (this.moduleOptions.enabled === false) return;
     // NestJS 11 / path-to-regexp v8 route syntax: {*splat} is the optional catch-all (the '*' and '(.*)' forms throw). Requires @nestjs/common >= 11 for the middleware path matching.
     // No .exclude(): under a global prefix .exclude() doesn't work with the catch-all route — it
     // forces NestJS into route-by-route matching so only '/' is captured. Telescope's own routes
@@ -310,10 +317,13 @@ export class TelescopeModule implements NestModule {
 
   /**
    * Shared by `forRoot` / `forRootAsync`. `staticOptions` carries only what is
-   * read at module-build time (`path`, `decorators`, `routes`, `imports`); everything else reaches the providers through `optionsProvider`.
+   * read at module-build time (`path`, `decorators`, `routes`, `imports`, `enabled`); everything else reaches the providers through `optionsProvider`.
    */
   private static build(
-    staticOptions: Pick<TelescopeModuleOptions, 'path' | 'decorators' | 'routes' | 'imports'>,
+    staticOptions: Pick<
+      TelescopeModuleOptions,
+      'path' | 'decorators' | 'routes' | 'imports' | 'enabled'
+    >,
     optionsProvider: Provider,
     registration: string,
   ): DynamicModule {
@@ -326,6 +336,8 @@ export class TelescopeModule implements NestModule {
         { provide: TELESCOPE_REGISTRATION, useValue: registration },
         { provide: TELESCOPE_ROUTES_MOUNTED, useValue: staticOptions.routes !== false },
         ...SHARED_PROVIDERS,
+        // `forRootAsync` learns `enabled` too late to decide here; the interceptor checks it itself.
+        ...(staticOptions.enabled === false ? [] : [EXCEPTION_INTERCEPTOR]),
       ],
       exports: TELESCOPE_EXPORTS,
     };

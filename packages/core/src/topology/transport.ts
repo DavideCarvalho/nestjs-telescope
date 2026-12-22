@@ -4,7 +4,7 @@
 // same batch in an envelope with the token.
 import type { IngestHandler } from './ingest.js';
 import { assertServerUrlSource, ServerUrl, type TelescopeServerUrlSource } from './server-url.js';
-import type { IngestBatch } from './wire.js';
+import { type IngestBatch, serializeBatch } from './wire.js';
 
 /**
  * What became of one send.
@@ -121,7 +121,7 @@ export function httpTransport(
       response = await doFetch(endpoint, {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-        body: JSON.stringify(batch),
+        body: serializeBatch(batch),
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (error) {

@@ -26,15 +26,19 @@ import { currentTraceScope } from '../tracing/scope.js';
 export type DropReason = 'overflow' | 'store-failed' | 'record-error';
 
 /**
- * Default backoff seam: an unref'd `setTimeout` so a pending retry never keeps
- * the host's event loop alive (e.g. during shutdown). Injectable for tests.
+ * Default backoff seam: an unref'd `setTimeout`, so a pending retry never keeps the host's event
+ * loop alive. `onTimer` hands the timer over, for {@link Recorder.close} to hold the process on it.
  */
-function defaultUnrefDelay(ms: number): Promise<void> {
+function unrefDelay(ms: number, onTimer: (timer: NodeJS.Timeout) => void): Promise<void> {
   return new Promise<void>((resolve) => {
     const timer = setTimeout(resolve, ms);
-    timer.unref?.();
+    timer.unref();
+    onTimer(timer);
   });
 }
+
+/** How many times {@link Recorder.close} drains entries still arriving before it gives up. */
+const MAX_CLOSING_FLUSHES = 10;
 
 /**
  * Cheap, hot-path-safe self-observability counters describing the Recorder's
@@ -261,6 +265,9 @@ export class Recorder {
   private readonly random: () => number;
   private readonly delay: (ms: number) => Promise<void>;
   private readonly retryDelayMs: number;
+  /** The pending retry's timer, which {@link close} makes the process wait for. */
+  private retryTimer: NodeJS.Timeout | null = null;
+  private closing = false;
   /**
    * Redaction key/path Sets compiled ONCE at boot from `options.redact`. Config
    * is immutable after construction, so rebuilding these per entry (in the
@@ -268,6 +275,8 @@ export class Recorder {
    * every `enrich()` via {@link redactBoundedWith}.
    */
   private readonly redactSpec: CompiledRedactSpec;
+  /** `redact` with each `perType` override merged in, by entry type. */
+  private readonly redactByType: ReadonlyMap<string, RedactOptions>;
   /** `ignoreQueries` compiled once; `null` without rules. */
   private readonly ignoreQuery: ((input: RecordInput) => boolean) | null;
   /** `query` / `cache` volume knobs compiled once; `null` when none drops anything. */
@@ -277,8 +286,20 @@ export class Recorder {
     this.now = options.now ?? Date.now;
     this.random = options.random ?? Math.random;
     this.retryDelayMs = options.retryDelayMs ?? 1_000;
-    this.delay = options.delay ?? defaultUnrefDelay;
+    this.delay =
+      options.delay ??
+      ((ms) =>
+        unrefDelay(ms, (timer) => {
+          this.retryTimer = timer;
+          if (this.closing) timer.ref();
+        }));
     this.redactSpec = compileRedactSpec(options.redact);
+    this.redactByType = new Map(
+      Object.entries(options.redact.perType ?? {}).map(([type, bounds]) => [
+        type,
+        { ...options.redact, ...bounds },
+      ]),
+    );
     this.ignoreQuery = compileQueryIgnore(options.ignoreQueries);
     this.volume = compileVolumeFilter(options.query, options.cache);
     // Pre-size the ring so slot access is always O(1).
@@ -492,6 +513,29 @@ export class Recorder {
   }
 
   /**
+   * The shutdown flush: waits for a flush already running (which only holds what was buffered when
+   * it started) and then stores everything recorded since, so nothing buffered is left behind. A
+   * pending retry keeps the process alive meanwhile. Returns how many entries were lost here: a
+   * batch the store refused twice, or entries still arriving after {@link MAX_CLOSING_FLUSHES}
+   * rounds. They are counted as `store-failed` drops.
+   */
+  async close(): Promise<number> {
+    this.closing = true;
+    this.retryTimer?.ref();
+    const failedBefore = this.storeFailedDrops;
+    for (let round = 0; round < MAX_CLOSING_FLUSHES; round++) {
+      if (this.flushing === null && this.count === 0) break;
+      await this.flush();
+    }
+    const left = this.drain().length;
+    if (left > 0) {
+      this.storeFailedDrops += left;
+      this.notifyDrop(left, 'store-failed');
+    }
+    return this.storeFailedDrops - failedBefore;
+  }
+
+  /**
    * Persists a drained batch, chunked by `flushBatchSize` when that bounds the
    * batch. Each chunk is stored sequentially (oldest→newest) with its own
    * bounded retry; per-chunk rollups + the `onFlushStored` hook fire only for
@@ -669,8 +713,7 @@ export class Recorder {
     // bound exists to guard. Only the NUMERIC bounds differ per type; the masking
     // spec is shared (compiled once). Most entries have no override → the common
     // path allocates nothing.
-    const perType = this.options.redact.perType?.[input.type];
-    const redactOptions = perType ? { ...this.options.redact, ...perType } : this.options.redact;
+    const redactOptions = this.redactByType.get(input.type) ?? this.options.redact;
     const redacted = redactBoundedWith(input.content, redactOptions, this.redactSpec);
     if (redacted.truncated) {
       this.truncatedEntryCount += 1;

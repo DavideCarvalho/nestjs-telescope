@@ -22,6 +22,7 @@ describe('TelescopeUiController', () => {
       imports: [TelescopeUiModule.forRoot({ assetsDir: dir })],
     }).compile();
     app = moduleRef.createNestApplication();
+    app.enableCors({ origin: ['https://app.example.com'] });
     await app.init();
   });
 
@@ -66,5 +67,25 @@ describe('TelescopeUiController', () => {
 
   it('404s an unknown asset', async () => {
     await request(app.getHttpServer()).get('/telescope/assets/missing.js').expect(404);
+  });
+
+  it('gzips a text asset for a browser that takes it, and only then', async () => {
+    const zipped = await request(app.getHttpServer())
+      .get('/telescope/assets/app.js')
+      .set('Accept-Encoding', 'br, gzip')
+      .expect(200);
+    expect(zipped.header['content-encoding']).toBe('gzip');
+    expect(zipped.header.vary).toBe('Origin, Accept-Encoding');
+    expect(zipped.header['cache-control']).toContain('immutable');
+    expect(zipped.text).toBe('console.log(1)');
+
+    for (const encoding of ['identity', 'br', 'gzip;q=0, br']) {
+      const plain = await request(app.getHttpServer())
+        .get('/telescope/assets/app.js')
+        .set('Accept-Encoding', encoding)
+        .expect(200);
+      expect(plain.header['content-encoding']).toBeUndefined();
+      expect(plain.text).toBe('console.log(1)');
+    }
   });
 });

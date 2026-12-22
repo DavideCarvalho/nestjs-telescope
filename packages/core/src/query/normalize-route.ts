@@ -6,6 +6,9 @@ const LONG_HEX_PATTERN = /^[0-9a-f]{16,}$/i;
 
 /** A path segment is an id when it is a UUID, all digits, or a long hex string. */
 function isIdSegment(segment: string): boolean {
+  // Every id form starts with a hex digit; most segments are words that do not.
+  const first = segment.charCodeAt(0) | 0x20;
+  if (!((first >= 0x30 && first <= 0x39) || (first >= 0x61 && first <= 0x66))) return false;
   return (
     UUID_PATTERN.test(segment) || ALL_DIGITS_PATTERN.test(segment) || LONG_HEX_PATTERN.test(segment)
   );

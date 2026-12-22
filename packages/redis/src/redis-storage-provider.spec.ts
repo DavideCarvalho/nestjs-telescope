@@ -689,4 +689,83 @@ describe('RedisStorageProvider', () => {
       expect(bucket?.histogram).toEqual(expected);
     });
   });
+
+  it('prunes past a kept type, including types written by an older version', async () => {
+    const at = (ms: number) => new Date(Date.UTC(2026, 0, 1) + ms);
+    await store.store([
+      ...Array.from({ length: 50 }, (_, i) =>
+        entry({ id: `kept-${i}`, type: 'durable', createdAt: at(i) }),
+      ),
+      entry({ id: 'due', type: 'query', createdAt: at(100) }),
+      entry({ id: 'due-too', type: 'cache', createdAt: at(101) }),
+    ]);
+    // An older version kept no `types` set; a new process has to find the types itself.
+    await redis.del('telescope:types');
+    const upgraded = new RedisStorageProvider(redis);
+    const scope = { before: at(1_000), excludeTypes: ['durable'], limit: 1 };
+    expect(await upgraded.pruneScopedBatch(scope)).toEqual({ deleted: 1, hasMore: true });
+    expect(await upgraded.pruneScopedBatch(scope)).toEqual({ deleted: 1, hasMore: true });
+    expect(await upgraded.pruneScopedBatch(scope)).toEqual({ deleted: 0, hasMore: false });
+    expect((await upgraded.get({ limit: 100 })).data).toHaveLength(50);
+  });
+
+  it('filters across index pages and returns content for the page only', async () => {
+    const base = Date.UTC(2026, 0, 1);
+    await store.store(
+      Array.from({ length: 1_300 }, (_, i) =>
+        entry({
+          id: `e${String(i).padStart(4, '0')}`,
+          type: 'query',
+          tags: i % 400 === 0 ? ['rare'] : ['common'],
+          content: { n: i },
+          createdAt: new Date(base + i),
+        }),
+      ),
+    );
+    const first = await store.get({ type: 'query', tag: 'rare', limit: 3 });
+    expect(first.data.map((e) => e.content)).toEqual([{ n: 1_200 }, { n: 800 }, { n: 400 }]);
+    const cursor = first.nextCursor as string;
+    const second = await store.get({ type: 'query', tag: 'rare', limit: 3, cursor });
+    expect(second.data.map((e) => e.content)).toEqual([{ n: 0 }]);
+    expect(second.nextCursor).toBeNull();
+  });
+
+  it('takes turns between types, clears orphaned members and forgets empty types', async () => {
+    const at = (ms: number) => new Date(Date.UTC(2026, 0, 1) + ms);
+    await store.store([
+      entry({ id: 'kept', type: 'durable', createdAt: at(0) }),
+      ...Array.from({ length: 5 }, (_, i) =>
+        entry({ id: `cache-${i}`, type: 'cache', createdAt: at(i) }),
+      ),
+      entry({ id: 'query-0', type: 'query', createdAt: at(1) }),
+    ]);
+    // An entry gone without its index members.
+    await redis.del('telescope:e:cache-0', 'telescope:m:cache-0');
+    const scope = { before: at(1_000), excludeTypes: ['durable'], limit: 2 };
+    await store.pruneScopedBatch(scope);
+    await store.pruneScopedBatch(scope);
+    // The backlog of `cache` did not keep `query` waiting.
+    expect(await store.find('query-0')).toBeNull();
+    while ((await store.pruneScopedBatch(scope)).hasMore);
+    expect(await redis.zcard('telescope:idx:type:cache')).toBe(0);
+    expect(await redis.smembers('telescope:types')).toEqual(['durable']);
+    expect(await store.find('kept')).not.toBeNull();
+  });
+
+  it('forgets an emptied type on every prune path', async () => {
+    const types = async () => (await redis.smembers('telescope:types')).sort();
+    await store.store([
+      entry({ id: 'a', type: 'cache' }),
+      entry({ id: 'b', type: 'query' }),
+      entry({ id: 'c', type: 'request' }),
+    ]);
+    expect(await types()).toEqual(['cache', 'query', 'request']);
+    const before = new Date('2026-02-01T00:00:00Z');
+    await store.pruneScopedBatch({ before, type: 'cache', limit: 10 });
+    expect(await types()).toEqual(['query', 'request']);
+    await store.pruneScoped({ before, type: 'query' });
+    expect(await types()).toEqual(['request']);
+    await store.pruneScopedBatch({ before, limit: 10 });
+    expect(await types()).toEqual([]);
+  });
 });

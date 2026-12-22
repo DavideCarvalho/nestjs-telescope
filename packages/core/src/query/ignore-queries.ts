@@ -5,6 +5,7 @@
 // cost a store write nor crowd the queries the console is for. The N+1 detector runs over what is
 // kept, so ignoring a polling query cannot hide a real N+1 elsewhere.
 import type { RecordInput } from '../entry/entry.js';
+import { memoizeBySql } from './sql-memo.js';
 
 /**
  * One rule of `ignoreQueries`:
@@ -38,6 +39,13 @@ export function compileQueryIgnore(
     (rule): rule is (sql: string, content: Record<string, unknown>) => boolean =>
       typeof rule === 'function',
   );
+  const matchesText = memoizeBySql((sql) => {
+    if (needles.length > 0) {
+      const normalized = normalize(sql);
+      if (needles.some((needle) => needle !== '' && normalized.includes(needle))) return true;
+    }
+    return patterns.some((pattern) => pattern.test(sql));
+  });
   return (input) => {
     if (input.type !== 'query') return false;
     const content =
@@ -46,13 +54,7 @@ export function compileQueryIgnore(
         : null;
     const sql = typeof content?.sql === 'string' ? content.sql : null;
     if (content === null || sql === null) return false;
-    if (needles.length > 0) {
-      const normalized = normalize(sql);
-      if (needles.some((needle) => needle !== '' && normalized.includes(needle))) return true;
-    }
-    for (const pattern of patterns) {
-      if (pattern.test(sql)) return true;
-    }
+    if (matchesText(sql)) return true;
     for (const predicate of predicates) {
       try {
         if (predicate(sql, content)) return true;

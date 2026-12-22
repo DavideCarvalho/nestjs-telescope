@@ -32,14 +32,11 @@ export interface RedisStorageOptions {
 
 const DEFAULT_PREFIX = 'telescope:';
 const SCAN_COUNT = 200;
+/** Arguments per variadic command, so one command never holds Redis for long. Even: they pair up. */
+const MAX_COMMAND_ARGS = 1_000;
+/** Index members read per page while filtering on something the index does not cover. */
+const FILTER_PAGE = 500;
 const DEFAULT_LIMIT = 50;
-/**
- * How many index members one bounded prune call will walk, as a multiple of its
- * `limit`, before giving up and reporting `hasMore`. Only relevant when an
- * `excludeTypes` carve-out makes some candidates unremovable; see
- * {@link RedisStorageProvider.pruneScopedBatch}.
- */
-const SCAN_BUDGET_MULTIPLE = 20;
 
 /**
  * Acquire a named lease. Grants when the key is free OR already held by the same
@@ -124,6 +121,21 @@ return 1
 `;
 
 /**
+ * Drop types from the `types` set when their index is gone. One script, so a flush storing such a
+ * type cannot land between the check and the removal.
+ *
+ * KEYS: [typesKey, typeIndexKey...]  ARGV: [type...], in the same order
+ */
+const FORGET_EMPTY_TYPES_LUA = `
+for i = 1, #ARGV do
+  if redis.call('ZCARD', KEYS[i + 1]) == 0 then
+    redis.call('SREM', KEYS[1], ARGV[i])
+  end
+end
+return 1
+`;
+
+/**
  * Redis-backed shared storage provider (ioredis). Suitable for multi-replica
  * deployments where every instance reads/writes the same store.
  *
@@ -138,6 +150,7 @@ return 1
  * - `idx:family:<fh>`      ZSET    — same encoding, one per family hash
  * - `batch:<batchId>`      ZSET    — score = sequence, member = id
  * - `tags`                 HASH    — tag → count
+ * - `types`                SET     — every entry type stored
  * - `r:<metric>:<bucket>`  HASH    — rollup fields `count`/`sum`/`max` + one
  *                                    atomic histogram cell per bucket (`h0`..`h13`);
  *                                    legacy rows may instead carry a JSON `histogram`
@@ -154,6 +167,10 @@ return 1
 export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableStorage, RollupStore {
   private readonly redis: Redis;
   private readonly prefix: string;
+  /** Whether this process has added the types of older entries to the `types` set. */
+  private typesBackfilled = false;
+  /** The type that filled the last "all types but some" prune batch; the next one starts after it. */
+  private lastPrunedType: string | null = null;
 
   constructor(redis: Redis, options: RedisStorageOptions = {}) {
     this.redis = redis;
@@ -163,22 +180,36 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
   async store(entries: Entry[]): Promise<void> {
     if (entries.length === 0) return;
 
-    const pipeline = this.redis.multi();
+    // One command per key rather than per entry: a flush's entries share a few types, tags,
+    // families and batches, so each index gets one ZADD with all its members.
+    const values: string[] = [];
+    const indexes = new Map<string, (string | number)[]>();
+    const tagCounts = new Map<string, number>();
+    const add = (key: string, score: number, member: string): void => {
+      const scored = indexes.get(key);
+      if (scored === undefined) indexes.set(key, [score, member]);
+      else scored.push(score, member);
+    };
     for (const entry of entries) {
       const member = lexMember(entry.createdAt.getTime(), entry.id);
-      pipeline.set(this.entryKey(entry.id), JSON.stringify(entry));
-      pipeline.set(this.metaKey(entry.id), JSON.stringify(withoutContent(entry)));
-      pipeline.zadd(this.indexKey(), 0, member);
-      pipeline.zadd(this.typeIndexKey(entry.type), 0, member);
-      if (entry.familyHash !== null) {
-        pipeline.zadd(this.familyIndexKey(entry.familyHash), 0, member);
-      }
-      pipeline.zadd(this.batchKey(entry.batchId), entry.sequence, entry.id);
+      values.push(this.entryKey(entry.id), JSON.stringify(entry));
+      values.push(this.metaKey(entry.id), JSON.stringify(withoutContent(entry)));
+      add(this.indexKey(), 0, member);
+      add(this.typeIndexKey(entry.type), 0, member);
+      if (entry.familyHash !== null) add(this.familyIndexKey(entry.familyHash), 0, member);
+      add(this.batchKey(entry.batchId), entry.sequence, entry.id);
       for (const tag of entry.tags) {
-        pipeline.zadd(this.tagIndexKey(tag), 0, member);
-        pipeline.hincrby(this.tagsKey(), tag, 1);
+        add(this.tagIndexKey(tag), 0, member);
+        tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
       }
     }
+    const pipeline = this.redis.multi();
+    pipeline.sadd(this.typesKey(), ...new Set(entries.map((entry) => entry.type)));
+    for (const chunk of chunks(values, MAX_COMMAND_ARGS)) pipeline.mset(...chunk);
+    for (const [key, scored] of indexes) {
+      for (const chunk of chunks(scored, MAX_COMMAND_ARGS)) pipeline.zadd(key, ...chunk);
+    }
+    for (const [tag, count] of tagCounts) pipeline.hincrby(this.tagsKey(), tag, count);
     await pipeline.exec();
   }
 
@@ -252,6 +283,11 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     if (query.ids !== undefined) {
       return this.getByIds(query);
     }
+    // A batch has its own index of ids, and holds one request's or job's entries.
+    if (query.batchId !== undefined) {
+      const ids = await this.redis.zrange(this.batchKey(query.batchId), 0, -1);
+      return this.getByIds({ ...query, ids });
+    }
 
     const limit =
       query.limit !== undefined && Number.isInteger(query.limit) && query.limit > 0
@@ -262,7 +298,12 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     const max = this.maxBound(query);
     const needsPostFilter = this.needsPostFilter(query, indexKey);
     const cursor = query.cursor ? decodeCursor(query.cursor) : null;
-    const contentless = this.readsWithoutContent(query);
+    // A filter the index does not cover drops most of what is read: match on the content-less
+    // copies, in pages larger than the caller's, and read content only for what the page returns.
+    const hydrateAfter =
+      needsPostFilter && query.search === undefined && query.omitContent !== true;
+    const contentless = hydrateAfter || this.readsWithoutContent(query);
+    const pageSize = needsPostFilter ? Math.max(limit + 1, FILTER_PAGE) : limit + 1;
 
     // The cursor's whole millisecond is re-read; its already-returned ids are skipped below.
     let min = this.minBound(query);
@@ -274,7 +315,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     const kept: Entry[] = [];
     let groupInv: string | null = null;
     scan: while (true) {
-      const members = await this.redis.zrangebylex(indexKey, min, max, 'LIMIT', 0, limit + 1);
+      const members = await this.redis.zrangebylex(indexKey, min, max, 'LIMIT', 0, pageSize);
       if (members.length === 0) break;
 
       const entries = await this.readEntries(members.map(idFromMember), contentless);
@@ -300,13 +341,21 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
         kept.push(entry);
       }
 
-      if (members.length <= limit) break;
+      if (members.length < pageSize) break;
     }
 
     kept.sort(newestFirst);
     const hasMore = kept.length > limit;
-    const page = kept.slice(0, limit);
+    let page = kept.slice(0, limit);
     const last = page.at(-1);
+    if (hydrateAfter && page.length > 0) {
+      const full = await this.readEntries(
+        page.map((entry) => entry.id),
+        false,
+      );
+      // Absent now: pruned between the two reads.
+      page = full.filter((entry): entry is Entry => entry !== null);
+    }
     // omitContent reads the content-less `m:<id>` copies; a `search` still needs
     // content to match against, so it reads the full entries and nulls content.
     const data = query.omitContent ? page.map((entry) => ({ ...entry, content: null })) : page;
@@ -451,7 +500,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     const toRemoveMembers = candidates.slice(keep);
     if (toRemoveMembers.length === 0) return 0;
 
-    return (await this.removeMembers(toRemoveMembers, excludeTypes)).removed;
+    return (await this.removeMembers(sourceIndex, toRemoveMembers, excludeTypes)).removed;
   }
 
   /**
@@ -464,6 +513,7 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
    * prefix forever.
    */
   private async removeMembers(
+    sourceIndex: string,
     members: string[],
     excludeTypes: Set<string> | null,
   ): Promise<{ removed: number; skipped: number }> {
@@ -471,8 +521,15 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     const ids = toRemoveMembers.map(idFromMember);
     const entries = await this.readEntries(ids, true);
 
-    const pipeline = this.redis.multi();
+    const deletedKeys: string[] = [];
+    const indexes = new Map<string, string[]>();
+    const remove = (key: string, value: string): void => {
+      const values = indexes.get(key);
+      if (values === undefined) indexes.set(key, [value]);
+      else values.push(value);
+    };
     const tagDecrements = new Map<string, number>();
+    const removedTypes = new Set<string>();
     let removed = 0;
     let skipped = 0;
     for (let i = 0; i < ids.length; i++) {
@@ -488,21 +545,31 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
         continue;
       }
       removed++;
-      pipeline.del(this.entryKey(id), this.metaKey(id));
-      pipeline.zrem(this.indexKey(), member);
+      deletedKeys.push(this.entryKey(id), this.metaKey(id));
+      remove(this.indexKey(), member);
+      // Without its entry only the index it was read from is known: left there, it would be read
+      // again by every batch.
+      if (entry === null && sourceIndex !== this.indexKey()) remove(sourceIndex, member);
       if (entry !== null) {
-        pipeline.zrem(this.typeIndexKey(entry.type), member);
-        if (entry.familyHash !== null) {
-          pipeline.zrem(this.familyIndexKey(entry.familyHash), member);
-        }
-        pipeline.zrem(this.batchKey(entry.batchId), id);
+        remove(this.typeIndexKey(entry.type), member);
+        removedTypes.add(entry.type);
+        if (entry.familyHash !== null) remove(this.familyIndexKey(entry.familyHash), member);
+        remove(this.batchKey(entry.batchId), id);
         for (const tag of entry.tags) {
-          pipeline.zrem(this.tagIndexKey(tag), member);
+          remove(this.tagIndexKey(tag), member);
           tagDecrements.set(tag, (tagDecrements.get(tag) ?? 0) + 1);
         }
       }
     }
+    if (removed === 0) return { removed, skipped };
+    // One command per key, as in `store`.
+    const pipeline = this.redis.multi();
+    for (const chunk of chunks(deletedKeys, MAX_COMMAND_ARGS)) pipeline.del(...chunk);
+    for (const [key, values] of indexes) {
+      for (const chunk of chunks(values, MAX_COMMAND_ARGS)) pipeline.zrem(key, ...chunk);
+    }
     await pipeline.exec();
+    await this.forgetEmptyTypes([...removedTypes]);
     if (tagDecrements.size > 0) {
       await this.redis.eval(
         DECREMENT_TAGS_LUA,
@@ -517,50 +584,80 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
   /**
    * Bounded, oldest-first sibling of {@link pruneScoped}.
    *
-   * Scans the source index from the OLD end (`ZREVRANGEBYLEX`, since members
-   * carry an inverted timestamp so descending lex order is ascending time) and
-   * removes at most `limit` entries. Members spared by the `excludeTypes`
-   * carve-out stay in the index, so the scan offset advances past them — without
-   * that, every page would re-read the same spared prefix.
-   *
-   * `SCAN_BUDGET_MULTIPLE` bounds how far one call will walk looking for
-   * deletable members. It is never approached in the common configuration (no
-   * `perType` overrides, no archive ⇒ nothing is excluded ⇒ the first page fills
-   * the batch); it exists so a scope that excludes a type holding most of the old
-   * entries cannot turn one batch into a full index walk.
+   * Scans an index from the OLD end (`ZREVRANGEBYLEX`, since members carry an inverted timestamp so
+   * descending lex order is ascending time) and removes at most `limit` entries. "All types but
+   * some" goes one type index at a time: over the primary index it would read every kept entry of
+   * the excluded types first, and with enough of them never reach an entry it may delete.
    */
   async pruneScopedBatch(input: BoundedPruneScope): Promise<BoundedPruneResult> {
-    const boundary = `[${invBound(input.before.getTime() - 1)}`;
-    // A single-type scope reads that type's own index, so nothing is excluded.
-    const sourceIndex = input.type !== undefined ? this.typeIndexKey(input.type) : this.indexKey();
-    const excluded =
-      input.type === undefined && input.excludeTypes !== undefined && input.excludeTypes.length > 0
-        ? new Set(input.excludeTypes)
-        : null;
-
-    const scanBudget = input.limit * SCAN_BUDGET_MULTIPLE;
-    let deleted = 0;
-    let skipped = 0;
-    let scanned = 0;
-    while (deleted < input.limit && scanned < scanBudget) {
-      const want = input.limit - deleted;
-      const page = await this.redis.zrevrangebylex(
-        sourceIndex,
-        '+',
-        boundary,
-        'LIMIT',
-        skipped,
-        want,
-      );
-      if (page.length === 0) return { deleted, hasMore: false };
-      scanned += page.length;
-      const outcome = await this.removeMembers(page, excluded);
-      deleted += outcome.removed;
-      skipped += outcome.skipped;
-      // A short page means the index end was reached: nothing is left in scope.
-      if (page.length < want) return { deleted, hasMore: false };
+    if (input.type !== undefined || !input.excludeTypes?.length) {
+      const index = input.type !== undefined ? this.typeIndexKey(input.type) : this.indexKey();
+      return this.pruneOldestBatch(index, input.before, input.limit);
     }
-    return { deleted, hasMore: true };
+    const excluded = new Set(input.excludeTypes);
+    let deleted = 0;
+    for (const type of startingAfter(await this.storedTypes(), this.lastPrunedType)) {
+      if (excluded.has(type)) continue;
+      const batch = await this.pruneOldestBatch(
+        this.typeIndexKey(type),
+        input.before,
+        input.limit - deleted,
+      );
+      deleted += batch.deleted;
+      if (batch.deleted === 0) await this.forgetEmptyTypes([type]);
+      if (batch.hasMore) {
+        this.lastPrunedType = type;
+        return { deleted, hasMore: true };
+      }
+    }
+    return { deleted, hasMore: false };
+  }
+
+  /** Removes the oldest `limit` members of one index that are older than `before`. */
+  private async pruneOldestBatch(
+    index: string,
+    before: Date,
+    limit: number,
+  ): Promise<BoundedPruneResult> {
+    const boundary = `[${invBound(before.getTime() - 1)}`;
+    const page = await this.redis.zrevrangebylex(index, '+', boundary, 'LIMIT', 0, limit);
+    if (page.length === 0) return { deleted: 0, hasMore: false };
+    const { removed } = await this.removeMembers(index, page, null);
+    return { deleted: removed, hasMore: page.length === limit };
+  }
+
+  /** Takes the types with no entries left out of the `types` set, so it does not grow for ever. */
+  private async forgetEmptyTypes(types: string[]): Promise<void> {
+    if (types.length === 0) return;
+    await this.redis.eval(
+      FORGET_EMPTY_TYPES_LUA,
+      types.length + 1,
+      this.typesKey(),
+      ...types.map((type) => this.typeIndexKey(type)),
+      ...types,
+    );
+  }
+
+  /**
+   * The entry types stored, from the `types` set each flush adds to. A store written by an older
+   * version has entries whose type is not in it, so the type indexes are looked up once per process.
+   */
+  private async storedTypes(): Promise<string[]> {
+    if (!this.typesBackfilled) {
+      // SCAN sees the key as Redis holds it, with the connection's own `keyPrefix`.
+      const own = `${this.redis.options?.keyPrefix ?? ''}${this.typeIndexKey('')}`;
+      const pattern = `${own.replace(/[\\*?[\]]/g, '\\$&')}*`;
+      const found = new Set<string>();
+      let cursor = '0';
+      do {
+        const [next, keys] = await this.redis.scan(cursor, 'MATCH', pattern, 'COUNT', 1_000);
+        cursor = next;
+        for (const key of keys) found.add(key.slice(own.length));
+      } while (cursor !== '0');
+      if (found.size > 0) await this.redis.sadd(this.typesKey(), ...found);
+      this.typesBackfilled = true;
+    }
+    return this.redis.smembers(this.typesKey());
   }
 
   async tryAcquireLease(
@@ -855,6 +952,10 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
     return `${this.prefix}batch:${batchId}`;
   }
 
+  private typesKey(): string {
+    return `${this.prefix}types`;
+  }
+
   private tagsKey(): string {
     return `${this.prefix}tags`;
   }
@@ -897,6 +998,13 @@ export class RedisStorageProvider implements BoundedPruneCapable, LeaseCapableSt
   }
 }
 
+/** `items` in slices of at most `size`. */
+function* chunks<T>(items: T[], size: number): Generator<T[]> {
+  for (let offset = 0; offset < items.length; offset += size) {
+    yield items.slice(offset, offset + size);
+  }
+}
+
 /** The entry as stored under `m:<id>`: every field but `content`. */
 function withoutContent(entry: Entry): Omit<Entry, 'content'> {
   const { content: _content, ...rest } = entry;
@@ -916,4 +1024,11 @@ function newestFirst(a: Entry, b: Entry): number {
   const delta = b.createdAt.getTime() - a.createdAt.getTime();
   if (delta !== 0) return delta;
   return a.id < b.id ? 1 : a.id > b.id ? -1 : 0;
+}
+
+/** `types` starting after `last`, so a type with a long backlog takes turns with the others. */
+function startingAfter(types: string[], last: string | null): string[] {
+  const sorted = [...types].sort();
+  const from = last === null ? -1 : sorted.findIndex((type) => type > last);
+  return from <= 0 ? sorted : [...sorted.slice(from), ...sorted.slice(0, from)];
 }

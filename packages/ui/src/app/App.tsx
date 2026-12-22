@@ -1,28 +1,71 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useLayoutEffect } from 'react';
+import { lazy, Suspense, useLayoutEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { PageBody } from '../aviary-kit/shell/app-shell';
 import { notifyHashUrl } from '../aviary-kit/url-state/hash-url';
 import { NuqsHashAdapter } from '../aviary-kit/url-state/nuqs-hash-adapter';
 import { TelescopeProvider } from '../react/index.js';
 import { AccessGate } from './access-denied.js';
 import { DashboardLayout } from './dashboard-layout.js';
-import { AiPage } from './pages/ai-page.js';
-import { EntriesPage } from './pages/entries-page.js';
-import { EntryPage } from './pages/entry-page.js';
-import { ExportsPage } from './pages/exports-page.js';
-import { ExtensionDashboardPage } from './pages/extension-dashboard-page.js';
-import { FleetPage } from './pages/fleet-page.js';
-import { OverviewPage } from './pages/OverviewPage.js';
-import { ProfilesPage } from './pages/profiles-page.js';
-import { PrunesPage } from './pages/prunes-page.js';
-import { PulsePage } from './pages/pulse-page.js';
-import { QueueManagerPage } from './pages/QueueManagerPage.js';
-import { QueuesPage } from './pages/queues-page.js';
+import { RowsSkeleton } from './page-chrome.js';
 import { QueuesShell } from './pages/queues-shell.js';
-import { SchedulesPage } from './pages/schedules-page.js';
-import { TracePage } from './pages/trace-page.js';
-import { TracesPage } from './pages/traces-page.js';
 import { ThemeProvider } from './theme-context.js';
+
+// Each page is its own chunk, so opening the console loads the page shown and not all of them (the
+// charts are most of the bundle, and the entry lists use none).
+const AiPage = lazy(() => import('./pages/ai-page.js').then((m) => ({ default: m.AiPage })));
+const EntriesPage = lazy(() =>
+  import('./pages/entries-page.js').then((m) => ({ default: m.EntriesPage })),
+);
+const EntryPage = lazy(() =>
+  import('./pages/entry-page.js').then((m) => ({ default: m.EntryPage })),
+);
+const ExportsPage = lazy(() =>
+  import('./pages/exports-page.js').then((m) => ({ default: m.ExportsPage })),
+);
+const ExtensionDashboardPage = lazy(() =>
+  import('./pages/extension-dashboard-page.js').then((m) => ({
+    default: m.ExtensionDashboardPage,
+  })),
+);
+const FleetPage = lazy(() =>
+  import('./pages/fleet-page.js').then((m) => ({ default: m.FleetPage })),
+);
+const OverviewPage = lazy(() =>
+  import('./pages/OverviewPage.js').then((m) => ({ default: m.OverviewPage })),
+);
+const ProfilesPage = lazy(() =>
+  import('./pages/profiles-page.js').then((m) => ({ default: m.ProfilesPage })),
+);
+const PrunesPage = lazy(() =>
+  import('./pages/prunes-page.js').then((m) => ({ default: m.PrunesPage })),
+);
+const PulsePage = lazy(() =>
+  import('./pages/pulse-page.js').then((m) => ({ default: m.PulsePage })),
+);
+const QueueManagerPage = lazy(() =>
+  import('./pages/QueueManagerPage.js').then((m) => ({ default: m.QueueManagerPage })),
+);
+const QueuesPage = lazy(() =>
+  import('./pages/queues-page.js').then((m) => ({ default: m.QueuesPage })),
+);
+const SchedulesPage = lazy(() =>
+  import('./pages/schedules-page.js').then((m) => ({ default: m.SchedulesPage })),
+);
+const TracePage = lazy(() =>
+  import('./pages/trace-page.js').then((m) => ({ default: m.TracePage })),
+);
+const TracesPage = lazy(() =>
+  import('./pages/traces-page.js').then((m) => ({ default: m.TracesPage })),
+);
+
+function PageSkeleton(): React.JSX.Element {
+  return (
+    <PageBody>
+      <RowsSkeleton rows={10} />
+    </PageBody>
+  );
+}
 
 const queryClient = new QueryClient();
 
@@ -50,26 +93,28 @@ function Dashboard(): React.JSX.Element {
       <RouterUrlSync />
       <NuqsHashAdapter>
         <DashboardLayout>
-          <Routes>
-            <Route path="/" element={<OverviewPage />} />
-            <Route path="/entries" element={<EntriesPage />} />
-            <Route path="/entries/view/:id" element={<EntryPage />} />
-            <Route path="/entries/:type" element={<EntriesPage />} />
-            <Route path="/traces" element={<TracesPage />} />
-            <Route path="/traces/:traceId" element={<TracePage />} />
-            <Route path="/pulse" element={<PulsePage />} />
-            <Route path="/fleet" element={<FleetPage />} />
-            <Route path="/ai" element={<AiPage />} />
-            <Route path="/queues" element={<QueuesShell />}>
-              <Route index element={<QueueManagerPage />} />
-              <Route path="metrics" element={<QueuesPage />} />
-            </Route>
-            <Route path="/schedules" element={<SchedulesPage />} />
-            <Route path="/prunes" element={<PrunesPage />} />
-            <Route path="/exports" element={<ExportsPage />} />
-            <Route path="/profiles" element={<ProfilesPage />} />
-            <Route path="/ext/:dashboardId" element={<ExtensionDashboardPage />} />
-          </Routes>
+          <Suspense fallback={<PageSkeleton />}>
+            <Routes>
+              <Route path="/" element={<OverviewPage />} />
+              <Route path="/entries" element={<EntriesPage />} />
+              <Route path="/entries/view/:id" element={<EntryPage />} />
+              <Route path="/entries/:type" element={<EntriesPage />} />
+              <Route path="/traces" element={<TracesPage />} />
+              <Route path="/traces/:traceId" element={<TracePage />} />
+              <Route path="/pulse" element={<PulsePage />} />
+              <Route path="/fleet" element={<FleetPage />} />
+              <Route path="/ai" element={<AiPage />} />
+              <Route path="/queues" element={<QueuesShell />}>
+                <Route index element={<QueueManagerPage />} />
+                <Route path="metrics" element={<QueuesPage />} />
+              </Route>
+              <Route path="/schedules" element={<SchedulesPage />} />
+              <Route path="/prunes" element={<PrunesPage />} />
+              <Route path="/exports" element={<ExportsPage />} />
+              <Route path="/profiles" element={<ProfilesPage />} />
+              <Route path="/ext/:dashboardId" element={<ExtensionDashboardPage />} />
+            </Routes>
+          </Suspense>
         </DashboardLayout>
       </NuqsHashAdapter>
     </HashRouter>

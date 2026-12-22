@@ -59,6 +59,8 @@ export class TelescopeExceptionInterceptor implements NestInterceptor {
   ) {}
 
   intercept(_context: ExecutionContext, next: CallHandler): Observable<unknown> {
+    // `enabled: false` records nothing, so the handler's stream is left as it is.
+    if (this.service.isEnabled === false) return next.handle();
     return next.handle().pipe(
       catchError((error: unknown) => {
         // `captureException` applies the 4xx skip and never throws, so whatever
