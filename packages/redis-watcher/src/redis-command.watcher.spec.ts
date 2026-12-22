@@ -219,7 +219,7 @@ describe('RedisCommandWatcher', () => {
     expect(JSON.stringify(recorded)).not.toContain('reply-value');
   });
 
-  it('redacts arguments only for an entry that is read, and never exposes the raw ones', async () => {
+  it('never exposes a raw value, however the entry is read', async () => {
     const client = fakeClient();
     const { ctx, recorded } = makeHarness();
     new RedisCommandWatcher(client).register(ctx);
