@@ -1,4 +1,5 @@
 // packages/core/src/query/query-family-hash.ts
+import { memoizeBySql } from './sql-memo.js';
 
 /** Normalize an SQL string into a template: lowercase, collapse whitespace,
  *  replace string/number literals and bound-param placeholders with '?'. */
@@ -22,7 +23,9 @@ function fnv1a(input: string): string {
   return (hash >>> 0).toString(16).padStart(8, '0');
 }
 
+const familyHashOf = memoizeBySql((sql) => fnv1a(normalizeSql(sql)));
+
 /** Grouping key for "the same query" — same template, any bound values. */
 export function queryFamilyHash(sql: string): string {
-  return fnv1a(normalizeSql(sql));
+  return familyHashOf(sql);
 }

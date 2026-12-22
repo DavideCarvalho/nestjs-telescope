@@ -18,7 +18,8 @@ export class EntryEvents {
 
   /** Announces persisted entries (type and tags, never content). */
   emitEntries(entries: EntryEvent[]): void {
-    if (entries.length === 0) return;
+    // Nobody streams (no console open): nothing to announce.
+    if (entries.length === 0 || !this.subject.observed) return;
     try {
       this.subject.next(entries.map((entry) => ({ type: entry.type, tags: entry.tags })));
     } catch {

@@ -1104,3 +1104,135 @@ describe('Recorder', () => {
     });
   });
 });
+
+describe('Recorder.close', () => {
+  it('stores what was recorded while a flush was running', async () => {
+    const deferred = makeDeferredStorage();
+    const { recorder } = makeRecorder({ storage: deferred.storage });
+    recorder.record({ type: 'query', content: { n: 1 } });
+    void recorder.flush();
+    recorder.record({ type: 'query', content: { n: 2 } });
+
+    const closed = recorder.close();
+    deferred.resolve();
+    await vi.waitFor(() => expect(deferred.storeCallCount()).toBe(2));
+    deferred.resolve();
+
+    expect(await closed).toBe(0);
+    expect(recorder.getSelfMetrics()).toMatchObject({ flushedEntries: 2, bufferUsed: 0 });
+  });
+
+  it('counts and reports entries the store refuses', async () => {
+    const onDrop = vi.fn();
+    const { recorder, storage } = makeRecorder({ onDrop });
+    vi.spyOn(storage, 'store').mockRejectedValue(new Error('down'));
+    recorder.record({ type: 'query', content: {} });
+    recorder.record({ type: 'query', content: {} });
+    expect(await recorder.close()).toBe(2);
+    expect(recorder.storeFailedDropped).toBe(2);
+    expect(onDrop).toHaveBeenCalledWith(2, 'store-failed');
+  });
+
+  it('gives up on a source that never stops recording, counting what is left', async () => {
+    const { recorder, storage } = makeRecorder();
+    const store = storage.store.bind(storage);
+    vi.spyOn(storage, 'store').mockImplementation(async (entries) => {
+      recorder.record({ type: 'query', content: {} });
+      await store(entries);
+    });
+    recorder.record({ type: 'query', content: {} });
+    expect(await recorder.close()).toBe(1);
+    expect(recorder.getSelfMetrics().bufferUsed).toBe(0);
+  });
+});
+
+describe('secrets never reach the store', () => {
+  const SECRET = 'hunter2-do-not-store';
+
+  async function storedJson(
+    inputs: RecordInput[],
+    over: Partial<ConstructorParameters<typeof Recorder>[0]> = {},
+  ): Promise<string> {
+    const batches: string[] = [];
+    const { recorder, storage } = makeRecorder(over);
+    vi.spyOn(storage, 'store').mockImplementation(async (entries) => {
+      batches.push(JSON.stringify(entries));
+    });
+    for (const input of inputs) recorder.record(input);
+    await recorder.close();
+    return batches.join('\n');
+  }
+
+  it('nested in objects and arrays, whatever the case of the key', async () => {
+    const json = await storedJson([
+      {
+        type: 'request',
+        content: {
+          headers: { Authorization: SECRET, COOKIE: SECRET, 'x-api-key': SECRET },
+          payload: { users: [{ profile: { Password: SECRET, name: 'Ada' } }], token: [SECRET] },
+          user: { refresh_token: { value: SECRET } },
+        },
+      },
+    ]);
+    expect(json).toContain('Ada');
+    expect(json).toContain('[REDACTED]');
+    expect(json).not.toContain(SECRET);
+  });
+
+  it('when a bound clips the content before, at or after the secret', async () => {
+    const wide = Object.fromEntries(
+      Array.from({ length: 400 }, (_, i) => [`k${i}`, 'x'.repeat(60)]),
+    );
+    const deep = { a: { b: { c: { d: { e: { f: { g: { password: SECRET } } } } } } } };
+    const json = await storedJson(
+      [
+        { type: 'request', content: { password: SECRET, ...wide } },
+        { type: 'request', content: { ...wide, password: SECRET } },
+        {
+          type: 'request',
+          content: { list: Array.from({ length: 300 }, () => ({ token: SECRET })) },
+        },
+        { type: 'request', content: deep },
+        { type: 'request', content: { password: SECRET.repeat(1_000) } },
+        { type: 'exception', content: { stack: 'x'.repeat(30_000), secret: SECRET } },
+      ],
+      { redact: { perType: { exception: { maxContentBytes: 65_536 } } } },
+    );
+    expect(json).toContain('[Truncated: size]');
+    expect(json).not.toContain(SECRET);
+  });
+
+  it('on every entry of every chunk, with configured keys and paths and per-type bounds', async () => {
+    const inputs = Array.from(
+      { length: 90 },
+      (_, index): RecordInput => ({
+        type: index % 2 === 0 ? 'exception' : 'query',
+        content: { index, body: { ssn: SECRET }, PIN: SECRET, nested: [{ pin: SECRET }] },
+      }),
+    );
+    const json = await storedJson(inputs, {
+      flushBatchSize: 7,
+      redact: { keys: ['pin'], paths: ['body.ssn'], perType: { exception: { maxDepth: 12 } } },
+    });
+    expect(json.split('\n').length).toBe(13);
+    expect(json).toContain('"index":89');
+    expect(json).not.toContain(SECRET);
+  });
+
+  it('nor a retried batch', async () => {
+    const seen: string[] = [];
+    const { recorder, storage } = makeRecorder();
+    vi.spyOn(storage, 'store')
+      .mockImplementationOnce(async (entries) => {
+        seen.push(JSON.stringify(entries));
+        throw new Error('down');
+      })
+      .mockImplementation(async (entries) => {
+        seen.push(JSON.stringify(entries));
+      });
+    recorder.record({ type: 'request', content: { body: { client_secret: SECRET } } });
+    await recorder.flush();
+    expect(seen).toHaveLength(2);
+    expect(seen.join()).not.toContain(SECRET);
+  });
+});

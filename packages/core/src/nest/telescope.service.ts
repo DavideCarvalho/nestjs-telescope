@@ -6,7 +6,6 @@ import {
   type OnModuleInit,
   Optional,
 } from '@nestjs/common';
-import { v7 } from 'uuid';
 import { DiagnosisCoordinator } from '../ai/diagnosis-coordinator.js';
 import type { FleetSource } from '../alerts/fleet-rules.js';
 import { resolveAlerts } from '../alerts/resolve-alerts.js';
@@ -20,6 +19,7 @@ import { TelescopeContext } from '../context/telescope-context.js';
 import { lenientTenancy, readTenancy, tenantTagPrefix } from '../context/tenancy.js';
 import { setTelescopeDump } from '../dump/telescope-dump.js';
 import { type BatchOrigin, type Entry, EntryType, type RecordInput } from '../entry/entry.js';
+import { entryId } from '../entry/entry-id.js';
 import { ExtensionRegistry } from '../extension/registry.js';
 import type {
   DashboardSection,
@@ -193,7 +193,7 @@ export class TelescopeService implements OnModuleInit, OnApplicationShutdown {
       bufferSize: config.recorder.bufferSize,
       flushBatchSize: config.recorder.flushBatchSize,
       retryDelayMs: config.recorder.retryDelayMs,
-      idFactory: () => v7(),
+      idFactory: entryId,
       ...(config.filter ? { filter: config.filter } : {}),
       ...(config.ignoreQueries ? { ignoreQueries: config.ignoreQueries } : {}),
       ...(config.query ? { query: config.query } : {}),
@@ -250,12 +250,12 @@ export class TelescopeService implements OnModuleInit, OnApplicationShutdown {
     }
     // Wire the global dump sink so `telescopeDump(value, label)` can be called
     // anywhere without injecting this service. Cleared on shutdown.
-    setTelescopeDump((value, label) => this.dump(value, label));
+    if (config.enabled) setTelescopeDump((value, label) => this.dump(value, label));
     // Wire the global record sink so `telescopeRecord(input)` can be called
     // from boot-time integrations (e.g. a MikroORM query logger, constructed
     // at `MikroORM.init()` before Nest DI has this service) without
     // injecting it. Cleared on shutdown.
-    setTelescopeRecordSink((input) => this.record(input));
+    if (config.enabled) setTelescopeRecordSink((input) => this.record(input));
     // Hand the same sink to code outside DI that reads the global runtime (the OpenTelemetry
     // span processor). Cleared on shutdown.
     if (this.config.enabled) {
@@ -364,7 +364,11 @@ export class TelescopeService implements OnModuleInit, OnApplicationShutdown {
       await this.alerter.idle();
       this.alerter = null;
     }
-    await this.recorder.flush();
+    // Everything recorded so far, including what arrived while a timer flush was running.
+    const lost = await this.recorder.close();
+    if (lost > 0) {
+      this.logger.warn(`Telescope shut down with ${lost} entries it could not store.`);
+    }
     // Always close after the final flush. Providers that borrow a host resource no-op close().
     await this.storage.close?.();
   }
@@ -373,6 +377,11 @@ export class TelescopeService implements OnModuleInit, OnApplicationShutdown {
   /** @internal Used by TelescopeWatcherRegistrar; not part of the public API. */
   setWatchers(types: string[]): void {
     this.watcherTypes = types;
+  }
+
+  /** Whether this telescope captures anything (`enabled`). */
+  get isEnabled(): boolean {
+    return this.config.enabled;
   }
 
   record(input: RecordInput): void {
@@ -413,7 +422,7 @@ export class TelescopeService implements OnModuleInit, OnApplicationShutdown {
   runInBatch<T>(origin: BatchOrigin, fn: () => Promise<T>): Promise<T> {
     // When disabled, do zero work — no batch, no ALS context.
     if (!this.config.enabled) return fn();
-    const batch = createBatch(origin, () => v7());
+    const batch = createBatch(origin, entryId);
     return this.context.run(batch, fn);
   }
 
@@ -423,10 +432,8 @@ export class TelescopeService implements OnModuleInit, OnApplicationShutdown {
    * scope ends naturally) but is part of the contract for future cleanup.
    */
   beginBatch(origin: BatchOrigin): BatchHandle {
-    const batch = createBatch(origin, () => v7());
-    if (this.config.enabled) {
-      this.context.enterWith(batch);
-    }
+    const batch = createBatch(origin, entryId);
+    if (this.config.enabled) this.context.enterWith(batch);
     return { id: batch.id, end: () => {} };
   }
 

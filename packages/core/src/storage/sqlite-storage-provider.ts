@@ -111,7 +111,10 @@ export class SqliteStorageProvider
       create index if not exists ix_te_created on telescope_entries (created_at, id);
       create index if not exists ix_te_type_created on telescope_entries (type, created_at);
       create index if not exists ix_te_batch on telescope_entries (batch_id, sequence);
-      create index if not exists ix_te_family on telescope_entries (family_hash) where family_hash is not null;
+      -- In page order, so listing one family reads a page and not the whole family. Takes over from
+      -- ix_te_family, which databases created before it still have.
+      create index if not exists ix_te_family_created on telescope_entries (family_hash, created_at, id) where family_hash is not null;
+      drop index if exists ix_te_family;
 
       create table if not exists telescope_rollups (
         metric text not null,
@@ -605,6 +608,44 @@ export class SqliteStorageProvider
   }
 
   async pruneScopedBatch(input: BoundedPruneScope): Promise<BoundedPruneResult> {
+    if (input.type !== undefined || !input.excludeTypes?.length) {
+      return this.pruneOldestBatch(input);
+    }
+    // All types but some, one type at a time: as one `type not in (…)` read, SQLite walks the
+    // `created_at` index over every kept row of the excluded types, which are excluded because they
+    // are kept longer.
+    const excluded = new Set(input.excludeTypes);
+    let deleted = 0;
+    for (const type of this.distinctTypes()) {
+      if (excluded.has(type)) continue;
+      const batch = this.pruneOldestBatch({
+        before: input.before,
+        type,
+        limit: input.limit - deleted,
+      });
+      deleted += batch.deleted;
+      if (batch.hasMore) return { deleted, hasMore: true };
+    }
+    return { deleted, hasMore: false };
+  }
+
+  /** The entry types present: one index seek per type, not a scan. */
+  private distinctTypes(): string[] {
+    const next = this.db.prepare(
+      'select type from telescope_entries where type > ? order by type limit 1',
+    );
+    const first = this.db.prepare('select type from telescope_entries order by type limit 1');
+    const types: string[] = [];
+    let row = first.get() as { type: string } | undefined;
+    while (row !== undefined) {
+      types.push(row.type);
+      row = next.get(row.type) as { type: string } | undefined;
+    }
+    return types;
+  }
+
+  /** Deletes the oldest `limit` entries of one scope. */
+  private pruneOldestBatch(input: BoundedPruneScope): BoundedPruneResult {
     const cutoff = input.before.getTime();
     const { typeSql, typeParams } = this.scopedTypePredicate(input);
     const where = `created_at < ?${typeSql ? ` and ${typeSql}` : ''}`;

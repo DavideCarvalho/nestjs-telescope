@@ -217,14 +217,29 @@ function withoutTracing<T>(fn: () => T): T {
   return manager.with(manager.active().setValue(SUPPRESS_TRACING_KEY, true), fn);
 }
 
+const apiMajors = new Map<symbol, number>();
+
+/**
+ * The major of the `@opentelemetry/api` that registers under `key`, or -1. Remembered per symbol:
+ * the globals are looked through on every request and every store call.
+ */
+function otelApiMajor(key: symbol): number {
+  let major = apiMajors.get(key);
+  if (major === undefined) {
+    const name = key.description ?? '';
+    const match = OTEL_API_KEY_PATTERN.exec(name);
+    major = match === null || Symbol.for(name) !== key ? -1 : Number(match[1]);
+    apiMajors.set(key, major);
+  }
+  return major;
+}
+
 /** The context manager of the highest `@opentelemetry/api` major registered in this process. */
 function globalContextManager(): ContextManagerLike | undefined {
   let found: ContextManagerLike | undefined;
   let foundMajor = -1;
   for (const key of Object.getOwnPropertySymbols(globalSlot)) {
-    const match = OTEL_API_KEY_PATTERN.exec(key.description ?? '');
-    if (match === null || Symbol.for(key.description ?? '') !== key) continue;
-    const major = Number(match[1]);
+    const major = otelApiMajor(key);
     if (major <= foundMajor) continue;
     const manager = (globalSlot[key] as { context?: Partial<ContextManagerLike> } | undefined)
       ?.context;
@@ -252,11 +267,11 @@ function activeTraceId(): string | null {
 function otelApiGlobals(): Record<string, unknown>[] {
   const found: { major: number; api: Record<string, unknown> }[] = [];
   for (const key of Object.getOwnPropertySymbols(globalSlot)) {
-    const match = OTEL_API_KEY_PATTERN.exec(key.description ?? '');
-    if (match === null || Symbol.for(key.description ?? '') !== key) continue;
+    const major = otelApiMajor(key);
+    if (major < 0) continue;
     const api = globalSlot[key];
     if (typeof api === 'object' && api !== null) {
-      found.push({ major: Number(match[1]), api: api as Record<string, unknown> });
+      found.push({ major, api: api as Record<string, unknown> });
     }
   }
   return found.sort((a, b) => b.major - a.major).map((f) => f.api);

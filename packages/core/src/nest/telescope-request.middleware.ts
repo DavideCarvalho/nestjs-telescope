@@ -246,6 +246,12 @@ export class TelescopeRequestMiddleware implements NestMiddleware {
   }
 
   use(req: unknown, res: unknown, next: (error?: unknown) => void): void {
+    // `enabled: false`: nothing is recorded and no trace is kept, so the request passes untouched.
+    if (this.service.isEnabled === false) {
+      next();
+      return;
+    }
+
     const request = normalizeRequest(req);
 
     // Skip telescope's own routes (dashboard, API, assets) before any batch/recording work.

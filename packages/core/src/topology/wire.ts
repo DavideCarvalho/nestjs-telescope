@@ -101,6 +101,18 @@ export function ingestBatch(
   };
 }
 
+const serialized = new WeakMap<IngestBatch, string>();
+
+/** The batch as JSON. Kept with it: measured against the size limit, sent, and sent again on a retry. */
+export function serializeBatch(batch: IngestBatch): string {
+  let json = serialized.get(batch);
+  if (json === undefined) {
+    json = JSON.stringify(batch);
+    serialized.set(batch, json);
+  }
+  return json;
+}
+
 /** The validated batch, or why it was refused. A refused batch is never retried. */
 export type ParsedBatch = { ok: true; batch: IngestBatch } | { ok: false; reason: string };
 
