@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-telescope-parquet
 
+## 2.0.4
+
+### Patch Changes
+
+- [#233](https://github.com/DavideCarvalho/nestjs-telescope/pull/233) [`2dcd074`](https://github.com/DavideCarvalho/nestjs-telescope/commit/2dcd07400d6e2a0be295a6e5daa0d8e72ed8dc5c) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Update `hyparquet`, `hyparquet-writer` and `@base-ui/react` to their latest releases.
+
 ## 2.0.3
 
 ### Patch Changes
