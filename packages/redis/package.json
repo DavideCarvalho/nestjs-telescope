@@ -53,7 +53,7 @@
     "@types/node": "26.6.12",
     "ioredis": "6.2.0",
     "ioredis-mock": "9.0.0",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "engines": {
