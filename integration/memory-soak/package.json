@@ -16,18 +16,18 @@
   "dependencies": {
     "@dudousxd/nestjs-telescope": "workspace:*",
     "@dudousxd/nestjs-telescope-cache": "workspace:*",
-    "@nestjs/common": "12.7.1",
-    "@nestjs/core": "12.7.1",
-    "@nestjs/platform-express": "12.7.1",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
+    "@nestjs/platform-express": "12.8.0",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@opentelemetry/exporter-trace-otlp-http": "0.302.0",
-    "@opentelemetry/instrumentation-http": "0.302.0",
-    "@opentelemetry/sdk-node": "0.302.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
+    "@opentelemetry/instrumentation-http": "0.303.0",
+    "@opentelemetry/sdk-node": "0.303.0",
     "@types/node": "26.6.12",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "engines": {

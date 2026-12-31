@@ -51,13 +51,13 @@
     "reflect-metadata": ">=0.1.13"
   },
   "devDependencies": {
-    "@aws-sdk/client-sqs": "3.1191.0",
+    "@aws-sdk/client-sqs": "3.1199.0",
     "@dudousxd/nestjs-telescope": "workspace:*",
-    "@nestjs/common": "12.7.1",
-    "@nestjs/core": "12.7.1",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
     "@types/node": "26.6.12",
     "reflect-metadata": "0.2.2",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "engines": {
